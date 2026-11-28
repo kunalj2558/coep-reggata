@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { playWaterDropletSound } from '@/utils/audioHaptics';
 
 interface Ripple {
   id: number;
@@ -29,9 +28,6 @@ export default function WaterRippleEffect() {
     } else {
       return;
     }
-
-    // Play subtle organic aquatic droplet acoustic
-    playWaterDropletSound();
 
     const newRipple: Ripple = {
       id: Date.now() + Math.random(),

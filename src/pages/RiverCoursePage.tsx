@@ -5,7 +5,6 @@ import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { RIVER_LANDMARKS } from '@/data/regattaData';
 import { Landmark } from '@/types';
-import { playOarStrokeSound, playGoldenCelebrationChime } from '@/utils/audioHaptics';
 
 export default function RiverCoursePage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -30,15 +29,10 @@ export default function RiverCoursePage() {
       interval = setInterval(() => {
         setRaceProgress((prev) => {
           const next = prev + 1.2;
-          // Play periodic stroke sound
-          if (Math.floor(next) % 12 === 0) {
-            playOarStrokeSound();
-          }
           if (next >= 100) {
             setIsSimulating(false);
             const winner = Math.random() > 0.4 ? 'COEP Varsity Stroke' : 'Alumni Rowers Guild';
             setRaceWinner(winner);
-            playGoldenCelebrationChime();
             return 100;
           }
           // Slight realistic lead variation
@@ -54,7 +48,6 @@ export default function RiverCoursePage() {
     setRaceProgress(0);
     setRaceWinner(null);
     setIsSimulating(true);
-    playOarStrokeSound();
   };
 
   const handleResetRace = () => {
