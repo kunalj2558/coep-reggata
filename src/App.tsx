@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout';
 import LoadingScreen from './components/ui/LoadingScreen';
 import WaterRippleEffect from './components/ui/WaterRippleEffect';
@@ -65,8 +65,10 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          {/* Admin Authentication */}
+          {/* Admin Authentication & Redirection Aliases */}
           <Route path="admin/login" element={<AdminLoginPage />} />
+          <Route path="team/admin/login" element={<Navigate to="/admin/login" replace />} />
+          <Route path="team/admin" element={<Navigate to="/admin" replace />} />
 
           {/* Protected Admin Content Management System */}
           <Route
