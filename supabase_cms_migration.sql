@@ -296,6 +296,7 @@ VALUES
   ('ri', 'Dr. Satish Kumbhar', 'Regatta Incharge', 'leadership', 'Secretariat & Executive Leadership', 'incharge.regatta@coeptech.ac.in', NULL, 1, 'published'),
   ('rs', 'Sanket Khedkar', 'Regatta Secretary', 'leadership', 'Secretariat & Executive Leadership', 'sanketkhedkar9767@gmail.com', 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X', 2, 'published'),
   ('rcc', 'Utkarsh More', 'Regatta Chief Coordinator', 'leadership', 'Secretariat & Executive Leadership', NULL, NULL, 3, 'published'),
+  ('wt1', 'Kunal Jadhav', 'Head of Web and Tech', 'web-tech', 'Web & Technology Operations', 'kunaljadhav4222@gmail.com', NULL, 4, 'published'),
 
   -- 2. Events & Water Races
   ('er1', 'Vaishnavi G. Kekan', 'Events & Races Head', 'events', 'Events & Water Races', 'Vaishnavikekan1111@gmail.com', 'https://kommodo.ai/i/PvAgJ8h911WdF9WkJ8zO', 5, 'published'),
