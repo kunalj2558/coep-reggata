@@ -157,6 +157,28 @@ function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
   );
 }
 
+// Interactive torch reflection tracking the user's cursor across the river waves
+function InteractiveTorchReflection({ isLight }: { isLight: boolean }) {
+  const lightRef = useRef<THREE.PointLight>(null);
+
+  useFrame(({ pointer }) => {
+    if (!lightRef.current) return;
+    // Smooth lerp tracking cursor across the 3D water surface
+    lightRef.current.position.x += (pointer.x * 14 - lightRef.current.position.x) * 0.08;
+    lightRef.current.position.y += (pointer.y * 4 - 1.2 - lightRef.current.position.y) * 0.08;
+  });
+
+  return (
+    <pointLight
+      ref={lightRef}
+      position={[0, -1.2, 3]}
+      intensity={isLight ? 2.8 : 3.4}
+      distance={18}
+      color={isLight ? '#38bdf8' : '#F0D98A'}
+    />
+  );
+}
+
 export default function MulaRiverCanvas() {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -244,6 +266,7 @@ export default function MulaRiverCanvas() {
         />
 
         {/* 3D Elements */}
+        <InteractiveTorchReflection isLight={isLight} />
         <WaterSurface isLight={isLight} />
         <FloatingEmbers count={isPortrait ? 40 : 70} isLight={isLight} />
         <RowingBoatSilhouette isLight={isLight} />

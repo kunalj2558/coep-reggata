@@ -75,12 +75,21 @@ export default function EventsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               whileHover={{ y: -6, scale: 1.01 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-molten-gold/20 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-7 shadow-lg transition-all hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.12)]"
+              className="card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
             >
-              <div>
+              {/* Event Photographic Backdrop */}
+              <img
+                src={event.image}
+                alt={event.title}
+                className="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/50 pointer-events-none" />
+
+              <div className="relative z-10">
                 {/* Header Badge */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-molten-gold/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/25">
+                  <span className="rounded-full bg-molten-gold/20 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/30">
                     {event.category}
                   </span>
                   <div className="flex items-center gap-1.5 text-xs font-mono text-steel-dim">
@@ -106,7 +115,7 @@ export default function EventsPage() {
                 </p>
 
                 {/* Spec preview pill */}
-                <div className="mt-6 rounded-xl border border-river-mist/40 bg-river-abyss/80 p-3 text-xs space-y-1.5">
+                <div className="mt-6 rounded-xl border border-molten-gold/20 bg-river-abyss/85 p-3 text-xs space-y-1.5 backdrop-blur-sm">
                   <div className="flex justify-between text-steel">
                     <span className="text-steel-dim font-mono">Craft Length:</span>
                     <span className="font-semibold text-champagne">{event.specs.length}</span>

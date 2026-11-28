@@ -106,7 +106,13 @@ export default function RowanAssistant() {
         >
           {soundEnabled ? (
             <>
-              <Volume2 size={13} className="text-molten-gold animate-pulse sm:size-4" />
+              {/* Animated Jumping Equalizer Waveform */}
+              <div className="flex items-end gap-[2px] h-3 px-0.5" title="Playing Mula River Ambience">
+                <span className="w-0.5 h-2.5 bg-molten-gold rounded-full animate-pulse" />
+                <span className="w-0.5 h-1.5 bg-champagne rounded-full animate-bounce" />
+                <span className="w-0.5 h-3 bg-molten-gold rounded-full animate-pulse" />
+                <span className="w-0.5 h-2 bg-champagne rounded-full animate-bounce" />
+              </div>
               <span className="hidden xs:inline">Ambience: </span>
               <span className="text-molten-gold font-bold">ON</span>
             </>

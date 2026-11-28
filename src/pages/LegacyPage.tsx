@@ -33,21 +33,31 @@ export default function LegacyPage() {
           subtitle="Turn the parchment pages of India's oldest college festival. Verified records chronicling 99 editions of water sports dominance."
         />
 
-        {/* Chapter Index Selector */}
+        {/* Chapter Index Selector (Starting from 2027 and Journeying Backward) */}
         <div className="mb-10 flex flex-wrap justify-center gap-2">
-          {LOGBOOK_CHAPTERS.map((ch, idx) => (
-            <button
-              key={ch.id}
-              onClick={() => setCurrentChapterIdx(idx)}
-              className={`rounded-full px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-all ${
-                currentChapterIdx === idx
-                  ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
-                  : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
-              }`}
-            >
-              {ch.year} • {ch.title.split(' ')[0]}
-            </button>
-          ))}
+          {LOGBOOK_CHAPTERS.map((ch, idx) => {
+            const shortTitle =
+              ch.year === '2027' ? 'Forged in Glory' :
+              ch.year === '2005' ? 'Limca Record' :
+              ch.year === '1976' ? 'Golden Fleet' :
+              ch.year === '1944' ? 'Mashaal Spark' :
+              'Genesis';
+            return (
+              <button
+                key={ch.id}
+                onClick={() => setCurrentChapterIdx(idx)}
+                className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-all ${
+                  currentChapterIdx === idx
+                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-105'
+                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne bg-river-surface/30'
+                }`}
+              >
+                <span className="text-molten-gold font-bold">{ch.year}</span>
+                <span className="mx-1.5 text-molten-gold/40">•</span>
+                <span>{shortTitle}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Realistic Skeuomorphic Antique Logbook Container */}
@@ -125,7 +135,7 @@ export default function LegacyPage() {
               </motion.div>
             </AnimatePresence>
 
-            {/* Bottom Book Controls: Previous & Next Page */}
+            {/* Bottom Book Controls: Backward / Forward Through Time */}
             <div className="mt-6 sm:mt-12 flex items-center justify-between border-t border-amber-700/30 pt-4 sm:pt-6">
               <Button
                 variant="secondary"
@@ -135,12 +145,12 @@ export default function LegacyPage() {
                 className="flex items-center gap-1.5 text-xs"
               >
                 <ChevronLeft size={15} />
-                <span className="hidden xs:inline">Previous Era</span>
-                <span className="xs:hidden">Prev</span>
+                <span className="hidden xs:inline">Toward Modern Era (2027)</span>
+                <span className="xs:hidden">Later</span>
               </Button>
 
-              <span className="font-mono text-[10px] sm:text-xs text-amber-300/60">
-                Chapter {currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
+              <span className="font-mono text-[10px] sm:text-xs text-amber-300/60 uppercase tracking-widest">
+                Milestone {currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
               </span>
 
               <Button
@@ -150,8 +160,8 @@ export default function LegacyPage() {
                 disabled={currentChapterIdx === LOGBOOK_CHAPTERS.length - 1}
                 className="flex items-center gap-1.5 text-xs"
               >
-                <span className="hidden xs:inline">Next Era</span>
-                <span className="xs:hidden">Next</span>
+                <span className="hidden xs:inline">Earlier History (Toward 1928)</span>
+                <span className="xs:hidden">Earlier</span>
                 <ChevronRight size={15} />
               </Button>
             </div>

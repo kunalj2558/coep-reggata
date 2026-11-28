@@ -291,7 +291,16 @@ export default function HomePage() {
                     : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.15)]'
                 }`}
               >
-                <div>
+                {/* Photographic Atmospheric Background */}
+                <img
+                  src={event.image}
+                  alt={event.title}
+                  className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-35 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40 pointer-events-none" />
+
+                <div className="relative z-10">
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest ${
                       event.id.includes('mashaal')
@@ -310,7 +319,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-river-mist/30 flex items-center justify-between text-xs">
+                <div className="relative z-10 mt-6 pt-5 border-t border-river-mist/30 flex items-center justify-between text-xs">
                   <span className="text-steel-dim font-mono">{event.period} Regatta</span>
                   <Link
                     to="/events"

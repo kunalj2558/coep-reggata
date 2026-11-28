@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Anchor, Gauge, Users, Award, Shield, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Anchor, Gauge, Users, Award, Shield, CheckCircle2, ChevronRight, Eye, Sparkles } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { BOAT_FLEET } from '@/data/regattaData';
 import { BoatModel } from '@/types';
+
+const InteractiveBoat3D = lazy(() => import('@/components/boats/InteractiveBoat3D'));
 
 export default function BoatsPage() {
   const [selectedBoat, setSelectedBoat] = useState<BoatModel>(BOAT_FLEET[0] || {} as BoatModel);
@@ -59,38 +61,41 @@ export default function BoatsPage() {
                 </span>
               </div>
 
-              {/* Blueprint Graphic / Craft Silhouette with Interactive Component Nodes */}
-              <div className="relative my-8 py-10 flex flex-col items-center justify-center">
-                {/* Stylized Craft Silhouette */}
-                <div className="relative w-full max-w-lg h-24 bg-gradient-to-r from-transparent via-molten-gold/25 to-transparent rounded-full flex items-center justify-center border-y border-molten-gold/30">
-                  <div className="h-4 w-3/4 rounded-full bg-gradient-to-r from-amber-700 via-molten-gold to-amber-900 shadow-[0_0_25px_rgba(212,175,55,0.4)]" />
-                  
-                  {/* Interactive Component Hotspots */}
+              {/* 3D Interactive Boat Inspection Bay */}
+              <div className="relative my-4 flex flex-col items-center justify-center">
+                <Suspense
+                  fallback={
+                    <div className="h-[320px] w-full flex items-center justify-center text-xs text-steel font-mono">
+                      Initializing 3D Naval Model...
+                    </div>
+                  }
+                >
+                  <InteractiveBoat3D
+                    boatId={selectedBoat.id}
+                    activeComponent={activeComponent}
+                    onSelectComponent={setActiveComponent}
+                  />
+                </Suspense>
+
+                {/* Component Hotspot Selector Pills */}
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
                   {selectedBoat.components.map((comp, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveComponent(idx)}
-                      style={{ left: `${25 + idx * 26}%` }}
-                      className="absolute -translate-y-8 flex flex-col items-center group"
+                      className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono transition-all ${
+                        activeComponent === idx
+                          ? 'bg-molten-gold text-obsidian font-bold shadow-[0_0_15px_#D4AF37]'
+                          : 'border border-molten-gold/30 text-steel hover:border-molten-gold hover:text-champagne bg-river-surface/50'
+                      }`}
                     >
-                      <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold transition-transform ${
-                          activeComponent === idx
-                            ? 'bg-molten-gold text-obsidian scale-125 shadow-[0_0_15px_#D4AF37]'
-                            : 'bg-river-abyss border border-molten-gold text-champagne group-hover:scale-110'
-                        }`}
-                      >
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-molten-gold/20 text-[10px]">
                         {idx + 1}
                       </span>
-                      <span className="mt-1 font-mono text-[9px] text-steel-dim group-hover:text-champagne hidden sm:block">
-                        {comp.name.split(' ')[0]}
-                      </span>
+                      <span>{comp.name}</span>
                     </button>
                   ))}
                 </div>
-                <p className="mt-8 font-mono text-[10px] text-steel-dim uppercase tracking-widest text-center">
-                  Click highlighted component nodes above to inspect naval engineering
-                </p>
               </div>
 
               {/* Active Component Detail Banner */}
