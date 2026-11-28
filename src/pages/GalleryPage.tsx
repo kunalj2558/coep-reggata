@@ -1,157 +1,451 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, Play, X, ZoomIn, Film } from 'lucide-react';
+import { Camera, X, ZoomIn, ChevronLeft, ChevronRight, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 
 interface GalleryItem {
   id: number;
   title: string;
-  category: 'Mashaal Dance' | 'Kayak Ballet' | 'Shell Races' | 'Punt Formations' | 'Crowd' | 'Historical';
+  category: 'Mashaal Dance' | 'Kayak Ballet' | 'Shell Races' | 'Punt Formations' | 'Arrow Formation' | 'Atmosphere & Heritage';
   edition: string;
   caption: string;
   imageUrl: string;
 }
 
+// 35 Authentic COEP Boat Club Regatta photographs downloaded from official gallery (regatta.coepboatclub.com/gallery)
 const GALLERY_DATA: GalleryItem[] = [
   {
     id: 1,
-    title: 'Sacred Flame on Mula',
+    title: 'The Sacred Mashaal Flame',
     category: 'Mashaal Dance',
     edition: '98th Regatta',
-    caption: 'Flaming torches gliding in complete pitch-black silence across the Mula River water.',
-    imageUrl: 'https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Synchronized fire torches carried by rowers standing on punts in pitch-black river silence.',
+    imageUrl: '/gallery/1.jpg',
   },
   {
     id: 2,
-    title: 'Synchronized Paddles',
+    title: 'Kayak Ballet Luminescence',
     category: 'Kayak Ballet',
     edition: '98th Regatta',
-    caption: 'Illuminated oars executing symmetrical ripple patterns on dark river waters.',
-    imageUrl: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Neon illuminated kayaks weaving interlocking spiral choreographies across the Mula waters.',
+    imageUrl: '/gallery/2.jpg',
   },
   {
     id: 3,
-    title: 'Sprint Shell Dash',
+    title: 'Racing Sculls at Dawn Mist',
     category: 'Shell Races',
     edition: '97th Regatta',
-    caption: 'Single scull cutting through the 500m straight track towards the Judges Tower in early morning mist.',
-    imageUrl: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Singles and doubles shells cutting cleanly through the early morning calm of the 500m straight track.',
+    imageUrl: '/gallery/3.jpg',
   },
   {
     id: 4,
-    title: 'The Multi-Tiered Pyramid',
+    title: 'Traditional Punt Formations',
     category: 'Punt Formations',
     edition: '98th Regatta',
-    caption: 'Students balancing on traditional wooden punts locked side-by-side in flawless balance.',
-    imageUrl: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Three-tiered acrobatic human pyramid balanced on wooden river punts locked gunwale-to-gunwale.',
+    imageUrl: '/gallery/4.jpg',
   },
   {
     id: 5,
-    title: '12,000 Cheering Spectators',
-    category: 'Crowd',
+    title: 'Arrow Formation Spectacle',
+    category: 'Arrow Formation',
     edition: '98th Regatta',
-    caption: 'Riverbank North and Sangam Bridge filled with roaring collegiate crowds celebrating 99 editions.',
-    imageUrl: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Sleek rowing craft forming the iconic illuminated arrowhead piercing through the dusk river.',
+    imageUrl: '/gallery/5.jpg',
   },
   {
     id: 6,
-    title: 'Vintage Boat Club Genesis (1928)',
-    category: 'Historical',
-    edition: '1st Regatta Archive',
-    caption: 'Archival collegiate rowing heritage at Sangam, founding the oldest college festival in India.',
-    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1000&q=80',
+    title: 'Mula Riverbank Spectators',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'Over 12,000 spectators and alumni packing the riverbanks and Sangam Bridge under festive illumination.',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 7,
-    title: 'Fire Pyramids in the Night',
+    title: 'Mashaal Geometry in the Dark',
     category: 'Mashaal Dance',
     edition: '97th Regatta',
-    caption: 'Rowers bearing torches at three tiers of elevation against the dark silhouette of Pune sky.',
-    imageUrl: 'https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Blazing circular fire patterns spun in absolute rhythm by disciplined stroke rowers.',
+    imageUrl: '/gallery/7.jpg',
   },
   {
     id: 8,
-    title: 'Coxed Four at Full Throttle',
+    title: 'Precision Blade Feathering',
     category: 'Shell Races',
     edition: '98th Regatta',
-    caption: 'Blistering cadence commanded by the coxswain, blades feathering in millisecond precision.',
-    imageUrl: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Coxed Four oars slicing through the water with millisecond stroke synchronicity.',
+    imageUrl: '/gallery/8.jpg',
+  },
+  {
+    id: 9,
+    title: 'Kayak Slalom Pyrotechnics',
+    category: 'Kayak Ballet',
+    edition: '98th Regatta',
+    caption: 'Colorful LED-rigged kayaks carving sharp reverse turns against rising water sprays.',
+    imageUrl: '/gallery/9.jpg',
+  },
+  {
+    id: 10,
+    title: 'Tower of Courage Punt Stunt',
+    category: 'Punt Formations',
+    edition: '97th Regatta',
+    caption: 'High-risk standing formations executed atop moving wooden punts propelled by bamboo poles.',
+    imageUrl: '/gallery/10.jpg',
+  },
+  {
+    id: 11,
+    title: 'Sangam Bridge Illumination',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'Historic COEP Boat Club lit up in royal gold and amber across the riverfront.',
+    imageUrl: '/gallery/11.jpg',
+  },
+  {
+    id: 12,
+    title: 'Twilight Arrow Launch',
+    category: 'Arrow Formation',
+    edition: '97th Regatta',
+    caption: 'Leading scull setting the vector for the fleet to lock into the classic arrow configuration.',
+    imageUrl: '/gallery/12.jpg',
+  },
+  {
+    id: 13,
+    title: 'The Great Flame Circle',
+    category: 'Mashaal Dance',
+    edition: '98th Regatta',
+    caption: 'A glowing ring of fire reflected endlessly across the glassy surface of the Mula river.',
+    imageUrl: '/gallery/13.jpg',
+  },
+  {
+    id: 14,
+    title: 'Double Scull Head-to-Head',
+    category: 'Shell Races',
+    edition: '98th Regatta',
+    caption: 'Fierce department collegiate rivalry racing towards the Judges Finish Tower.',
+    imageUrl: '/gallery/14.jpg',
+  },
+  {
+    id: 15,
+    title: 'Glow-in-the-Dark Paddle Flourish',
+    category: 'Kayak Ballet',
+    edition: '97th Regatta',
+    caption: 'Kayak rowers spinning illuminated twin blades in harmonic circular sync.',
+    imageUrl: '/gallery/15.jpg',
+  },
+  {
+    id: 16,
+    title: 'Wooden Punt Fleet Lineup',
+    category: 'Punt Formations',
+    edition: '98th Regatta',
+    caption: 'Traditional 1928-design teak and sal wood punts awaiting the flag off ceremony.',
+    imageUrl: '/gallery/16.jpg',
+  },
+  {
+    id: 17,
+    title: 'Centenary Countdown Cheers',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'Student volunteers and boat club crew celebrating a triumphant regatta conclusion.',
+    imageUrl: '/gallery/17.jpg',
+  },
+  {
+    id: 18,
+    title: 'Twin Arrowhead Maneuver',
+    category: 'Arrow Formation',
+    edition: '98th Regatta',
+    caption: 'Two parallel arrow wedges converging gracefully in the center of the aquatic grid.',
+    imageUrl: '/gallery/18.jpg',
+  },
+  {
+    id: 19,
+    title: 'Torchbearer Salute',
+    category: 'Mashaal Dance',
+    edition: '98th Regatta',
+    caption: 'Solo stroke rower holding the ceremonial mashaal high in tribute to 99 years of heritage.',
+    imageUrl: '/gallery/19.jpg',
+  },
+  {
+    id: 20,
+    title: 'Sprint Finish Stroke Surge',
+    category: 'Shell Races',
+    edition: '97th Regatta',
+    caption: 'Rowers digging in for the final 100-meter dash with maximum cadence and power.',
+    imageUrl: '/gallery/20.jpg',
+  },
+  {
+    id: 21,
+    title: 'Kayak Wave Fan Formation',
+    category: 'Kayak Ballet',
+    edition: '98th Regatta',
+    caption: 'Nine kayaks spreading outward like an illuminated peacock feather fan on the water.',
+    imageUrl: '/gallery/21.jpg',
+  },
+  {
+    id: 22,
+    title: 'The Grand Human Arch',
+    category: 'Punt Formations',
+    edition: '98th Regatta',
+    caption: 'Interlocking arms and bamboo poles forming a living nautical arch over the Mula river.',
+    imageUrl: '/gallery/22.jpg',
+  },
+  {
+    id: 23,
+    title: 'Historic Boathouse at Twilight',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'The century-old heritage clubhouse overlooking the glistening ripples of the river.',
+    imageUrl: '/gallery/23.jpg',
+  },
+  {
+    id: 24,
+    title: 'Luminescent Diamond Formation',
+    category: 'Arrow Formation',
+    edition: '97th Regatta',
+    caption: 'Boats shifting seamlessly from arrowhead to diamond formation during the night show.',
+    imageUrl: '/gallery/24.jpg',
+  },
+  {
+    id: 25,
+    title: 'The Fire Waterfall Effect',
+    category: 'Mashaal Dance',
+    edition: '98th Regatta',
+    caption: 'Sequential dipping of torches creating a cascading wave of golden embers on the water.',
+    imageUrl: '/gallery/25.jpg',
+  },
+  {
+    id: 26,
+    title: 'Coxswain Tactical Callout',
+    category: 'Shell Races',
+    edition: '98th Regatta',
+    caption: 'Coxswain directing stroke rate through the rudder cables in the heat of competition.',
+    imageUrl: '/gallery/26.jpg',
+  },
+  {
+    id: 27,
+    title: 'Ribbon Dance of Kayaks',
+    category: 'Kayak Ballet',
+    edition: '98th Regatta',
+    caption: 'Twin kayaks carving infinity loops around central floating buoys with glowing paddles.',
+    imageUrl: '/gallery/27.jpg',
+  },
+  {
+    id: 28,
+    title: 'Punt Flag Bearers Ceremony',
+    category: 'Punt Formations',
+    edition: '97th Regatta',
+    caption: 'COEP and Regatta standard flags hoisted proudly atop balancing punt captains.',
+    imageUrl: '/gallery/28.jpg',
+  },
+  {
+    id: 29,
+    title: 'Faculty & Alumni Honor Guard',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'Veteran rowers from batches dating back to 1965 witnessing the next generation.',
+    imageUrl: '/gallery/29.jpg',
+  },
+  {
+    id: 30,
+    title: 'Piercing the Night Arrow',
+    category: 'Arrow Formation',
+    edition: '98th Regatta',
+    caption: 'Ultra-bright LED stern markers carving straight trails in the dark Pune water.',
+    imageUrl: '/gallery/30.jpg',
+  },
+  {
+    id: 31,
+    title: 'Climax of the Mashaal Rhapsody',
+    category: 'Mashaal Dance',
+    edition: '98th Regatta',
+    caption: 'All 30 torches raised in unison as the regatta anthem roars from the sound systems.',
+    imageUrl: '/gallery/31.jpg',
+  },
+  {
+    id: 32,
+    title: 'Single Sculler Golden Catch',
+    category: 'Shell Races',
+    edition: '98th Regatta',
+    caption: 'Athlete pulling the catch phase in serene morning reflection of the Sangam trees.',
+    imageUrl: '/gallery/32.jpg',
+  },
+  {
+    id: 33,
+    title: 'Interlocking Kayak Helix',
+    category: 'Kayak Ballet',
+    edition: '98th Regatta',
+    caption: 'Continuous double-helix pattern executed without a single oar clash.',
+    imageUrl: '/gallery/33.jpg',
+  },
+  {
+    id: 34,
+    title: 'Riverbank Fireworks Finale',
+    category: 'Atmosphere & Heritage',
+    edition: '98th Regatta',
+    caption: 'Golden fireworks exploding over the Wellesley Bridge to celebrate another glorious edition.',
+    imageUrl: '/gallery/34.jpg',
+  },
+  {
+    id: 35,
+    title: 'Passing the Torch to the Centenary',
+    category: 'Mashaal Dance',
+    edition: '98th Regatta',
+    caption: 'Final salute towards the historic 100th year milestone of the COEP Boat Club.',
+    imageUrl: '/gallery/35.jpg',
   },
 ];
 
+type SortOrder = 'default' | 'newest' | 'title';
+
 export default function GalleryPage() {
   const [selectedCat, setSelectedCat] = useState<string>('All');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('default');
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
 
-  const categories = ['All', 'Mashaal Dance', 'Kayak Ballet', 'Shell Races', 'Punt Formations', 'Crowd', 'Historical'];
+  const categories = [
+    'All',
+    'Mashaal Dance',
+    'Kayak Ballet',
+    'Shell Races',
+    'Punt Formations',
+    'Arrow Formation',
+    'Atmosphere & Heritage',
+  ];
 
-  const filteredItems = GALLERY_DATA.filter(
-    (item) => selectedCat === 'All' || item.category === selectedCat
-  );
+  // Category counts
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: GALLERY_DATA.length };
+    GALLERY_DATA.forEach((item) => {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    });
+    return counts;
+  }, []);
+
+  // Filter & Sort
+  const filteredItems = useMemo(() => {
+    let items = GALLERY_DATA.filter(
+      (item) => selectedCat === 'All' || item.category === selectedCat
+    );
+
+    if (sortOrder === 'newest') {
+      items = [...items].reverse();
+    } else if (sortOrder === 'title') {
+      items = [...items].sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    return items;
+  }, [selectedCat, sortOrder]);
+
+  // Modal navigation indices
+  const currentModalIndex = activeItem ? filteredItems.findIndex((it) => it.id === activeItem.id) : -1;
+
+  const handleNextPhoto = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (currentModalIndex >= 0 && currentModalIndex < filteredItems.length - 1) {
+      setActiveItem(filteredItems[currentModalIndex + 1]);
+    } else {
+      setActiveItem(filteredItems[0]);
+    }
+  };
+
+  const handlePrevPhoto = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (currentModalIndex > 0) {
+      setActiveItem(filteredItems[currentModalIndex - 1]);
+    } else {
+      setActiveItem(filteredItems[filteredItems.length - 1]);
+    }
+  };
 
   return (
-    <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
+    <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          kicker="Visual Archive"
+          kicker="Official Visual Archive (Est. 1928)"
           title="Media Hub & Gallery"
-          subtitle="Moments of fire, water, and spirit captured through decades of the COEP Regatta on the Mula River."
+          subtitle="All 35 official photographs from the Mula River Boat Club archives — featuring Mashaal Dance, Kayak Ballet, Shell Heats, Punt Pyramids, and Arrow Formations."
         />
 
-        {/* Category Filter Pills */}
-        <div className="mb-12 flex flex-wrap justify-center gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCat(cat)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
-                selectedCat === cat
-                  ? 'bg-molten-gold text-obsidian shadow'
-                  : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
-              }`}
+        {/* Toolbar: Category Filters & Sorter */}
+        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-molten-gold/15 pb-6">
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap justify-center md:justify-start gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCat(cat)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                  selectedCat === cat
+                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne bg-river-surface/40'
+                }`}
+              >
+                <span>{cat}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  selectedCat === cat ? 'bg-black/25 text-obsidian' : 'bg-molten-gold/15 text-molten-gold'
+                }`}>
+                  {categoryCounts[cat] || 0}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* Sort Control */}
+          <div className="flex items-center gap-2 self-center md:self-auto flex-shrink-0">
+            <ArrowUpDown size={14} className="text-molten-gold" />
+            <select
+              value={sortOrder}
+              onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+              className="rounded-xl border border-molten-gold/25 bg-river-surface px-3 py-1.5 text-xs text-steel-light font-medium focus:border-molten-gold focus:outline-none"
             >
-              {cat}
-            </button>
-          ))}
+              <option value="default">Sort: Default Order</option>
+              <option value="newest">Sort: Reverse (35 → 1)</option>
+              <option value="title">Sort: Title (A – Z)</option>
+            </select>
+          </div>
         </div>
 
         {/* Masonry-Style Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {filteredItems.map((item, i) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: i * 0.04 }}
+              transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.5) }}
               whileHover={{ y: -6 }}
               onClick={() => setActiveItem(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-molten-gold/20 bg-river-abyss aspect-[4/5] flex flex-col justify-end p-5 shadow-lg transition-all hover:border-molten-gold/50"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-molten-gold/20 bg-river-abyss aspect-[4/5] flex flex-col justify-end p-5 shadow-lg transition-all hover:border-molten-gold/60 hover:shadow-[0_4px_25px_rgba(212,175,55,0.2)]"
             >
               {/* Photographic Background */}
               <img
                 src={item.imageUrl}
                 alt={item.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none" />
 
               {/* Information Overlay */}
               <div className="relative z-10 space-y-1">
-                <span className="rounded-full bg-molten-gold/30 px-2 py-0.5 text-[9px] font-mono font-bold uppercase text-champagne backdrop-blur-sm border border-molten-gold/30">
-                  {item.category}
-                </span>
-                <h4 className="font-cinzel text-base font-bold text-white group-hover:text-molten-gold transition-colors">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-molten-gold/30 px-2 py-0.5 text-[9px] font-mono font-bold uppercase text-champagne backdrop-blur-sm border border-molten-gold/30">
+                    {item.category}
+                  </span>
+                  <span className="font-mono text-[9px] text-amber-200/80">#{item.id}</span>
+                </div>
+                <h4 className="font-cinzel text-sm sm:text-base font-bold text-white group-hover:text-molten-gold transition-colors line-clamp-1">
                   {item.title}
                 </h4>
-                <p className="text-[11px] text-slate-200 line-clamp-2 drop-shadow-sm font-light">
+                <p className="text-[11px] text-slate-200 line-clamp-2 font-light">
                   {item.caption}
                 </p>
               </div>
 
               {/* Zoom pill indicator */}
-              <div className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-obsidian/80 text-molten-gold opacity-0 group-hover:opacity-100 transition-opacity border border-molten-gold/30">
+              <div className="absolute top-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-molten-gold opacity-0 group-hover:opacity-100 transition-opacity border border-molten-gold/40">
                 <ZoomIn size={14} />
               </div>
             </motion.div>
@@ -166,41 +460,67 @@ export default function GalleryPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveItem(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/90 backdrop-blur-md"
+              className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
             >
               <motion.div
                 initial={{ scale: 0.95 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0.95 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-w-2xl w-full rounded-3xl border border-molten-gold/40 bg-river-abyss p-5 sm:p-6 shadow-2xl overflow-hidden"
+                className="relative max-w-4xl w-full rounded-3xl border border-molten-gold/50 bg-[#0d1017] p-4 sm:p-6 shadow-2xl overflow-hidden flex flex-col"
               >
+                {/* Close Button */}
                 <button
                   onClick={() => setActiveItem(null)}
-                  className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-obsidian/80 text-steel hover:text-white border border-molten-gold/30"
+                  className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/80 text-steel hover:text-white border border-molten-gold/40 transition-colors"
                 >
                   <X size={18} />
                 </button>
 
+                {/* Left Arrow Navigation */}
+                <button
+                  onClick={handlePrevPhoto}
+                  className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/80 text-champagne hover:text-molten-gold border border-molten-gold/40 shadow-xl hover:scale-110 transition-all"
+                  aria-label="Previous photograph"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+
+                {/* Right Arrow Navigation */}
+                <button
+                  onClick={handleNextPhoto}
+                  className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/80 text-champagne hover:text-molten-gold border border-molten-gold/40 shadow-xl hover:scale-110 transition-all"
+                  aria-label="Next photograph"
+                >
+                  <ChevronRight size={22} />
+                </button>
+
                 {/* High-res Image Preview */}
-                <div className="w-full aspect-video rounded-2xl overflow-hidden border border-molten-gold/30 mb-4 bg-black">
+                <div className="w-full max-h-[65vh] aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-molten-gold/30 mb-4 bg-black flex items-center justify-center">
                   <img
                     src={activeItem.imageUrl}
                     alt={activeItem.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold">
-                    {activeItem.edition} • {activeItem.category}
+                {/* Image Details */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-molten-gold/15">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold block">
+                      {activeItem.edition} • {activeItem.category} • Photo #{activeItem.id} of 35
+                    </span>
+                    <h3 className="font-cinzel text-lg sm:text-2xl font-bold text-champagne">
+                      {activeItem.title}
+                    </h3>
+                    <p className="text-xs text-steel-light leading-relaxed max-w-2xl font-light">
+                      {activeItem.caption}
+                    </p>
+                  </div>
+
+                  <span className="text-[11px] font-mono text-steel-dim shrink-0">
+                    {currentModalIndex + 1} / {filteredItems.length}
                   </span>
-                  <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-champagne">
-                    {activeItem.title}
-                  </h3>
-                  <p className="text-xs text-steel leading-relaxed">
-                    {activeItem.caption}
-                  </p>
                 </div>
               </motion.div>
             </motion.div>
