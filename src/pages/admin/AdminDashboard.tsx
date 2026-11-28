@@ -31,7 +31,7 @@ interface AuditItem {
   action: string;
   entity: string;
   entity_id?: string;
-  details?: string;
+  details?: any;
   created_at: string;
   user_email?: string;
 }
@@ -369,7 +369,11 @@ export default function AdminDashboard() {
                     </span>
                     <div>
                       <p className="font-semibold text-white">
-                        {item.entity}: <span className="font-normal text-champagne">{item.details || item.entity_id || 'Modified'}</span>
+                        {item.entity}: <span className="font-normal text-champagne">
+                          {typeof item.details === 'object' && item.details !== null
+                            ? (item.details.event || item.details.name || item.details.position || item.entity_id || JSON.stringify(item.details))
+                            : String(item.details || item.entity_id || 'Modified')}
+                        </span>
                       </p>
                       <p className="text-[10px] text-steel-dim">by {item.user_email || 'Super Admin'}</p>
                     </div>
