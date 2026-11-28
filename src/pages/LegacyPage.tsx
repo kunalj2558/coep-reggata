@@ -1,0 +1,167 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BookOpen, ChevronLeft, ChevronRight, Award, History, Sparkles, Search } from 'lucide-react';
+import PageWrapper from '@/components/ui/PageWrapper';
+import SectionHeader from '@/components/ui/SectionHeader';
+import Button from '@/components/ui/Button';
+import { LOGBOOK_CHAPTERS } from '@/data/regattaData';
+
+export default function LegacyPage() {
+  const [currentChapterIdx, setCurrentChapterIdx] = useState(0);
+  const [searchYear, setSearchYear] = useState('');
+
+  const currentChapter = LOGBOOK_CHAPTERS[currentChapterIdx] || LOGBOOK_CHAPTERS[0];
+
+  const handleNext = () => {
+    if (currentChapterIdx < LOGBOOK_CHAPTERS.length - 1) {
+      setCurrentChapterIdx(currentChapterIdx + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentChapterIdx > 0) {
+      setCurrentChapterIdx(currentChapterIdx - 1);
+    }
+  };
+
+  return (
+    <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <SectionHeader
+          kicker="Established 1928"
+          title="The Logbook of Legends"
+          subtitle="Turn the parchment pages of India's oldest college festival. Verified records chronicling 99 editions of water sports dominance."
+        />
+
+        {/* Chapter Index Selector */}
+        <div className="mb-10 flex flex-wrap justify-center gap-2">
+          {LOGBOOK_CHAPTERS.map((ch, idx) => (
+            <button
+              key={ch.id}
+              onClick={() => setCurrentChapterIdx(idx)}
+              className={`rounded-full px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-all ${
+                currentChapterIdx === idx
+                  ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                  : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
+              }`}
+            >
+              {ch.year} • {ch.title.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+
+        {/* Realistic Skeuomorphic Antique Logbook Container */}
+        <div className="relative overflow-hidden rounded-3xl border-4 border-[#3a2e1d] bg-[#120e0a] p-2 sm:p-5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]">
+          {/* Brass Corner Brackets */}
+          <div className="absolute top-2 left-2 h-8 w-8 border-t-2 border-l-2 border-molten-gold" />
+          <div className="absolute top-2 right-2 h-8 w-8 border-t-2 border-r-2 border-molten-gold" />
+          <div className="absolute bottom-2 left-2 h-8 w-8 border-b-2 border-l-2 border-molten-gold" />
+          <div className="absolute bottom-2 right-2 h-8 w-8 border-b-2 border-r-2 border-molten-gold" />
+
+          {/* Parchment Inner Book Sheet */}
+          <div className="relative rounded-2xl bg-[#1c1813] border border-amber-900/30 p-8 sm:p-14 text-stone-200 min-h-[480px] flex flex-col justify-between">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentChapter.id}
+                initial={{ opacity: 0, x: 25 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -25 }}
+                transition={{ duration: 0.35 }}
+                className="space-y-6"
+              >
+                {/* Chapter Meta */}
+                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-4">
+                  <div className="flex items-center gap-2 text-molten-gold">
+                    <History size={16} />
+                    <span className="font-mono text-xs uppercase tracking-widest font-bold">
+                      {currentChapter.subtitle}
+                    </span>
+                  </div>
+                  <span className="font-cinzel text-2xl font-bold text-champagne tabular-nums">
+                    YEAR {currentChapter.year}
+                  </span>
+                </div>
+
+                {/* Chapter Heading */}
+                <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-gradient-gold">
+                  {currentChapter.title}
+                </h2>
+
+                {/* Narrative Text */}
+                <p className="font-playfair text-base sm:text-lg leading-relaxed text-amber-100/90 font-light italic">
+                  &ldquo;{currentChapter.text}&rdquo;
+                </p>
+
+                {/* Chapter Highlights */}
+                <div className="mt-8 rounded-xl border border-amber-800/25 bg-[#14100b] p-5 space-y-2">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold block">
+                    Verified Historical Milestones
+                  </span>
+                  <ul className="space-y-1.5 text-xs text-amber-200/80">
+                    {currentChapter.highlights.map((h, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <span className="text-molten-gold">✦</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Logbook Author Attribution */}
+                <div className="pt-2 text-right">
+                  <span className="text-xs font-mono text-amber-400/60 italic">
+                    — {currentChapter.author}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Bottom Book Controls: Previous & Next Page */}
+            <div className="mt-12 flex items-center justify-between border-t border-amber-700/30 pt-6">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handlePrev}
+                disabled={currentChapterIdx === 0}
+                className="flex items-center gap-2 text-xs"
+              >
+                <ChevronLeft size={16} />
+                <span>Previous Era</span>
+              </Button>
+
+              <span className="font-mono text-xs text-amber-300/60">
+                Chapter {currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
+              </span>
+
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleNext}
+                disabled={currentChapterIdx === LOGBOOK_CHAPTERS.length - 1}
+                className="flex items-center gap-2 text-xs"
+              >
+                <span>Next Era</span>
+                <ChevronRight size={16} />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Limca Record Verification Badge */}
+        <div className="mt-12 rounded-2xl border border-molten-gold/25 bg-river-abyss p-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-molten-gold/20 text-molten-gold border border-molten-gold/40">
+            <Award size={32} />
+          </div>
+          <div>
+            <h4 className="font-cinzel text-lg font-bold text-champagne">
+              Limca Book of Records Certification
+            </h4>
+            <p className="mt-1 text-xs text-steel leading-relaxed">
+              Officially recognized as the longest consecutively running college festival in the Republic of India. Celebrated uninterruptedly on the Mula riverbanks through 99 editions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </PageWrapper>
+  );
+}

@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* =========================================
+   99TH REGATTA — DYNAMIC THEME SYSTEM
+   ========================================= */
+
+:root, html.dark {
+  --bg-obsidian: #060709;
+  --bg-river-abyss: #0D0E12;
+  --bg-river-deep: #111318;
+  --bg-river-surface: #1A1C23;
+  --bg-river-mist: #252830;
+
+  --color-molten-gold: #D4AF37;
+  --color-champagne: #F0D98A;
+  --color-gold-dim: #A38B2A;
+  --color-mashaal-ember: #FF4500;
+  --color-deep-crimson: #DC2626;
+  --color-ember-glow: #FF6B35;
+
+  --text-steel: #94A3B8;
+  --text-steel-light: #CBD5E1;
+  --text-steel-dim: #64748B;
+  --text-body-color: #e2e8f0;
+
+  --color-water-cyan: #38BDF8;
+  --color-water-deep: #0EA5E9;
+}
+
+html.light {
+  --bg-obsidian: #faf8f5;
+  --bg-river-abyss: #f2ece0;
+  --bg-river-deep: #e8dfce;
+  --bg-river-surface: #ffffff;
+  --bg-river-mist: #d0c5b0;
+
+  --color-molten-gold: #b38118;
+  --color-champagne: #7d5706;
+  --color-gold-dim: #664604;
+  --color-mashaal-ember: #e63900;
+  --color-deep-crimson: #b91c1c;
+  --color-ember-glow: #d94e18;
+
+  --text-steel: #475569;
+  --text-steel-light: #0f172a;
+  --text-steel-dim: #64748b;
+  --text-body-color: #1e293b;
+
+  --color-water-cyan: #0284c7;
+  --color-water-deep: #0369a1;
+}
+
+@theme {
+  /* Primary Palette dynamically mapped to CSS variables */
+  --color-obsidian: var(--bg-obsidian);
+  --color-river-abyss: var(--bg-river-abyss);
+  --color-river-deep: var(--bg-river-deep);
+  --color-river-surface: var(--bg-river-surface);
+  --color-river-mist: var(--bg-river-mist);
+
+  /* Gold & Fire */
+  --color-molten-gold: var(--color-molten-gold);
+  --color-champagne: var(--color-champagne);
+  --color-gold-dim: var(--color-gold-dim);
+  --color-mashaal-ember: var(--color-mashaal-ember);
+  --color-deep-crimson: var(--color-deep-crimson);
+  --color-ember-glow: var(--color-ember-glow);
+
+  /* Neutrals */
+  --color-steel: var(--text-steel);
+  --color-steel-light: var(--text-steel-light);
+  --color-steel-dim: var(--text-steel-dim);
+
+  /* Water */
+  --color-water-cyan: var(--color-water-cyan);
+  --color-water-deep: var(--color-water-deep);
+
+  /* Typography */
+  --font-cinzel: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+}
+
+/* =========================================
+   BASE STYLES
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-obsidian);
+  color: var(--text-body-color);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--color-molten-gold);
+  color: var(--color-obsidian);
+}
+
+/* =========================================
+   LIGHT THEME OVERRIDES FOR CONTRAST
+   ========================================= */
+
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-100 {
+  color: #1e293b !important;
+}
+
+html.light .text-slate-200 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-300 {
+  color: #475569 !important;
+}
+
+html.light .text-amber-100\/90 {
+  color: #2e1c07 !important;
+}
+
+html.light .text-amber-200\/80 {
+  color: #42280a !important;
+}
+
+html.light .text-amber-300\/60 {
+  color: #633c0e !important;
+}
+
+html.light .text-amber-400\/60 {
+  color: #784910 !important;
+}
+
+html.light .bg-\[\#120e0a\] {
+  background-color: #eee7d8 !important;
+}
+
+html.light .bg-\[\#1c1813\] {
+  background-color: #fbf9f4 !important;
+  color: #1e2430 !important;
+}
+
+html.light .bg-\[\#14100b\] {
+  background-color: #ebdcc3 !important;
+}
+
+html.light .border-\[\#3a2e1d\] {
+  border-color: #b59f7b !important;
+}
+
+html.light .bg-\[\#0a0f18\],
+html.light .bg-\[\#080d16\],
+html.light .bg-\[\#0a0d14\] {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#09111c\],
+html.light .bg-\[\#0d1624\] {
+  background-color: #f4efe4 !important;
+}
+
+html.light .bg-white\/95 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* =========================================
+   TYPOGRAPHY UTILITIES
+   ========================================= */
+
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* =========================================
+   GOLD GRADIENT UTILITIES
+   ========================================= */
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-champagne), var(--color-molten-gold), var(--color-gold-dim));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gold {
+  border-color: var(--color-molten-gold);
+}
+
+.border-gold-dim {
+  border-color: rgba(212, 175, 55, 0.25);
+}
+
+/* =========================================
+   GLOW EFFECTS
+   ========================================= */
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 60px rgba(212, 175, 55, 0.05);
+}
+
+.glow-ember {
+  box-shadow: 0 0 20px rgba(255, 69, 0, 0.2), 0 0 60px rgba(255, 69, 0, 0.08);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-river-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-river-mist);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-molten-gold);
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   WATER WAVE RIPPLE ANIMATION ON CLICK
+   ========================================= */
+
+.water-wave-ripple {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(212, 175, 55, 0.35);
+  animation: waterRippleExpand 0.85s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+.water-wave-inner {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  animation: waterInnerRipple 0.8s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+
+.water-wave-drop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #38BDF8 0%, rgba(212, 175, 55, 0.9) 100%);
+  animation: waterDropFade 0.45s ease-out forwards;
+}
+
+html.light .water-wave-ripple {
+  border-color: rgba(2, 132, 199, 0.75);
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.4), inset 0 0 8px rgba(179, 129, 24, 0.35);
+}
+
+html.light .water-wave-inner {
+  border-color: rgba(179, 129, 24, 0.6);
+}
+
+html.light .water-wave-drop {
+  background: radial-gradient(circle, #0284c7 0%, rgba(179, 129, 24, 0.9) 100%);
+}
+
+@keyframes waterRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes waterInnerRipple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes waterDropFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+

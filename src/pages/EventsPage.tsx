@@ -1,0 +1,246 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Clock, MapPin, Anchor, Flame, Shield, Award, Sparkles } from 'lucide-react';
+import PageWrapper from '@/components/ui/PageWrapper';
+import SectionHeader from '@/components/ui/SectionHeader';
+import Button from '@/components/ui/Button';
+import { SIGNATURE_EVENTS } from '@/data/regattaData';
+import { RegattaEvent } from '@/types';
+
+export default function EventsPage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedPeriod, setSelectedPeriod] = useState<'All' | 'Day' | 'Night'>('All');
+  const [activeModalEvent, setActiveModalEvent] = useState<RegattaEvent | null>(null);
+
+  const categories = ['All', 'Signature Climax', 'Artistry', 'Olympic Racing', 'Tradition', 'Competitive', 'Display'];
+
+  const filteredEvents = SIGNATURE_EVENTS.filter((ev) => {
+    const matchesCat = selectedCategory === 'All' || ev.category === selectedCategory;
+    const matchesPeriod = selectedPeriod === 'All' || ev.period === selectedPeriod;
+    return matchesCat && matchesPeriod;
+  });
+
+  return (
+    <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          kicker="Nautical Programme"
+          title="Events & Performances"
+          subtitle="Explore the 5 signature spectacles and rowing races that have defined the Mula River since 1928."
+        />
+
+        {/* Filter Controls */}
+        <div className="mb-12 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-molten-gold/15 pb-8">
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
+                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Period Selector (Day vs Night) */}
+          <div className="flex rounded-lg border border-molten-gold/30 bg-river-abyss p-1">
+            {(['All', 'Day', 'Night'] as const).map((period) => (
+              <button
+                key={period}
+                onClick={() => setSelectedPeriod(period)}
+                className={`rounded-md px-4 py-1 text-xs font-bold uppercase tracking-wider transition-all ${
+                  selectedPeriod === period
+                    ? 'bg-molten-gold text-obsidian font-bold shadow'
+                    : 'text-steel hover:text-champagne'
+                }`}
+              >
+                {period === 'All' ? 'Full Day' : `${period} Regatta`}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Events Grid with 3D Tilt Card Simulation */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredEvents.map((event, idx) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-molten-gold/20 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-7 shadow-lg transition-all hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.12)]"
+            >
+              <div>
+                {/* Header Badge */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="rounded-full bg-molten-gold/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/25">
+                    {event.category}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-steel-dim">
+                    <Clock size={12} className="text-molten-gold" />
+                    <span>{event.timing}</span>
+                  </div>
+                </div>
+
+                {/* Title */}
+                <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
+                  {event.title}
+                </h3>
+
+                {/* Venue tag */}
+                <div className="mt-2 flex items-center gap-1 text-xs text-steel-dim">
+                  <MapPin size={12} className="text-water-cyan" />
+                  <span>{event.venue}</span>
+                </div>
+
+                {/* Short Description */}
+                <p className="mt-4 text-sm leading-relaxed text-steel font-light">
+                  {event.shortDesc}
+                </p>
+
+                {/* Spec preview pill */}
+                <div className="mt-6 rounded-xl border border-river-mist/40 bg-river-abyss/80 p-3 text-xs space-y-1.5">
+                  <div className="flex justify-between text-steel">
+                    <span className="text-steel-dim font-mono">Craft Length:</span>
+                    <span className="font-semibold text-champagne">{event.specs.length}</span>
+                  </div>
+                  <div className="flex justify-between text-steel">
+                    <span className="text-steel-dim font-mono">Crew Size:</span>
+                    <span className="font-semibold text-champagne">{event.specs.crew}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action */}
+              <div className="mt-7 pt-4 border-t border-river-mist/30 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-steel-dim">
+                  {event.period} Programme
+                </span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setActiveModalEvent(event)}
+                  className="text-[11px]"
+                >
+                  Technical Specs
+                </Button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Modal: Technical Specs & Rules */}
+        <AnimatePresence>
+          {activeModalEvent && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md"
+              onClick={() => setActiveModalEvent(null)}
+            >
+              <motion.div
+                initial={{ scale: 0.95, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, y: 20 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-molten-gold/40 bg-river-abyss p-8 shadow-[0_15px_60px_rgba(0,0,0,0.9)]"
+              >
+                {/* Close Button */}
+                <button
+                  onClick={() => setActiveModalEvent(null)}
+                  className="absolute top-6 right-6 flex h-9 w-9 items-center justify-center rounded-full bg-river-surface text-steel hover:text-white"
+                >
+                  <X size={18} />
+                </button>
+
+                {/* Modal Header */}
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="rounded-full bg-molten-gold/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/30">
+                    {activeModalEvent.category}
+                  </span>
+                  <span className="text-xs font-mono text-steel-dim">{activeModalEvent.period} Regatta</span>
+                </div>
+                <h2 className="font-cinzel text-3xl font-bold text-gradient-gold">
+                  {activeModalEvent.title}
+                </h2>
+                <p className="mt-3 text-sm text-steel leading-relaxed">
+                  {activeModalEvent.fullDesc}
+                </p>
+
+                {/* Technical Specifications Grid */}
+                <div className="mt-8">
+                  <h4 className="font-cinzel text-xs font-bold uppercase tracking-[0.3em] text-champagne mb-4 flex items-center gap-2">
+                    <Anchor size={14} className="text-molten-gold" />
+                    <span>Nautical & Boat Specifications</span>
+                  </h4>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                      <span className="text-[10px] font-mono uppercase text-steel-dim block">Craft Length</span>
+                      <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.length}</span>
+                    </div>
+                    <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                      <span className="text-[10px] font-mono uppercase text-steel-dim block">Hull Weight</span>
+                      <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.weight}</span>
+                    </div>
+                    <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                      <span className="text-[10px] font-mono uppercase text-steel-dim block">Crew Capacity</span>
+                      <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.crew}</span>
+                    </div>
+                    <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                      <span className="text-[10px] font-mono uppercase text-steel-dim block">Material Construction</span>
+                      <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.material}</span>
+                    </div>
+                    <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                      <span className="text-[10px] font-mono uppercase text-steel-dim block">Stroke / Cadence</span>
+                      <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.strokeRate}</span>
+                    </div>
+                    {activeModalEvent.specs.oarLength && (
+                      <div className="rounded-xl border border-river-mist/30 bg-river-surface/50 p-3.5">
+                        <span className="text-[10px] font-mono uppercase text-steel-dim block">Oar / Paddle Specs</span>
+                        <span className="font-semibold text-sm text-champagne">{activeModalEvent.specs.oarLength}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Safety & Performance Protocols */}
+                {activeModalEvent.rules && activeModalEvent.rules.length > 0 && (
+                  <div className="mt-8 border-t border-river-mist/30 pt-6">
+                    <h4 className="font-cinzel text-xs font-bold uppercase tracking-[0.3em] text-champagne mb-3 flex items-center gap-2">
+                      <Shield size={14} className="text-water-cyan" />
+                      <span>Safety & Performance Regulations</span>
+                    </h4>
+                    <ul className="space-y-2 text-xs text-steel">
+                      {activeModalEvent.rules.map((rule, rIdx) => (
+                        <li key={rIdx} className="flex items-start gap-2">
+                          <span className="text-molten-gold mt-0.5">•</span>
+                          <span>{rule}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Historical Note */}
+                <div className="mt-8 rounded-2xl border border-molten-gold/20 bg-river-surface/40 p-5">
+                  <p className="font-cinzel text-[10px] font-bold uppercase tracking-widest text-molten-gold">Historical Origin</p>
+                  <p className="mt-1 font-playfair text-xs italic text-slate-300 leading-relaxed">
+                    &ldquo;{activeModalEvent.historyNote}&rdquo;
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </PageWrapper>
+  );
+}

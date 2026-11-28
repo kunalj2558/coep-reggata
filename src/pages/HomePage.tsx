@@ -1,0 +1,288 @@
+import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
+import Button from '@/components/ui/Button';
+import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
+
+// Lazy load 3D Canvas to guarantee that 3D rendering never blocks initial render
+const MulaRiverCanvas = lazy(() => import('@/components/hero/MulaRiverCanvas'));
+
+const REGATTA_DATE = new Date(REGATTA_METADATA.targetDate);
+
+function useCountdown(target: Date) {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return useMemo(() => {
+    const diff = Math.max(0, target.getTime() - now.getTime());
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    return { days, hours, minutes, seconds, expired: diff === 0 };
+  }, [now, target]);
+}
+
+function CountdownUnit({ value, label }: { value: number; label: string }) {
+  return (
+    <div className="flex flex-col items-center">
+      <span className="font-mono text-3xl font-bold tabular-nums text-champagne sm:text-4xl md:text-5xl">
+        {String(value).padStart(2, '0')}
+      </span>
+      <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.3em] text-steel-dim">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const countdown = useCountdown(REGATTA_DATE);
+
+  return (
+    <>
+      {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
+      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-16">
+        {/* 3D River Surface with Embers & Boat Silhouette */}
+        <Suspense
+          fallback={
+            <div className="absolute inset-0 bg-gradient-to-b from-[#060709] via-[#09111c] to-[#060709] opacity-90" />
+          }
+        >
+          <MulaRiverCanvas />
+        </Suspense>
+
+        {/* Cinematic Vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_45%,transparent_20%,rgba(6,7,9,0.92)_100%)] pointer-events-none" />
+
+        {/* Ambient Gold & Ember Flares */}
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten-gold/[0.04] blur-[140px]" />
+
+        {/* Hero Content */}
+        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
+          {/* Edition & Centenary Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mb-6 flex items-center gap-3 rounded-full border border-molten-gold/30 bg-river-abyss/70 px-4 py-1.5 backdrop-blur-md"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-molten-gold animate-ping" />
+            <span className="font-mono text-[10px] font-bold tracking-[0.4em] text-molten-gold uppercase">
+              99TH REGATTA • EST. 1928 • ROAD TO CENTENARY
+            </span>
+          </motion.div>
+
+          {/* Monumental Hero Typography */}
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="font-cinzel text-5xl font-black leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl"
+          >
+            <span className="text-gradient-gold text-glow-gold block">
+              FORGED IN GLORY
+            </span>
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.7 }}
+            className="mt-5"
+          >
+            <p className="font-playfair text-xl italic text-steel-light sm:text-2xl md:text-3xl">
+              A Legacy Beyond Time
+            </p>
+          </motion.div>
+
+          {/* Core Message */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
+            className="mt-6 max-w-2xl text-sm leading-relaxed text-steel sm:text-base font-light"
+          >
+            &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
+            <br />
+            Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
+            disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
+          </motion.p>
+
+          {/* Live Countdown */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.1, duration: 0.7 }}
+            className="mt-9 flex items-center gap-3 sm:gap-6 rounded-2xl border border-molten-gold/25 bg-river-abyss/80 px-6 py-4 sm:px-8 sm:py-5 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.6)]"
+          >
+            <CountdownUnit value={countdown.days} label="Days" />
+            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <CountdownUnit value={countdown.hours} label="Hours" />
+            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <CountdownUnit value={countdown.minutes} label="Minutes" />
+            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <CountdownUnit value={countdown.seconds} label="Seconds" />
+          </motion.div>
+
+          {/* Call to Actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3, duration: 0.7 }}
+            className="mt-9 flex flex-wrap items-center justify-center gap-4"
+          >
+            <Link to="/legacy">
+              <Button variant="primary" size="lg" className="flex items-center gap-2">
+                <span>Explore the Legacy</span>
+                <ArrowRight size={16} />
+              </Button>
+            </Link>
+            <Link to="/events">
+              <Button variant="secondary" size="lg">
+                Discover Events
+              </Button>
+            </Link>
+            <Link to="/passes">
+              <Button variant="ember" size="lg" className="flex items-center gap-2">
+                <Flame size={16} />
+                <span>Claim Spectator Pass</span>
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.8, duration: 0.6 }}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2"
+        >
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="h-6 w-6 text-molten-gold/40" />
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* ===== HISTORICAL STATS STRIP ===== */}
+      <section className="relative border-y border-molten-gold/15 bg-river-abyss px-6 py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {[
+              {
+                value: '1928',
+                label: 'Year Established',
+                desc: 'Founded on the Mula riverbanks at Pune',
+                icon: <Anchor className="text-molten-gold" size={20} />,
+              },
+              {
+                value: '99TH',
+                label: 'Edition',
+                desc: 'Uninterrupted heritage towards Centenary',
+                icon: <Flame className="text-mashaal-ember" size={20} />,
+              },
+              {
+                value: '12,000+',
+                label: 'Spectators Annually',
+                desc: 'Crowding the riverbanks every February',
+                icon: <ShieldCheck className="text-champagne" size={20} />,
+              },
+              {
+                value: 'LIMCA',
+                label: 'National Record',
+                desc: "Certified as India's Oldest College Festival",
+                icon: <Award className="text-molten-gold" size={20} />,
+              },
+            ].map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="rounded-2xl border border-molten-gold/10 bg-river-surface/40 p-6 backdrop-blur-sm"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-cinzel text-3xl sm:text-4xl font-bold text-champagne">
+                    {stat.value}
+                  </span>
+                  {stat.icon}
+                </div>
+                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-steel-dim">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-xs text-steel leading-relaxed">{stat.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== SIGNATURE PERFORMANCES PREVIEW ===== */}
+      <section className="bg-obsidian px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16 text-center">
+            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-molten-gold">
+              Nautical & Fire Mastery
+            </span>
+            <h2 className="mt-3 font-cinzel text-3xl font-bold text-gradient-gold sm:text-5xl">
+              Signature Performances
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm text-steel">
+              From daylight collegiate scull sprints to the sacred flame of the night Mashaal Dance.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {SIGNATURE_EVENTS.map((event, i) => (
+              <motion.div
+                key={event.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08 * i }}
+                viewport={{ once: true }}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-molten-gold/15 bg-river-abyss/70 p-7 transition-all duration-500 hover:border-molten-gold/40 hover:bg-river-surface/50 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-molten-gold/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne">
+                      {event.category}
+                    </span>
+                    <span className="font-mono text-xs text-steel-dim">{event.timing}</span>
+                  </div>
+                  <h3 className="mt-4 font-cinzel text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
+                    {event.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-steel font-light">
+                    {event.shortDesc}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-river-mist/30 flex items-center justify-between text-xs">
+                  <span className="text-steel-dim font-mono">{event.period} Regatta</span>
+                  <Link
+                    to="/events"
+                    className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  >
+                    <span>Details</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

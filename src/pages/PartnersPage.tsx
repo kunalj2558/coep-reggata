@@ -1,0 +1,215 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Download, CheckCircle2, Send, Building2, ShieldCheck, Mail, Phone, FileText } from 'lucide-react';
+import PageWrapper from '@/components/ui/PageWrapper';
+import SectionHeader from '@/components/ui/SectionHeader';
+import Button from '@/components/ui/Button';
+import { SPONSORS_DATA } from '@/data/regattaData';
+
+export default function PartnersPage() {
+  const [inquiryName, setInquiryName] = useState('');
+  const [company, setCompany] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [tierInterest, setTierInterest] = useState('Chief Partner');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inquiryName || !email) return;
+
+    // Simulate server submission
+    setTimeout(() => {
+      setSubmitted(true);
+    }, 400);
+  };
+
+  const handleDownloadDeck = () => {
+    // Generate simple PDF/Text download for Partnership Deck
+    const content = `99TH COEP BOAT CLUB REGATTA (EST. 1928)\nTHEME: FORGED IN GLORY - A LEGACY BEYOND TIME\n\nOfficial Corporate Partnership Deck 2027\n\nAudience: 12,000+ On-ground Spectators, 150,000+ Digital Impressions\nVenue: Mula River, Pune\n\nContact: boatclub@coeptech.ac.in | +91 77098 68683`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'COEP_99th_Regatta_Partnership_Deck.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          kicker="Collaborators & Support"
+          title="Partnership & Sponsorship"
+          subtitle="Partner with India's oldest college festival. High visibility across 12,000+ live spectators, national sports media, and global COEP alumni."
+        />
+
+        {/* Partnership Deck Download Banner */}
+        <div className="mb-16 rounded-3xl border-2 border-molten-gold/30 bg-gradient-to-r from-river-abyss via-river-surface/50 to-river-abyss p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="space-y-1 text-center sm:text-left">
+            <h3 className="font-cinzel text-xl font-bold text-champagne">
+              Official 99th Regatta Partnership Deck
+            </h3>
+            <p className="text-xs text-steel">
+              Comprehensive tier deliverables, branding assets, riverbank signage spots, and VIP access rights.
+            </p>
+          </div>
+          <Button
+            variant="primary"
+            size="md"
+            onClick={handleDownloadDeck}
+            className="flex items-center gap-2 whitespace-nowrap"
+          >
+            <Download size={15} />
+            <span>Download Partnership Deck</span>
+          </Button>
+        </div>
+
+        {/* Sponsors Tier Grid */}
+        <div className="mb-20 space-y-12">
+          {['Title Partner', 'Chief Partner', 'Associate Partner', 'Excellence Partner', 'Media Partner'].map((tier) => {
+            const sponsorsInTier = SPONSORS_DATA.filter((s) => s.tier === tier);
+            if (sponsorsInTier.length === 0) return null;
+            return (
+              <div key={tier} className="text-center">
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-molten-gold block mb-6">
+                  {tier}
+                </span>
+                <div className="flex flex-wrap justify-center gap-6">
+                  {sponsorsInTier.map((sp) => (
+                    <motion.div
+                      key={sp.id}
+                      whileHover={{ scale: 1.03 }}
+                      className="flex flex-col items-center justify-center rounded-2xl border border-molten-gold/20 bg-river-abyss p-6 shadow-md min-w-[240px] max-w-xs transition-all hover:border-molten-gold/40"
+                    >
+                      <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white/95 p-4 text-obsidian font-black font-cinzel text-center text-sm shadow-inner">
+                        {sp.logoText}
+                      </div>
+                      <h4 className="mt-4 font-cinzel text-sm font-bold text-champagne">{sp.name}</h4>
+                      <p className="mt-1 text-[11px] text-steel font-light text-center leading-relaxed">{sp.description}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Corporate Partnership Inquiry Form */}
+        <div className="max-w-2xl mx-auto rounded-3xl border border-molten-gold/30 bg-river-abyss p-8 sm:p-10 shadow-2xl">
+          <h3 className="font-cinzel text-2xl font-bold text-champagne text-center mb-2">
+            Corporate Partnership Inquiry
+          </h3>
+          <p className="text-xs text-steel text-center mb-8">
+            Connect directly with the 99th Regatta Sponsorship & Outreach Committee.
+          </p>
+
+          {!submitted ? (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={inquiryName}
+                    onChange={(e) => setInquiryName(e.target.value)}
+                    placeholder="e.g. Vikramaditya Shinde"
+                    className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                    Company / Organisation *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="e.g. Acme Industries Ltd."
+                    className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                    Official Email *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="vikram@acme.com"
+                    className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                    Contact Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+91 98220 12345"
+                    className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                  Partnership Tier of Interest
+                </label>
+                <select
+                  value={tierInterest}
+                  onChange={(e) => setTierInterest(e.target.value)}
+                  className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                >
+                  <option value="Title Partner">Title Partner (Exclusive Naming Rights)</option>
+                  <option value="Chief Partner">Chief Partner (Primary Grandstand Presence)</option>
+                  <option value="Associate Partner">Associate Partner (River Track Branding)</option>
+                  <option value="Excellence Partner">Excellence Partner (Sports & Crew Gear)</option>
+                  <option value="Sustainability Partner">Sustainability & Eco Partner (Jaldoot)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
+                  Message / Collaboration Proposal
+                </label>
+                <textarea
+                  rows={3}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Outline your brand vision or questions regarding the 99th Regatta..."
+                  className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
+                />
+              </div>
+
+              <Button variant="primary" size="md" type="submit" className="w-full mt-2">
+                Submit Corporate Inquiry
+              </Button>
+            </form>
+          ) : (
+            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/20 p-6 text-center text-emerald-200">
+              <CheckCircle2 size={36} className="mx-auto text-emerald-400 mb-2" />
+              <h4 className="font-cinzel text-lg font-bold text-white">Inquiry Received</h4>
+              <p className="text-xs text-emerald-300 mt-1">
+                Thank you, {inquiryName}. Our Head of Sponsorship will contact {email} within 24 hours with our customized proposal.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </PageWrapper>
+  );
+}
