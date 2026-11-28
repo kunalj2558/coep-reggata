@@ -293,42 +293,56 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 * i }}
                 viewport={{ once: true }}
-                className={`card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7 transition-all duration-500 ${
+                className={`card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-500 hover:-translate-y-1.5 ${
                   event.id.includes('mashaal')
-                    ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.2)]'
-                    : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.15)]'
+                    ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.25)]'
+                    : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.2)]'
                 }`}
               >
-                {/* Photographic Atmospheric Background */}
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-35 group-hover:scale-105 transition-all duration-700 pointer-events-none"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/40 pointer-events-none" />
+                <div>
+                  {/* Authentic Regatta Photo Showcase */}
+                  <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner">
+                    <img
+                      src={event.image}
+                      alt={event.title}
+                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
 
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between">
-                    <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest ${
-                      event.id.includes('mashaal')
-                        ? 'bg-mashaal-ember/20 text-mashaal-ember border border-mashaal-ember/30'
-                        : 'bg-molten-gold/15 text-champagne border border-molten-gold/30'
-                    }`}>
-                      {event.category}
-                    </span>
-                    <span className="font-mono text-xs text-steel-dim">{event.timing}</span>
+                    {/* Category Badge & Timing Pills on Image */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                      <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest backdrop-blur-md shadow-sm ${
+                        event.id.includes('mashaal')
+                          ? 'bg-mashaal-ember/30 text-amber-200 border border-mashaal-ember/50'
+                          : 'bg-black/60 text-champagne border border-molten-gold/40'
+                      }`}>
+                        {event.category}
+                      </span>
+                      <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-champagne/90 border border-white/15 shadow-sm">
+                        {event.timing}
+                      </span>
+                    </div>
+
+                    {/* Period tag at bottom right of image */}
+                    <div className="absolute bottom-2.5 right-3 z-10">
+                      <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-steel-dim border border-white/10">
+                        {event.period} Regatta
+                      </span>
+                    </div>
                   </div>
-                  <h3 className="mt-4 font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
+
+                  {/* Title & Description */}
+                  <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
                     {event.title}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-steel font-light">
+                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel font-light">
                     {event.shortDesc}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-5 border-t border-river-mist/30 flex items-center justify-between text-xs">
-                  <span className="text-steel-dim font-mono">{event.period} Regatta</span>
+                <div className="mt-5 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
+                  <span className="text-steel-dim font-mono text-[11px]">COEP Boat Club</span>
                   <Link
                     to="/events"
                     className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"

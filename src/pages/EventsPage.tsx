@@ -75,26 +75,34 @@ export default function EventsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               whileHover={{ y: -6, scale: 1.01 }}
-              className="card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
+              className="card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 transition-all hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
             >
-              {/* Event Photographic Backdrop */}
-              <img
-                src={event.image}
-                alt={event.title}
-                className="absolute inset-0 w-full h-full object-cover opacity-15 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 pointer-events-none"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-obsidian/50 pointer-events-none" />
+              <div>
+                {/* Event Photo Preview Showcase */}
+                <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner">
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
 
-              <div className="relative z-10">
-                {/* Header Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-molten-gold/20 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/30">
-                    {event.category}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-steel-dim">
-                    <Clock size={12} className="text-molten-gold" />
-                    <span>{event.timing}</span>
+                  {/* Header Badges */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                    <span className="rounded-full bg-molten-gold/25 backdrop-blur-md px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/40 shadow-sm">
+                      {event.category}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-champagne border border-white/15 shadow-sm">
+                      <Clock size={11} className="text-molten-gold" />
+                      <span>{event.timing}</span>
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-2.5 right-3 z-10">
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-steel-dim border border-white/10">
+                      {event.period} Programme
+                    </span>
                   </div>
                 </div>
 
@@ -110,12 +118,12 @@ export default function EventsPage() {
                 </div>
 
                 {/* Short Description */}
-                <p className="mt-4 text-sm leading-relaxed text-steel font-light">
+                <p className="mt-3 text-sm leading-relaxed text-steel font-light">
                   {event.shortDesc}
                 </p>
 
                 {/* Spec preview pill */}
-                <div className="mt-6 rounded-xl border border-molten-gold/20 bg-river-abyss/85 p-3 text-xs space-y-1.5 backdrop-blur-sm">
+                <div className="mt-5 rounded-xl border border-molten-gold/20 bg-river-abyss/85 p-3 text-xs space-y-1.5 backdrop-blur-sm">
                   <div className="flex justify-between text-steel">
                     <span className="text-steel-dim font-mono">Craft Length:</span>
                     <span className="font-semibold text-champagne">{event.specs.length}</span>
@@ -128,9 +136,9 @@ export default function EventsPage() {
               </div>
 
               {/* Action */}
-              <div className="mt-7 pt-4 border-t border-river-mist/30 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-steel-dim">
-                  {event.period} Programme
+              <div className="mt-6 pt-4 border-t border-river-mist/30 flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-steel-dim font-mono">
+                  COEP Boat Club
                 </span>
                 <Button
                   variant="secondary"
@@ -165,10 +173,20 @@ export default function EventsPage() {
                 {/* Close Button */}
                 <button
                   onClick={() => setActiveModalEvent(null)}
-                  className="absolute top-6 right-6 flex h-9 w-9 items-center justify-center rounded-full bg-river-surface text-steel hover:text-white"
+                  className="absolute top-6 right-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-steel hover:text-white border border-white/10"
                 >
                   <X size={18} />
                 </button>
+
+                {/* Event Hero Showcase Image in Modal */}
+                <div className="relative h-56 sm:h-64 w-full overflow-hidden rounded-2xl mb-6 border border-molten-gold/30 bg-river-abyss shadow-md">
+                  <img
+                    src={activeModalEvent.image}
+                    alt={activeModalEvent.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-river-abyss via-transparent to-black/25 pointer-events-none" />
+                </div>
 
                 {/* Modal Header */}
                 <div className="flex items-center gap-2 mb-2">

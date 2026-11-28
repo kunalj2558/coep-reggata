@@ -30,7 +30,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Treated Hardwood / Safety Fire Retardant Decking',
       strokeRate: 'Static & Controlled Drift Formations',
     },
-    image: 'https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/1.jpg',
     rules: [
       'Rowers undergo 4 months of fire safety drills and underwater rescue training.',
       'Specially treated non-drip kerosene torches with quick-extinguish water safety protocols.',
@@ -55,7 +55,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '28 - 36 strokes/min',
       oarLength: '2.15 m Double-Bladed Paddle with LED Core',
     },
-    image: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/2.jpg',
     rules: [
       'Synchronized stroke frequency must adhere to live musical cues.',
       'Illuminated paddle tips provide visual reference lines under river lighting.',
@@ -80,7 +80,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '34 - 42 strokes/min',
       oarLength: '3.75 m Sweep Oars / 2.88 m Sculling Oars',
     },
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/3.jpg',
     rules: [
       'FISA standard 500m sprint regulations apply.',
       'Coxswain controls rudder lines and enforces stroke tempo.',
@@ -105,7 +105,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: 'Punting rhythm: 18 - 22 pole plants/min',
       oarLength: '4.5 m (14.7 ft) Bamboo Punt Pole',
     },
-    image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/4.jpg',
     rules: [
       'Requires precise riverbed bottom-sensing and weight distribution.',
       'Interlocking locks ensure structural integrity during standing human pyramids.',
@@ -128,7 +128,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Reinforced Polyethylene & Fiberglass',
       strokeRate: 'Sprint & Maneuver burst cycles',
     },
-    image: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/6.jpg',
     rules: [
       'Knockout tournament rounds between inter-departmental COEP crews.',
       'Points awarded for obstacle completion time and clean balance technique.',
@@ -151,7 +151,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Carbon Hybrid & Wood',
       strokeRate: '26 strokes/min synchronized',
     },
-    image: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=1000&q=80',
+    image: '/gallery/5.jpg',
     historyNote: 'Symbolizes the forward momentum of COEP — direct, powerful, and forged by generations of rowers heading towards the Centenary.',
   },
 ];
