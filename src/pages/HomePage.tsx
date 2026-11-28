@@ -154,35 +154,36 @@ export default function HomePage() {
             </span>
           </motion.h1>
 
-          {/* Hero Narrative Plaque with Guaranteed 100% Contrast across Light & Dark Water */}
+          {/* Subtitle */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.7 }}
-            className={`mt-4 sm:mt-6 max-w-2xl rounded-2xl border px-5 py-4 sm:px-8 sm:py-5 backdrop-blur-xl transition-all duration-300 shadow-2xl ${
-              isLight
-                ? 'bg-white/90 border-molten-gold/40 text-slate-900 shadow-[0_10px_35px_rgba(2,132,199,0.18)]'
-                : 'bg-black/85 border-molten-gold/50 text-champagne shadow-[0_10px_45px_rgba(0,0,0,0.9)]'
-            }`}
+            className="mt-3 sm:mt-5"
           >
             <p
-              className={`font-playfair text-lg italic font-bold sm:text-2xl md:text-3xl ${
-                isLight ? 'text-slate-900' : 'text-champagne font-extrabold'
+              className={`font-playfair text-xl italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
+                isLight ? 'text-slate-900' : 'text-champagne'
               }`}
             >
               A Legacy Beyond Time
             </p>
-            <p
-              className={`mt-2.5 text-xs sm:text-sm md:text-base leading-relaxed ${
-                isLight ? 'text-slate-700 font-medium' : 'text-amber-100 font-normal'
-              }`}
-            >
-              &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
-              <br className="hidden sm:inline" />
-              {' '}Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
-              disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
-            </p>
           </motion.div>
+
+          {/* Core Message */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
+            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed transition-colors duration-300 px-3 ${
+              isLight ? 'text-slate-800 font-medium' : 'text-slate-200 font-normal'
+            }`}
+          >
+            &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
+            <br className="hidden sm:inline" />
+            {' '}Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
+            disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
+          </motion.p>
 
           {/* Live Countdown Card (Responsive & Wrap-safe on all screens) */}
           <motion.div

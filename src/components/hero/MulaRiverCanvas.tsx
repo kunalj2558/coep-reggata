@@ -36,7 +36,7 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
       ref={meshRef}
       geometry={geometry}
       rotation={[-Math.PI / 2.32, 0, 0]}
-      position={[0, -2.4, -4]}
+      position={[0, -3.2, -4]}
     >
       <meshStandardMaterial
         color={isLight ? '#0284c7' : '#cbd5e1'}
@@ -113,12 +113,12 @@ function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
     const x = ((t * 2.2) % 45) - 22;
     groupRef.current.position.x = x;
     // Gentle bobbing on waves
-    groupRef.current.position.y = -1.85 + Math.sin(t * 2.5) * 0.08;
+    groupRef.current.position.y = -2.65 + Math.sin(t * 2.5) * 0.08;
     groupRef.current.rotation.z = Math.sin(t * 2.5) * 0.02;
   });
 
   return (
-    <group ref={groupRef} position={[-15, -1.85, -6]}>
+    <group ref={groupRef} position={[-15, -2.65, -6]}>
       {/* Sleek Racing Scull Hull */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.15, 0.22, 5.5, 16]} />
@@ -190,7 +190,7 @@ function FloatingRiverDiyas({ isLight }: { isLight: boolean }) {
       const d = diyas[i];
       if (d) {
         child.position.x = ((d.baseX + t * d.speed + 22) % 44) - 22;
-        child.position.y = -1.95 + Math.sin(t * 2 + d.phase) * 0.05;
+        child.position.y = -2.75 + Math.sin(t * 2 + d.phase) * 0.05;
       }
     });
   });
@@ -198,7 +198,7 @@ function FloatingRiverDiyas({ isLight }: { isLight: boolean }) {
   return (
     <group ref={groupRef}>
       {diyas.map((d, i) => (
-        <group key={i} position={[d.baseX, -1.95, d.baseZ]}>
+        <group key={i} position={[d.baseX, -2.75, d.baseZ]}>
           {/* Clay Diya Base */}
           <mesh>
             <cylinderGeometry args={[0.1, 0.05, 0.05, 8]} />
@@ -229,13 +229,13 @@ function InteractiveTorchReflection({ isLight }: { isLight: boolean }) {
     if (!lightRef.current) return;
     // Smooth lerp tracking cursor across the 3D water surface
     lightRef.current.position.x += (pointer.x * 14 - lightRef.current.position.x) * 0.08;
-    lightRef.current.position.y += (pointer.y * 4 - 1.2 - lightRef.current.position.y) * 0.08;
+    lightRef.current.position.y += (pointer.y * 4 - 2.5 - lightRef.current.position.y) * 0.08;
   });
 
   return (
     <pointLight
       ref={lightRef}
-      position={[0, -1.2, 3]}
+      position={[0, -2.5, 3]}
       intensity={isLight ? 2.8 : 3.4}
       distance={18}
       color={isLight ? '#38bdf8' : '#F0D98A'}
@@ -293,7 +293,7 @@ export default function MulaRiverCanvas() {
     <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Underlying water base gradient ensuring full coverage across all mobile/desktop aspect ratios */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-[52%] transition-colors duration-500 pointer-events-none ${
+        className={`absolute bottom-0 left-0 right-0 h-[36%] transition-colors duration-500 pointer-events-none ${
           isLight
             ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/70 to-transparent'
             : 'bg-gradient-to-t from-[#cbd5e1]/80 via-[#cbd5e1]/40 to-transparent'
