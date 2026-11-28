@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, X, ZoomIn, ChevronLeft, ChevronRight, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 interface GalleryItem {
   id: number;
@@ -300,9 +301,38 @@ const GALLERY_DATA: GalleryItem[] = [
 type SortOrder = 'default' | 'newest' | 'title';
 
 export default function GalleryPage() {
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(GALLERY_DATA);
   const [selectedCat, setSelectedCat] = useState<string>('All');
   const [sortOrder, setSortOrder] = useState<SortOrder>('default');
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
+
+  useEffect(() => {
+    async function loadDynamicGallery() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data } = await supabase
+          .from('gallery')
+          .select('*')
+          .eq('status', 'published')
+          .order('display_order', { ascending: true });
+
+        if (data && data.length > 0) {
+          const mapped: GalleryItem[] = data.map((d: any) => ({
+            id: d.id,
+            title: d.title,
+            category: d.category,
+            edition: d.edition || '99th Regatta',
+            caption: d.caption || d.description || '',
+            imageUrl: d.image_url,
+          }));
+          setGalleryItems(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to load dynamic gallery from Supabase:', err);
+      }
+    }
+    loadDynamicGallery();
+  }, []);
 
   const categories = [
     'All',
@@ -316,16 +346,16 @@ export default function GalleryPage() {
 
   // Category counts
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: GALLERY_DATA.length };
-    GALLERY_DATA.forEach((item) => {
+    const counts: Record<string, number> = { All: galleryItems.length };
+    galleryItems.forEach((item) => {
       counts[item.category] = (counts[item.category] || 0) + 1;
     });
     return counts;
-  }, []);
+  }, [galleryItems]);
 
   // Filter & Sort
   const filteredItems = useMemo(() => {
-    let items = GALLERY_DATA.filter(
+    let items = galleryItems.filter(
       (item) => selectedCat === 'All' || item.category === selectedCat
     );
 
@@ -336,7 +366,7 @@ export default function GalleryPage() {
     }
 
     return items;
-  }, [selectedCat, sortOrder]);
+  }, [galleryItems, selectedCat, sortOrder]);
 
   // Modal navigation indices
   const currentModalIndex = activeItem ? filteredItems.findIndex((it) => it.id === activeItem.id) : -1;

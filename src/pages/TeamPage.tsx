@@ -1,31 +1,98 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Mail, Instagram, Shield, Users } from 'lucide-react';
+import { Search, Mail, Instagram, Shield, Users, Linkedin } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { COMMITTEE_MEMBERS } from '@/data/regattaData';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+
+interface DepartmentItem {
+  id: string;
+  name: string;
+  description?: string;
+  display_order: number;
+}
+
+interface TeamMemberItem {
+  id: string;
+  name: string;
+  role: string;
+  departmentId: string;
+  department: string;
+  email?: string;
+  instagram?: string;
+  linkedin?: string;
+  image?: string;
+  display_order?: number;
+}
+
+const DEFAULT_DEPARTMENTS: DepartmentItem[] = [
+  { id: 'All', name: 'Full Committee', display_order: 0 },
+  { id: 'leadership', name: 'Executive Leadership', display_order: 1 },
+  { id: 'web-tech', name: 'Web & Technology Operations', display_order: 2 },
+  { id: 'accounts', name: 'Finance & Documentation', display_order: 3 },
+  { id: 'design', name: 'Creative & Visual Design', display_order: 4 },
+  { id: 'esm', name: 'Equipment & Safety (ESM)', display_order: 5 },
+  { id: 'infra', name: 'Infrastructure & Venue', display_order: 6 },
+  { id: 'vfx', name: 'VFX & Media Arts', display_order: 7 },
+  { id: 'media', name: 'Media & PR', display_order: 8 },
+  { id: 'sponsorship', name: 'Sponsorship', display_order: 9 },
+  { id: 'safety', name: 'Safety & Security', display_order: 10 },
+];
 
 export default function TeamPage() {
   const [selectedDept, setSelectedDept] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [departments, setDepartments] = useState<DepartmentItem[]>(DEFAULT_DEPARTMENTS);
+  const [members, setMembers] = useState<TeamMemberItem[]>(COMMITTEE_MEMBERS);
 
-  const departments = [
-    { id: 'All', name: 'Full Committee' },
-    { id: 'leadership', name: 'Executive Leadership' },
-    { id: 'events', name: 'Events & Water Races' },
-    { id: 'safety', name: 'Safety & River Rescue' },
-    { id: 'design', name: 'Design & Visuals' },
-    { id: 'esm', name: 'Equipment & Safety (ESM)' },
-    { id: 'infra', name: 'Infrastructure & Venue' },
-    { id: 'vfx', name: 'VFX & Media Arts' },
-    { id: 'media', name: 'Media & PR' },
-    { id: 'sponsorship', name: 'Sponsorship' },
-    { id: 'alumni', name: 'Alumni Outreach' },
-    { id: 'purchase', name: 'Purchase & Logistics' },
-    { id: 'refreshment', name: 'Hospitality' },
-  ];
+  useEffect(() => {
+    async function loadDynamicTeam() {
+      if (!isSupabaseConfigured) return;
+      try {
+        // 1. Fetch dynamic departments in exact order set by Admin
+        const { data: deptData } = await supabase
+          .from('departments')
+          .select('*')
+          .order('display_order', { ascending: true });
 
-  const filteredMembers = COMMITTEE_MEMBERS.filter((m) => {
+        if (deptData && deptData.length > 0) {
+          setDepartments([
+            { id: 'All', name: 'Full Committee', display_order: 0 },
+            ...deptData,
+          ]);
+        }
+
+        // 2. Fetch published members
+        const { data: memberData } = await supabase
+          .from('team_members')
+          .select('*')
+          .eq('status', 'published')
+          .order('display_order', { ascending: true });
+
+        if (memberData && memberData.length > 0) {
+          const mapped: TeamMemberItem[] = memberData.map((m: any) => ({
+            id: m.id,
+            name: m.name,
+            role: m.role,
+            departmentId: m.department_id || 'leadership',
+            department: m.department_name,
+            email: m.email,
+            instagram: m.instagram,
+            linkedin: m.linkedin,
+            image: m.image,
+            display_order: m.display_order,
+          }));
+          setMembers(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to load dynamic team:', err);
+      }
+    }
+    loadDynamicTeam();
+  }, []);
+
+  const filteredMembers = members.filter((m) => {
     const matchesDept = selectedDept === 'All' || m.departmentId === selectedDept;
     const matchesSearch =
       m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -157,17 +224,17 @@ export default function TeamPage() {
           </div>
         </div>
 
-        {/* Search & Department Filters */}
+        {/* Search & Dynamic Department Tabs */}
         <div className="mb-12 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-molten-gold/15 pb-8">
-          {/* Department Tabs */}
+          {/* Department Tabs dynamically ordered by Admin */}
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-            {departments.slice(0, 7).map((dept) => (
+            {departments.map((dept) => (
               <button
                 key={dept.id}
                 onClick={() => setSelectedDept(dept.id)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
                   selectedDept === dept.id
-                    ? 'bg-molten-gold text-obsidian shadow'
+                    ? 'bg-molten-gold text-obsidian shadow font-bold'
                     : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
                 }`}
               >
@@ -237,6 +304,17 @@ export default function TeamPage() {
                     title="Instagram Profile"
                   >
                     <Instagram size={13} />
+                  </a>
+                )}
+                {member.linkedin && (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                    title="LinkedIn Profile"
+                  >
+                    <Linkedin size={13} />
                   </a>
                 )}
               </div>

@@ -1,15 +1,49 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, MapPin, Search, Sun, Moon, CheckCircle2, AlertCircle } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { SCHEDULE_DATA } from '@/data/regattaData';
+import { ScheduleItem } from '@/types';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function SchedulePage() {
   const [activePeriod, setActivePeriod] = useState<'All' | 'Day' | 'Night'>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [scheduleItems, setScheduleItems] = useState<ScheduleItem[]>(SCHEDULE_DATA);
 
-  const filteredItems = SCHEDULE_DATA.filter((item) => {
+  useEffect(() => {
+    async function loadDynamicSchedule() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data } = await supabase
+          .from('schedule')
+          .select('*')
+          .eq('publication_status', 'published')
+          .order('display_order', { ascending: true });
+
+        if (data && data.length > 0) {
+          const mapped: ScheduleItem[] = data.map((d: any) => ({
+            id: d.id,
+            time: d.time,
+            endTime: d.end_time,
+            title: d.title,
+            category: d.category,
+            venue: d.venue,
+            period: d.period as 'Day' | 'Night',
+            status: d.status as any,
+            description: d.description || '',
+          }));
+          setScheduleItems(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to load dynamic schedule:', err);
+      }
+    }
+    loadDynamicSchedule();
+  }, []);
+
+  const filteredItems = scheduleItems.filter((item) => {
     const matchesPeriod = activePeriod === 'All' || item.period === activePeriod;
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||

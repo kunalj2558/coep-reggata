@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, CheckCircle2, Send, Building2, ShieldCheck, Mail, Phone, FileText } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
 import { SPONSORS_DATA } from '@/data/regattaData';
+import { Sponsor } from '@/types';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function PartnersPage() {
   const [inquiryName, setInquiryName] = useState('');
@@ -14,19 +16,61 @@ export default function PartnersPage() {
   const [tierInterest, setTierInterest] = useState('Chief Partner');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [partners, setPartners] = useState<Sponsor[]>(SPONSORS_DATA);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    async function loadDynamicPartners() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data } = await supabase
+          .from('partners')
+          .select('*')
+          .eq('status', 'published')
+          .order('display_order', { ascending: true });
+
+        if (data && data.length > 0) {
+          const mapped: Sponsor[] = data.map((d: any) => ({
+            id: d.id,
+            name: d.name,
+            tier: d.tier,
+            logoText: d.logo_text || d.name,
+            logo: d.logo,
+            description: d.description || '',
+            website: d.website,
+          }));
+          setPartners(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to load dynamic partners:', err);
+      }
+    }
+    loadDynamicPartners();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inquiryName || !email) return;
 
-    // Simulate server submission
-    setTimeout(() => {
-      setSubmitted(true);
-    }, 400);
+    if (isSupabaseConfigured) {
+      try {
+        await supabase.from('inquiries').insert([{
+          name: inquiryName,
+          company: company || 'Corporate Partner',
+          email,
+          phone,
+          tier: tierInterest,
+          message: message || `Corporate inquiry from ${company} for tier ${tierInterest}`,
+          status: 'pending',
+        }]);
+      } catch (err) {
+        console.error('Failed to sync partnership inquiry:', err);
+      }
+    }
+
+    setSubmitted(true);
   };
 
   const handleDownloadDeck = () => {
-    // Generate simple PDF/Text download for Partnership Deck
     const content = `99TH COEP BOAT CLUB REGATTA (EST. 1928)\nTHEME: FORGED IN GLORY - A LEGACY BEYOND TIME\n\nOfficial Corporate Partnership Deck 2027\n\nAudience: 12,000+ On-ground Spectators, 150,000+ Digital Impressions\nVenue: Mula River, Pune\n\nContact: boatclub@coeptech.ac.in | +91 77098 68683`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
@@ -36,6 +80,9 @@ export default function PartnersPage() {
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  // Extract unique tiers preserving priority order
+  const distinctTiers = Array.from(new Set(partners.map((p) => p.tier)));
 
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
@@ -69,8 +116,8 @@ export default function PartnersPage() {
 
         {/* Sponsors Tier Grid */}
         <div className="mb-20 space-y-12">
-          {['Title Partner', 'Chief Partner', 'Associate Partner', 'Excellence Partner', 'Media Partner'].map((tier) => {
-            const sponsorsInTier = SPONSORS_DATA.filter((s) => s.tier === tier);
+          {distinctTiers.map((tier) => {
+            const sponsorsInTier = partners.filter((s) => s.tier === tier);
             if (sponsorsInTier.length === 0) return null;
             return (
               <div key={tier} className="text-center">
@@ -153,13 +200,13 @@ export default function PartnersPage() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
-                    Contact Number
+                    Phone / Contact
                   </label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98220 12345"
+                    placeholder="+91 98000 00000"
                     className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
                   />
                 </div>
@@ -167,36 +214,37 @@ export default function PartnersPage() {
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
-                  Partnership Tier of Interest
+                  Partnership Tier Interest
                 </label>
                 <select
                   value={tierInterest}
                   onChange={(e) => setTierInterest(e.target.value)}
                   className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
                 >
-                  <option value="Title Partner">Title Partner (Exclusive Naming Rights)</option>
-                  <option value="Chief Partner">Chief Partner (Primary Grandstand Presence)</option>
-                  <option value="Associate Partner">Associate Partner (River Track Branding)</option>
-                  <option value="Excellence Partner">Excellence Partner (Sports & Crew Gear)</option>
-                  <option value="Sustainability Partner">Sustainability & Eco Partner (Jaldoot)</option>
+                  <option value="Title Partner">Title Partner (Primary Branding)</option>
+                  <option value="Chief Partner">Chief Partner (Event Association)</option>
+                  <option value="Associate Partner">Associate Partner (Riverfront Signage)</option>
+                  <option value="Excellence Partner">Excellence Partner (Awards & Trophies)</option>
+                  <option value="Media Partner">Media & Broadcast Partner</option>
+                  <option value="Custom Partnership">Custom Partnership Inquiries</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
-                  Message / Collaboration Proposal
+                  Message / Deliverable Requests
                 </label>
                 <textarea
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Outline your brand vision or questions regarding the 99th Regatta..."
+                  placeholder="Tell us about your brand collaboration objectives..."
                   className="w-full rounded-xl border border-molten-gold/20 bg-river-surface px-3.5 py-2.5 text-xs text-white focus:border-molten-gold focus:outline-none"
                 />
               </div>
 
               <Button variant="primary" size="md" type="submit" className="w-full mt-2">
-                Submit Corporate Inquiry
+                Submit Partnership Inquiry
               </Button>
             </form>
           ) : (
@@ -204,7 +252,7 @@ export default function PartnersPage() {
               <CheckCircle2 size={36} className="mx-auto text-emerald-400 mb-2" />
               <h4 className="font-cinzel text-lg font-bold text-white">Inquiry Received</h4>
               <p className="text-xs text-emerald-300 mt-1">
-                Thank you, {inquiryName}. Our Head of Sponsorship will contact {email} within 24 hours with our customized proposal.
+                Thank you, {inquiryName}. Our Corporate Partnerships Head will review your inquiry for {company} and dispatch the deck to {email}.
               </p>
             </div>
           )}

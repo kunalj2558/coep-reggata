@@ -1,20 +1,62 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Clock, MapPin, Anchor, Flame, Shield, Award, Sparkles } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
 import { SIGNATURE_EVENTS } from '@/data/regattaData';
-import { RegattaEvent } from '@/types';
+import { RegattaEvent, EventCategory } from '@/types';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function EventsPage() {
+  const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [selectedPeriod, setSelectedPeriod] = useState<'All' | 'Day' | 'Night'>('All');
   const [activeModalEvent, setActiveModalEvent] = useState<RegattaEvent | null>(null);
 
+  useEffect(() => {
+    async function loadDynamicEvents() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data } = await supabase
+          .from('events')
+          .select('*')
+          .or('status.eq.published,status.is.null')
+          .order('display_order', { ascending: true });
+
+        if (data && data.length > 0) {
+          const mapped: RegattaEvent[] = data.map((d: any) => ({
+            id: d.id,
+            title: d.title,
+            category: (d.category as EventCategory) || 'Olympic Racing',
+            shortDesc: d.short_desc || d.shortDesc,
+            fullDesc: d.full_desc || d.fullDesc || '',
+            timing: d.timing,
+            period: (d.period as 'Day' | 'Night') || 'Day',
+            venue: d.venue || 'Mula River Arena',
+            specs: d.specs || {
+              length: '7.5 m',
+              weight: '25 kg',
+              crew: '4 Rowers',
+              material: 'Carbon Composite / Teak',
+              strokeRate: '28-32 spm',
+            },
+            image: d.image || '/gallery/1.jpg',
+            rules: d.rules || [],
+            historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
+          }));
+          setEvents(mapped);
+        }
+      } catch (err) {
+        console.error('Failed to load dynamic events from Supabase:', err);
+      }
+    }
+    loadDynamicEvents();
+  }, []);
+
   const categories = ['All', 'Signature Climax', 'Artistry', 'Olympic Racing', 'Tradition', 'Competitive', 'Display'];
 
-  const filteredEvents = SIGNATURE_EVENTS.filter((ev) => {
+  const filteredEvents = events.filter((ev) => {
     const matchesCat = selectedCategory === 'All' || ev.category === selectedCategory;
     const matchesPeriod = selectedPeriod === 'All' || ev.period === selectedPeriod;
     return matchesCat && matchesPeriod;
@@ -81,10 +123,15 @@ export default function EventsPage() {
                 {/* Event Photo Preview Showcase */}
                 <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner">
                   <img
-                    src={event.image}
+                    src={event.image || '/gallery/1.jpg'}
                     alt={event.title}
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                     loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.onerror = null;
+                      target.src = '/gallery/1.jpg';
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
 

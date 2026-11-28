@@ -4,7 +4,9 @@ import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
+import { RegattaEvent, EventCategory } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 // Lazy load 3D Canvas to guarantee that 3D rendering never blocks initial render
 const MulaRiverCanvas = lazy(() => import('@/components/hero/MulaRiverCanvas'));
@@ -46,6 +48,47 @@ export default function HomePage() {
   const countdown = useCountdown(REGATTA_DATE);
   const { theme } = useTheme();
   const isLight = theme === 'light';
+  const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
+
+  useEffect(() => {
+    async function loadDynamicEvents() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data } = await supabase
+          .from('events')
+          .select('*')
+          .or('status.eq.published,status.is.null')
+          .order('display_order', { ascending: true })
+          .limit(6);
+
+        if (data && data.length > 0) {
+          const mapped: RegattaEvent[] = data.map((d: any) => ({
+            id: d.id,
+            title: d.title,
+            category: (d.category as EventCategory) || 'Olympic Racing',
+            shortDesc: d.short_desc || d.shortDesc,
+            fullDesc: d.full_desc || d.fullDesc || '',
+            timing: d.timing,
+            period: (d.period as 'Day' | 'Night') || 'Day',
+            venue: d.venue || 'Mula River Arena',
+            specs: d.specs || {
+              length: '7.5 m',
+              weight: '25 kg',
+              crew: '4 Rowers',
+              material: 'Carbon Composite / Teak',
+              strokeRate: '28-32 spm',
+            },
+            image: d.image || '/gallery/1.jpg',
+            historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
+          }));
+          setEvents(mapped);
+        }
+      } catch (err) {
+        // fallback
+      }
+    }
+    loadDynamicEvents();
+  }, []);
 
   return (
     <>
@@ -286,7 +329,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {SIGNATURE_EVENTS.map((event, i) => (
+            {events.map((event, i) => (
               <motion.div
                 key={event.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -303,10 +346,15 @@ export default function HomePage() {
                   {/* Authentic Regatta Photo Showcase */}
                   <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner">
                     <img
-                      src={event.image}
+                      src={event.image || '/gallery/1.jpg'}
                       alt={event.title}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                       loading="lazy"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.onerror = null;
+                        target.src = '/gallery/1.jpg';
+                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
 
