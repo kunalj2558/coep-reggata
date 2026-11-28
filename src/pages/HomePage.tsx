@@ -1,11 +1,10 @@
 import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
 import { useTheme } from '@/context/ThemeContext';
-import { ambienceEngine } from '@/lib/ambienceAudio';
 
 // Lazy load 3D Canvas to guarantee that 3D rendering never blocks initial render
 const MulaRiverCanvas = lazy(() => import('@/components/hero/MulaRiverCanvas'));
@@ -47,11 +46,6 @@ export default function HomePage() {
   const countdown = useCountdown(REGATTA_DATE);
   const { theme } = useTheme();
   const isLight = theme === 'light';
-  const [isAudioOn, setIsAudioOn] = useState(false);
-
-  useEffect(() => {
-    setIsAudioOn(ambienceEngine.active);
-  }, []);
 
   return (
     <>
@@ -100,43 +94,6 @@ export default function HomePage() {
               99TH REGATTA • EST. 1928 • ROAD TO CENTENARY
             </span>
           </motion.div>
-
-          {/* Ambient Soundscape Experience Pill */}
-          <motion.button
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            onClick={async () => {
-              if (isAudioOn) {
-                ambienceEngine.stop();
-                setIsAudioOn(false);
-              } else {
-                const ok = await ambienceEngine.start();
-                setIsAudioOn(ok);
-              }
-            }}
-            className={`mb-4 sm:mb-6 flex items-center gap-2 rounded-full border px-3.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider backdrop-blur-md transition-all shadow-md ${
-              isAudioOn
-                ? 'border-molten-gold bg-molten-gold/20 text-molten-gold'
-                : 'border-molten-gold/30 bg-river-surface/60 text-champagne hover:border-molten-gold hover:text-molten-gold'
-            }`}
-          >
-            {isAudioOn ? (
-              <>
-                <div className="flex items-end gap-[2px] h-2.5">
-                  <span className="w-0.5 h-2 bg-molten-gold rounded-full animate-pulse" />
-                  <span className="w-0.5 h-1 bg-champagne rounded-full animate-bounce" />
-                  <span className="w-0.5 h-2.5 bg-molten-gold rounded-full animate-pulse" />
-                </div>
-                <span>Mula River & Flame Ambience: ACTIVE</span>
-              </>
-            ) : (
-              <>
-                <Volume2 size={12} className="text-molten-gold" />
-                <span>🎧 Tap to Immerse in 99th Regatta Soundscape</span>
-              </>
-            )}
-          </motion.button>
 
           {/* Monumental Hero Typography with Theme-Aware Depth */}
           <motion.h1
