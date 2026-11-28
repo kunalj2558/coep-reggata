@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Compass, RotateCcw, Volume2, VolumeX, Sparkles } from 'lucide-react';
 import { SIGNATURE_EVENTS, SCHEDULE_DATA, RIVER_LANDMARKS, BOAT_FLEET, REGATTA_METADATA } from '@/data/regattaData';
 import { ambienceEngine } from '@/lib/ambienceAudio';
+import { useTheme } from '@/context/ThemeContext';
 
 interface Message {
   id: string;
@@ -21,6 +22,8 @@ const PREDEFINED_PROMPTS = [
 ];
 
 export default function RowanAssistant() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([
@@ -98,29 +101,31 @@ export default function RowanAssistant() {
   return (
     <>
       {/* Sound Toggle floating pill (Responsive on Mobile & Desktop) */}
-      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-1.5 sm:gap-2 rounded-full border border-molten-gold/25 bg-river-abyss/85 px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-md shadow-lg transition-all hover:border-molten-gold">
+      <div className={`fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-md transition-all ${
+        isLight
+          ? 'bg-white/90 border-molten-gold/40 text-slate-800 shadow-md'
+          : 'bg-river-abyss/90 border-molten-gold/30 text-champagne shadow-lg'
+      }`}>
         <button
           onClick={toggleSound}
-          className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-champagne"
-          title="Toggle River & Fire Ambience"
+          className="flex items-center gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wider"
+          title="Toggle Mula River Soundscape"
         >
           {soundEnabled ? (
             <>
               {/* Animated Jumping Equalizer Waveform */}
-              <div className="flex items-end gap-[2px] h-3 px-0.5" title="Playing Mula River Ambience">
+              <div className="flex items-end gap-[2px] h-3 px-0.5">
                 <span className="w-0.5 h-2.5 bg-molten-gold rounded-full animate-pulse" />
                 <span className="w-0.5 h-1.5 bg-champagne rounded-full animate-bounce" />
                 <span className="w-0.5 h-3 bg-molten-gold rounded-full animate-pulse" />
                 <span className="w-0.5 h-2 bg-champagne rounded-full animate-bounce" />
               </div>
-              <span className="hidden xs:inline">Ambience: </span>
-              <span className="text-molten-gold font-bold">ON</span>
+              <span className="text-molten-gold font-bold">Sound: ON</span>
             </>
           ) : (
             <>
-              <VolumeX size={13} className="text-steel sm:size-4" />
-              <span className="hidden xs:inline">Ambience: </span>
-              <span className="text-steel">OFF</span>
+              <VolumeX size={14} className={isLight ? 'text-slate-500' : 'text-steel-dim'} />
+              <span className={isLight ? 'text-slate-600 font-medium' : 'text-steel'}>Sound: OFF</span>
             </>
           )}
         </button>

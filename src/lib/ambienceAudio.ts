@@ -1,13 +1,16 @@
 // =======================================================================
-// 99TH COEP BOAT CLUB REGATTA — MULA RIVER & TWILIGHT AUDIO AMBIENCE
-// Procedural Web Audio API sound generator for river waves & nautical chords
-// Zero external file dependency; guaranteed browser gesture compatibility
+// 99TH COEP BOAT CLUB REGATTA — SOOTHING RIVER & NAUTICAL HARMONIC SOUNDSCAPE
+// Soft, relaxing procedural audio: gentle river water flow + soothing acoustic chimes
+// Zero harsh static, zero electronic buzz; warm, organic, and peaceful
 // =======================================================================
 
 class AmbienceEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private isPlaying = false;
+  private chimeTimer: ReturnType<typeof setInterval> | null = null;
+  private noiseSource: AudioBufferSourceNode | null = null;
+  private lfo: OscillatorNode | null = null;
 
   async start(): Promise<boolean> {
     try {
@@ -20,23 +23,22 @@ class AmbienceEngine {
         this.ctx = new AudioCtx();
       }
 
-      // Crucial: Unlock suspended audio state from user gesture
       if (this.ctx.state === 'suspended') {
         await this.ctx.resume();
       }
 
       const now = this.ctx.currentTime;
       this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.setValueAtTime(0.001, now);
-      // Smooth fade-in to audible, soothing volume (0.25)
-      this.masterGain.gain.exponentialRampToValueAtTime(0.25, now + 0.8);
+      this.masterGain.gain.setValueAtTime(0.0001, now);
+      // Soft, gentle master volume (0.09) with 1.2s gradual swell
+      this.masterGain.gain.exponentialRampToValueAtTime(0.09, now + 1.2);
       this.masterGain.connect(this.ctx.destination);
 
-      // 1. Organic River Wave Swell: Modulated resonant bandpass filter on pink/white noise
-      this.createRiverWaves(now);
+      // 1. Soft Brown-Noise River Stream (Natural gentle water lapping, zero harsh hiss)
+      this.createGentleRiverWater(now);
 
-      // 2. Cinematic Twilight Harmonics: Gentle golden chord (A2 + E3 + C#4)
-      this.createAtmosphericHarmonics(now);
+      // 2. Peaceful Pentatonic River Chimes (Warm, slow, contemplative acoustic tones)
+      this.startGentleRiverChimes();
 
       this.isPlaying = true;
       return true;
@@ -47,73 +49,111 @@ class AmbienceEngine {
     }
   }
 
-  private createRiverWaves(now: number) {
+  private createGentleRiverWater(now: number) {
     if (!this.ctx || !this.masterGain) return;
 
-    // Generate 3 seconds of looped white noise buffer
-    const bufferSize = this.ctx.sampleRate * 3;
+    // Generate 4 seconds of organic Brown Noise (integrated noise = warm natural stream)
+    const bufferSize = this.ctx.sampleRate * 4;
     const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
     const output = noiseBuffer.getChannelData(0);
+
+    let lastOut = 0.0;
     for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
+      const white = Math.random() * 2 - 1;
+      output[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = output[i];
+      output[i] *= 4.0; // Volume normalization
     }
 
-    const whiteNoise = this.ctx.createBufferSource();
-    whiteNoise.buffer = noiseBuffer;
-    whiteNoise.loop = true;
+    this.noiseSource = this.ctx.createBufferSource();
+    this.noiseSource.buffer = noiseBuffer;
+    this.noiseSource.loop = true;
 
-    // Resonant lowpass filter simulating water lapping against riverbanks
+    // Warm Butterworth low-pass filter (cutoff 160Hz - soft sub-aquatic water flow)
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(350, now);
-    filter.Q.setValueAtTime(2.5, now);
+    filter.frequency.setValueAtTime(160, now);
+    filter.Q.setValueAtTime(0.7, now); // Critically damped: zero harsh resonance or whistling
 
-    // LFO to oscillate water waves (~0.2 Hz swell period)
-    const lfo = this.ctx.createOscillator();
-    lfo.frequency.setValueAtTime(0.22, now);
+    // Slow LFO for gentle water breathing rhythm (~0.14 Hz = 7-second swell)
+    this.lfo = this.ctx.createOscillator();
+    this.lfo.type = 'sine';
+    this.lfo.frequency.setValueAtTime(0.14, now);
+
     const lfoGain = this.ctx.createGain();
-    lfoGain.gain.setValueAtTime(220, now);
-    lfo.connect(lfoGain);
+    lfoGain.gain.setValueAtTime(45, now); // Subtle modulation ±45 Hz
+
+    this.lfo.connect(lfoGain);
     lfoGain.connect(filter.frequency);
 
-    const waveGain = this.ctx.createGain();
-    waveGain.gain.setValueAtTime(0.4, now);
+    const waterGain = this.ctx.createGain();
+    waterGain.gain.setValueAtTime(0.35, now);
 
-    whiteNoise.connect(filter);
-    filter.connect(waveGain);
-    waveGain.connect(this.masterGain);
+    this.noiseSource.connect(filter);
+    filter.connect(waterGain);
+    waterGain.connect(this.masterGain);
 
-    whiteNoise.start(now);
-    lfo.start(now);
+    this.noiseSource.start(now);
+    this.lfo.start(now);
   }
 
-  private createAtmosphericHarmonics(now: number) {
+  private startGentleRiverChimes() {
     if (!this.ctx || !this.masterGain) return;
 
-    // Golden twilight chord: 110Hz (A2), 220Hz (A3), 329.63Hz (E4)
-    const notes = [
-      { freq: 110, type: 'triangle' as OscillatorType, vol: 0.18, detune: 0 },
-      { freq: 220, type: 'sine' as OscillatorType, vol: 0.12, detune: 4 },
-      { freq: 329.63, type: 'sine' as OscillatorType, vol: 0.08, detune: -4 },
-    ];
+    // Calming D Major pentatonic scale notes (warm, soothing, nautical reflection)
+    const scale = [293.66, 369.99, 440.0, 587.33, 659.25, 880.0]; // D4, F#4, A4, D5, E5, A5
 
-    notes.forEach((note) => {
-      if (!this.ctx || !this.masterGain) return;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
+    const playRandomChime = () => {
+      if (!this.ctx || !this.masterGain || !this.isPlaying) return;
 
-      osc.type = note.type;
-      osc.frequency.setValueAtTime(note.freq, now);
-      osc.detune.setValueAtTime(note.detune, now);
-      gain.gain.setValueAtTime(note.vol, now);
+      try {
+        const now = this.ctx.currentTime;
+        const freq = scale[Math.floor(Math.random() * scale.length)] || 440;
 
-      osc.connect(gain);
-      gain.connect(this.masterGain);
-      osc.start(now);
-    });
+        // Primary warm bell sine
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const chimeGain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        // Faint octave overtone for glass-harp warmth
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        chimeGain.gain.setValueAtTime(0.0001, now);
+        chimeGain.gain.linearRampToValueAtTime(0.025, now + 0.06); // Soft touch attack
+        chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2); // Long soothing decay
+
+        osc1.connect(chimeGain);
+        osc2.connect(chimeGain);
+        chimeGain.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 3.4);
+        osc2.stop(now + 3.4);
+      } catch {
+        // Ignore
+      }
+    };
+
+    // Play initial gentle note after a brief pause
+    setTimeout(playRandomChime, 800);
+
+    // Play periodic relaxing notes every 3.8 to 5.5 seconds
+    this.chimeTimer = setInterval(() => {
+      playRandomChime();
+    }, 4200);
   }
 
   stop() {
+    if (this.chimeTimer) {
+      clearInterval(this.chimeTimer);
+      this.chimeTimer = null;
+    }
+
     if (!this.ctx || !this.masterGain) {
       this.isPlaying = false;
       return;
@@ -122,16 +162,25 @@ class AmbienceEngine {
     try {
       const now = this.ctx.currentTime;
       this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      // Gentle fade-out (0.4s)
+      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
 
       setTimeout(() => {
+        if (this.noiseSource) {
+          try { this.noiseSource.stop(); } catch { /* Ignore */ }
+          this.noiseSource = null;
+        }
+        if (this.lfo) {
+          try { this.lfo.stop(); } catch { /* Ignore */ }
+          this.lfo = null;
+        }
         if (this.ctx && this.ctx.state !== 'closed') {
           this.ctx.close();
           this.ctx = null;
         }
         this.masterGain = null;
         this.isPlaying = false;
-      }, 400);
+      }, 450);
     } catch {
       this.isPlaying = false;
     }
