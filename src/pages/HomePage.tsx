@@ -80,19 +80,27 @@ export default function HomePage() {
 
         {/* Hero Content */}
         <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
-          {/* Edition & Centenary Badge */}
+          {/* Royal Centenary Insignia Badge */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7 }}
-            className={`mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 rounded-full border border-molten-gold/40 px-3 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md shadow-lg max-w-[95vw] ${
-              isLight ? 'bg-white/85 text-molten-gold' : 'bg-river-abyss/80 text-molten-gold'
+            className={`mb-5 sm:mb-7 inline-flex items-center gap-2 sm:gap-3 rounded-full border px-4 py-1.5 sm:px-5 sm:py-2 backdrop-blur-xl transition-all duration-300 shadow-md ${
+              isLight
+                ? 'border-molten-gold/40 bg-gradient-to-r from-amber-50/90 via-white/95 to-amber-50/90 text-amber-950 shadow-[0_2px_15px_rgba(212,175,55,0.15)]'
+                : 'border-molten-gold/50 bg-gradient-to-r from-molten-gold/15 via-black/85 to-molten-gold/15 text-champagne shadow-[0_0_25px_rgba(212,175,55,0.2)]'
             }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-molten-gold animate-ping flex-shrink-0" />
-            <span className="font-mono text-[8px] xs:text-[9px] sm:text-[10px] font-bold tracking-[0.2em] xs:tracking-[0.3em] sm:tracking-[0.4em] uppercase truncate">
-              99TH REGATTA • EST. 1928 • ROAD TO CENTENARY
-            </span>
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-molten-gold/20 border border-molten-gold/40 text-molten-gold flex-shrink-0">
+              <Flame size={12} className="animate-pulse" />
+            </div>
+            <div className="flex items-center gap-1.5 sm:gap-2.5 font-cinzel text-[9px] xs:text-[10px] sm:text-xs font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase">
+              <span>99TH REGATTA</span>
+              <span className="text-molten-gold/50">•</span>
+              <span>EST. 1928</span>
+              <span className="text-molten-gold/50">•</span>
+              <span className="text-molten-gold">ROAD TO CENTENARY</span>
+            </div>
           </motion.div>
 
           {/* Monumental Hero Typography with Theme-Aware Depth */}
