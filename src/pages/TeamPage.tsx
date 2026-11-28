@@ -160,41 +160,30 @@ export default function TeamPage() {
     image: undefined,
   };
 
-  const kunal = members.find(
-    (m) =>
-      m.id === 'wt1' ||
-      m.role.toLowerCase().includes('web') ||
-      m.name.toLowerCase().includes('kunal')
-  ) || {
-    id: 'wt1',
-    name: 'Kunal Jadhav',
-    role: 'Head of Web and Tech',
-    department: 'Digital Infrastructure & CMS',
-    departmentId: 'web-tech',
-    email: 'kunaljadhav4222@gmail.com',
-    image: undefined,
-  };
+  const execIds = new Set([incharge.id, secretary.id, coordinator.id, 'ri', 'rs', 'rcc']);
 
-  const execIds = new Set([incharge.id, secretary.id, coordinator.id, kunal.id, 'ri', 'rs', 'rcc', 'wt1']);
+  const filteredMembers = members
+    .filter((m) => {
+      // Exclude top 3 executive leaders (Incharge, Secretary, Chief Coordinator)
+      if (execIds.has(m.id) || m.role.toLowerCase().includes('incharge')) {
+        return false;
+      }
 
-  const filteredMembers = members.filter((m) => {
-    // Exclude executive quad leaders (shown above in executive leadership)
-    if (
-      execIds.has(m.id) ||
-      m.role.toLowerCase().includes('incharge') ||
-      m.name.toLowerCase().includes('kunal') ||
-      (m.email && m.email.toLowerCase().includes('kunaljadhav'))
-    ) {
-      return false;
-    }
-
-    const matchesDept = selectedDept === 'All' || m.departmentId === selectedDept;
-    const matchesSearch =
-      m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      m.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      m.department.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesDept && matchesSearch;
-  });
+      const matchesDept = selectedDept === 'All' || m.departmentId === selectedDept;
+      const matchesSearch =
+        m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        m.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        m.department.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesDept && matchesSearch;
+    })
+    .sort((a, b) => {
+      // Kunal Jadhav (Head of Web and Tech) is in 1st order among heads
+      const aIsKunal = a.id === 'wt1' || a.name.toLowerCase().includes('kunal');
+      const bIsKunal = b.id === 'wt1' || b.name.toLowerCase().includes('kunal');
+      if (aIsKunal && !bIsKunal) return -1;
+      if (!aIsKunal && bIsKunal) return 1;
+      return (a.display_order || 0) - (b.display_order || 0);
+    });
 
   const inchargePhoto = formatPhotoUrl(incharge.image);
   const inchargeInitials = incharge.name
@@ -220,14 +209,6 @@ export default function TeamPage() {
     .slice(0, 2)
     .join('');
 
-  const kunalPhoto = formatPhotoUrl(kunal.image);
-  const kunalInitials = kunal.name
-    .split(' ')
-    .map((n) => n[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('');
-
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-28 sm:pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -237,7 +218,7 @@ export default function TeamPage() {
           subtitle="Guided by esteemed university faculty and student visionaries driving 99 years of aquatic dominance and collegiate festival excellence."
         />
 
-        {/* Executive Quad Leadership Showcase: Incharge, Secretary, Chief Coordinator, Web & Tech Head */}
+        {/* Executive Leadership Showcase: Incharge, Secretary, Chief Coordinator */}
         <div className="mb-20">
           <div className="flex items-center gap-2 mb-8">
             <span className="h-2.5 w-2.5 rounded-full bg-molten-gold animate-pulse" />
@@ -246,7 +227,7 @@ export default function TeamPage() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* 1. Regatta Incharge (Faculty Governance) */}
             <div className="card-prestige group rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
               <div>
@@ -461,86 +442,6 @@ export default function TeamPage() {
                   </span>
                 )}
                 <span className="text-[10px] font-mono text-steel-dim">Coordinator</span>
-              </div>
-            </div>
-
-            {/* 4. Head of Web and Tech (Kunal Jadhav) */}
-            <div className="card-prestige group rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
-              <div>
-                {/* Big Impressive Portrait Showcase */}
-                <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  {kunalPhoto ? (
-                    <img
-                      src={kunalPhoto}
-                      alt={kunal.name}
-                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                      <div className="h-28 w-28 rounded-2xl border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                        <Code2 className="text-molten-gold" size={48} />
-                      </div>
-                      <span className="font-cinzel text-2xl font-black text-champagne">
-                        {kunal.name}
-                      </span>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
-                        {kunal.role}
-                      </span>
-                      <span className="text-[11px] text-steel-dim font-mono mt-1">
-                        {kunal.department || 'Digital Infrastructure & CMS'}
-                      </span>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm flex items-center gap-1.5">
-                      <Code2 size={11} className="text-molten-gold" />
-                      <span>Web & Tech Ops</span>
-                    </span>
-                  </div>
-                  <div className="absolute top-3 right-3 z-10">
-                    <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 backdrop-blur-md shadow-sm">
-                      Live
-                    </span>
-                  </div>
-                  {kunalPhoto && (
-                    <div className="absolute bottom-3 left-3 right-3 z-10">
-                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{kunal.name}</p>
-                      <p className="text-[11px] font-mono text-molten-gold">{kunal.role}</p>
-                    </div>
-                  )}
-                </div>
-
-                <h3 className="font-cinzel text-2xl font-bold text-gold-foil">
-                  {kunal.name}
-                </h3>
-                <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  {kunal.role}
-                </p>
-                <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  {kunal.department || 'Digital Infrastructure & CMS'}
-                </p>
-                <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-                  Architect of the 99th Regatta digital platform, live spectator pass engine, 3D naval fleet, and real-time CMS.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-molten-gold/15 flex items-center justify-between">
-                {kunal.email ? (
-                  <a
-                    href={`mailto:${kunal.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
-                  >
-                    <Mail size={13} className="shrink-0" />
-                    <span className="truncate">{kunal.email}</span>
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-champagne">Web & Tech Lead</span>
-                )}
-                <span className="text-[10px] font-mono text-steel-dim">Web & Tech</span>
               </div>
             </div>
           </div>
