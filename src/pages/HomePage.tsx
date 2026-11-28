@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
+import { useTheme } from '@/context/ThemeContext';
 
 // Lazy load 3D Canvas to guarantee that 3D rendering never blocks initial render
 const MulaRiverCanvas = lazy(() => import('@/components/hero/MulaRiverCanvas'));
@@ -43,6 +44,8 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 
 export default function HomePage() {
   const countdown = useCountdown(REGATTA_DATE);
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   return (
     <>
@@ -51,14 +54,26 @@ export default function HomePage() {
         {/* 3D River Surface with Embers & Boat Silhouette */}
         <Suspense
           fallback={
-            <div className="absolute inset-0 bg-gradient-to-b from-[#060709] via-[#09111c] to-[#060709] opacity-90" />
+            <div
+              className={`absolute inset-0 transition-colors duration-500 ${
+                isLight
+                  ? 'bg-gradient-to-b from-[#faf8f5] via-[#e0f2fe] to-[#0284c7]'
+                  : 'bg-gradient-to-b from-[#060709] via-[#09111c] to-[#ffffff]'
+              } opacity-90`}
+            />
           }
         >
           <MulaRiverCanvas />
         </Suspense>
 
-        {/* Cinematic Vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_45%,transparent_20%,rgba(6,7,9,0.92)_100%)] pointer-events-none" />
+        {/* Cinematic Vignette adapted to preserve dynamic water level visibility */}
+        <div
+          className={`absolute inset-0 pointer-events-none transition-colors duration-500 ${
+            isLight
+              ? 'bg-[radial-gradient(ellipse_80%_60%_at_50%_35%,transparent_50%,rgba(250,248,245,0.3)_100%)]'
+              : 'bg-[radial-gradient(ellipse_80%_60%_at_50%_35%,transparent_40%,rgba(6,7,9,0.35)_100%)]'
+          }`}
+        />
 
         {/* Ambient Gold & Ember Flares */}
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten-gold/[0.04] blur-[140px]" />
@@ -70,34 +85,42 @@ export default function HomePage() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7 }}
-            className="mb-6 flex items-center gap-3 rounded-full border border-molten-gold/30 bg-river-abyss/70 px-4 py-1.5 backdrop-blur-md"
+            className={`mb-6 flex items-center gap-3 rounded-full border border-molten-gold/40 px-4 py-1.5 backdrop-blur-md shadow-lg ${
+              isLight ? 'bg-white/85 text-molten-gold' : 'bg-river-abyss/80 text-molten-gold'
+            }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-molten-gold animate-ping" />
-            <span className="font-mono text-[10px] font-bold tracking-[0.4em] text-molten-gold uppercase">
+            <span className="font-mono text-[10px] font-bold tracking-[0.4em] uppercase">
               99TH REGATTA • EST. 1928 • ROAD TO CENTENARY
             </span>
           </motion.div>
 
-          {/* Monumental Hero Typography */}
+          {/* Monumental Hero Typography with High Contrast Drop Shadow */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="font-cinzel text-5xl font-black leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl"
+            className="font-cinzel text-5xl font-black leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
           >
             <span className="text-gradient-gold text-glow-gold block">
               FORGED IN GLORY
             </span>
           </motion.h1>
 
-          {/* Subtitle */}
+          {/* Subtitle with High Contrast over Blue/White Water */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.7 }}
             className="mt-5"
           >
-            <p className="font-playfair text-xl italic text-steel-light sm:text-2xl md:text-3xl">
+            <p
+              className={`font-playfair text-xl italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
+                isLight
+                  ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
+                  : 'text-slate-950 drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]'
+              }`}
+            >
               A Legacy Beyond Time
             </p>
           </motion.div>
@@ -107,7 +130,11 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="mt-6 max-w-2xl text-sm leading-relaxed text-steel sm:text-base font-light"
+            className={`mt-6 max-w-2xl text-sm leading-relaxed sm:text-base font-medium transition-colors duration-300 ${
+              isLight
+                ? 'text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]'
+                : 'text-slate-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.8)]'
+            }`}
           >
             &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
             <br />
@@ -115,19 +142,23 @@ export default function HomePage() {
             disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
           </motion.p>
 
-          {/* Live Countdown */}
+          {/* Live Countdown Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.7 }}
-            className="mt-9 flex items-center gap-3 sm:gap-6 rounded-2xl border border-molten-gold/25 bg-river-abyss/80 px-6 py-4 sm:px-8 sm:py-5 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.6)]"
+            className={`mt-9 flex items-center gap-3 sm:gap-6 rounded-2xl border border-molten-gold/40 px-6 py-4 sm:px-8 sm:py-5 backdrop-blur-xl transition-all duration-300 ${
+              isLight
+                ? 'bg-slate-900/85 text-white shadow-[0_10px_35px_rgba(2,132,199,0.35)]'
+                : 'bg-black/90 text-white shadow-[0_10px_40px_rgba(0,0,0,0.7)]'
+            }`}
           >
             <CountdownUnit value={countdown.days} label="Days" />
-            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
             <CountdownUnit value={countdown.hours} label="Hours" />
-            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
             <CountdownUnit value={countdown.minutes} label="Minutes" />
-            <span className="text-xl sm:text-2xl text-molten-gold/30">:</span>
+            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
             <CountdownUnit value={countdown.seconds} label="Seconds" />
           </motion.div>
 

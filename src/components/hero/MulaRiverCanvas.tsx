@@ -1,28 +1,31 @@
 import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { useTheme } from '@/context/ThemeContext';
 
 // Procedural animated river surface
-function WaterSurface() {
+// Light theme: Rich deep river blue (#0284c7 / #0369a1)
+// Dark theme: Luminous moonlit silver-white (#ffffff)
+function WaterSurface({ isLight }: { isLight: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
 
-  // Create geometry with sufficient subdivisions for wave distortion
+  // Create geometry with subdivisions for dynamic wave distortion
   const geometry = useMemo(() => new THREE.PlaneGeometry(60, 40, 64, 48), []);
 
   useFrame(({ clock }) => {
     if (!meshRef.current) return;
-    const t = clock.getElapsedTime() * 0.8;
+    const t = clock.getElapsedTime() * 0.85;
     const position = geometry.attributes.position;
     if (!position) return;
 
     for (let i = 0; i < position.count; i++) {
       const u = position.getX(i);
       const v = position.getY(i);
-      // Gentle sinusoidal river ripple
+      // Sinusoidal river ripples creating the natural undulating water level
       const z =
-        Math.sin(u * 0.3 + t) * 0.22 +
-        Math.cos(v * 0.4 + t * 0.7) * 0.18 +
-        Math.sin((u + v) * 0.2 + t * 0.5) * 0.12;
+        Math.sin(u * 0.32 + t) * 0.28 +
+        Math.cos(v * 0.42 + t * 0.72) * 0.22 +
+        Math.sin((u + v) * 0.2 + t * 0.5) * 0.14;
       position.setZ(i, z);
     }
     position.needsUpdate = true;
@@ -32,21 +35,23 @@ function WaterSurface() {
     <mesh
       ref={meshRef}
       geometry={geometry}
-      rotation={[-Math.PI / 2.3, 0, 0]}
-      position={[0, -2.5, -4]}
+      rotation={[-Math.PI / 2.32, 0, 0]}
+      position={[0, -2.4, -4]}
     >
       <meshStandardMaterial
-        color="#080e14"
-        roughness={0.15}
-        metalness={0.85}
+        color={isLight ? '#0284c7' : '#ffffff'}
+        emissive={isLight ? '#0369a1' : '#ffffff'}
+        emissiveIntensity={isLight ? 0.35 : 0.75}
+        roughness={isLight ? 0.2 : 0.25}
+        metalness={isLight ? 0.6 : 0.05}
         flatShading={false}
       />
     </mesh>
   );
 }
 
-// Floating golden embers rising from the Mashaal torches
-function FloatingEmbers({ count = 80 }: { count?: number }) {
+// Floating embers / water sparkles rising from the river
+function FloatingEmbers({ count = 80, isLight }: { count?: number; isLight: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const [positions, speeds] = useMemo(() => {
@@ -88,17 +93,17 @@ function FloatingEmbers({ count = 80 }: { count?: number }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.16}
-        color="#D4AF37"
+        color={isLight ? '#d97706' : '#D4AF37'}
         transparent
-        opacity={0.8}
-        blending={THREE.AdditiveBlending}
+        opacity={0.85}
+        blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   );
 }
 
 // Rowing scull silhouette gliding across the river
-function RowingBoatSilhouette() {
+function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
 
   useFrame(({ clock }) => {
@@ -108,43 +113,54 @@ function RowingBoatSilhouette() {
     const x = ((t * 2.2) % 45) - 22;
     groupRef.current.position.x = x;
     // Gentle bobbing on waves
-    groupRef.current.position.y = -1.9 + Math.sin(t * 2.5) * 0.08;
+    groupRef.current.position.y = -1.85 + Math.sin(t * 2.5) * 0.08;
     groupRef.current.rotation.z = Math.sin(t * 2.5) * 0.02;
   });
 
   return (
-    <group ref={groupRef} position={[-15, -1.9, -6]}>
+    <group ref={groupRef} position={[-15, -1.85, -6]}>
       {/* Sleek Racing Scull Hull */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.15, 0.22, 5.5, 16]} />
-        <meshStandardMaterial color="#050608" roughness={0.9} />
+        <meshStandardMaterial
+          color={isLight ? '#0f172a' : '#0a0a0a'}
+          roughness={0.7}
+        />
       </mesh>
 
-      {/* Rower 1 silhouette */}
+      {/* Rowers */}
       <mesh position={[0.6, 0.45, 0]}>
         <sphereGeometry args={[0.22, 12, 12]} />
-        <meshStandardMaterial color="#040507" />
+        <meshStandardMaterial color={isLight ? '#0f172a' : '#050608'} />
       </mesh>
-      {/* Rower 2 silhouette */}
       <mesh position={[-0.8, 0.45, 0]}>
         <sphereGeometry args={[0.22, 12, 12]} />
-        <meshStandardMaterial color="#040507" />
+        <meshStandardMaterial color={isLight ? '#0f172a' : '#050608'} />
       </mesh>
 
       {/* Oars */}
       <mesh position={[0.6, 0.2, 1.2]} rotation={[0.4, 0, 0]}>
         <cylinderGeometry args={[0.03, 0.03, 2.8, 8]} />
-        <meshStandardMaterial color="#D4AF37" metalness={0.6} />
+        <meshStandardMaterial
+          color={isLight ? '#b45309' : '#D4AF37'}
+          metalness={0.6}
+        />
       </mesh>
       <mesh position={[0.6, 0.2, -1.2]} rotation={[-0.4, 0, 0]}>
         <cylinderGeometry args={[0.03, 0.03, 2.8, 8]} />
-        <meshStandardMaterial color="#D4AF37" metalness={0.6} />
+        <meshStandardMaterial
+          color={isLight ? '#b45309' : '#D4AF37'}
+          metalness={0.6}
+        />
       </mesh>
     </group>
   );
 }
 
 export default function MulaRiverCanvas() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const [hasWebGL, setHasWebGL] = useState(true);
   const [isLowPerformance, setIsLowPerformance] = useState(false);
 
@@ -163,17 +179,33 @@ export default function MulaRiverCanvas() {
   if (!hasWebGL || isLowPerformance) {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Cinematic static gradient and animated CSS river lights */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060709] via-[#09111c] to-[#060709] opacity-95" />
-        <div className="absolute bottom-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(212,175,55,0.12),transparent_70%)] animate-pulse" />
-        {/* Floating CSS embers */}
+        {isLight ? (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-b from-[#faf8f5] via-[#e0f2fe] to-[#0284c7] opacity-90" />
+            <div className="absolute bottom-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(2,132,199,0.4),transparent_70%)] animate-pulse" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-gradient-to-b from-[#060709] via-[#1a1c23] to-[#ffffff] opacity-95" />
+            <div className="absolute bottom-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(255,255,255,0.7),transparent_70%)] animate-pulse" />
+          </>
+        )}
         <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:48px_48px] opacity-20" />
       </div>
     );
   }
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-0">
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+      {/* Underlying water base gradient ensuring full coverage across all display aspect ratios */}
+      <div
+        className={`absolute bottom-0 left-0 right-0 h-[52%] transition-colors duration-500 pointer-events-none ${
+          isLight
+            ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/70 to-transparent'
+            : 'bg-gradient-to-t from-[#ffffff] via-[#ffffff]/80 to-transparent'
+        }`}
+      />
+
       <Canvas
         camera={{ position: [0, 1.5, 9], fov: 50 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
@@ -182,16 +214,28 @@ export default function MulaRiverCanvas() {
         }}
         onError={() => setHasWebGL(false)}
       >
-        {/* Atmospheric lighting */}
-        <ambientLight intensity={0.25} />
-        <directionalLight position={[0, 8, 4]} intensity={0.9} color="#F0D98A" />
-        <pointLight position={[0, -1, 0]} intensity={2.5} distance={15} color="#FF6B35" />
-        <fog attach="fog" args={['#060709', 10, 32]} />
+        {/* Atmospheric lighting tailored to theme */}
+        <ambientLight intensity={isLight ? 0.9 : 0.8} />
+        <directionalLight
+          position={[0, 8, 4]}
+          intensity={isLight ? 1.3 : 1.1}
+          color={isLight ? '#e0f2fe' : '#ffffff'}
+        />
+        <pointLight
+          position={[0, -1, 0]}
+          intensity={isLight ? 2.2 : 1.6}
+          distance={15}
+          color={isLight ? '#38bdf8' : '#ffffff'}
+        />
+        <fog
+          attach="fog"
+          args={[isLight ? '#faf8f5' : '#060709', 12, 35]}
+        />
 
         {/* 3D Elements */}
-        <WaterSurface />
-        <FloatingEmbers count={70} />
-        <RowingBoatSilhouette />
+        <WaterSurface isLight={isLight} />
+        <FloatingEmbers count={70} isLight={isLight} />
+        <RowingBoatSilhouette isLight={isLight} />
       </Canvas>
     </div>
   );
