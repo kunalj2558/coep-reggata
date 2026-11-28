@@ -25,10 +25,14 @@ interface TeamMemberItem {
   display_order: number;
 }
 
-// Convert Google Drive view links to direct embeddable URLs
+// Convert Google Drive view links to direct embeddable URLs and pass through data URLs
 export function formatPhotoUrl(url?: string): string | undefined {
   if (!url) return undefined;
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  // If base64 data URL, return directly
+  if (url.startsWith('data:image/')) return url;
+  
+  // Convert all Google Drive view formats to direct thumbnail embeds
+  const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
   if (driveMatch && driveMatch[1]) {
     return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
   }
@@ -233,32 +237,35 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  {inchargePhoto ? (
+                  {/* Underneath Monogram Fallback */}
+                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                      <Shield className="text-molten-gold" size={48} />
+                    </div>
+                    <span className="font-cinzel text-2xl font-black text-gold-foil">
+                      {incharge.name}
+                    </span>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
+                      {incharge.role}
+                    </span>
+                    <span className="text-[11px] text-steel-dim font-mono mt-1">
+                      {incharge.department || 'Applied Mechanics Department, COEP Tech'}
+                    </span>
+                  </div>
+
+                  {/* Photo Layer */}
+                  {inchargePhoto && (
                     <img
                       src={inchargePhoto}
                       alt={incharge.name}
-                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
                     />
-                  ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                        <Shield className="text-molten-gold" size={48} />
-                      </div>
-                      <span className="font-cinzel text-2xl font-black text-gold-foil">
-                        {incharge.name}
-                      </span>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
-                        {incharge.role}
-                      </span>
-                      <span className="text-[11px] text-steel-dim font-mono mt-1">
-                        {incharge.department || 'Applied Mechanics Department, COEP Tech'}
-                      </span>
-                    </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Faculty Incharge
@@ -307,25 +314,28 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
-                  {secretaryPhoto ? (
+                  {/* Underneath Monogram Fallback */}
+                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                      <span className="font-cinzel text-3xl font-black text-champagne">{secretaryInitials}</span>
+                    </div>
+                    <span className="font-cinzel text-2xl font-black text-champagne">{secretary.name}</span>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">{secretary.role}</span>
+                  </div>
+
+                  {/* Photo Layer */}
+                  {secretaryPhoto && (
                     <img
                       src={secretaryPhoto}
                       alt={secretary.name}
-                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
                     />
-                  ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                        <span className="font-cinzel text-3xl font-black text-champagne">{secretaryInitials}</span>
-                      </div>
-                      <span className="font-cinzel text-2xl font-black text-champagne">{secretary.name}</span>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">{secretary.role}</span>
-                    </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Secretariat Lead
@@ -374,32 +384,35 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  {coordinatorPhoto ? (
+                  {/* Underneath Monogram Fallback */}
+                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                      <Users className="text-water-cyan" size={48} />
+                    </div>
+                    <span className="font-cinzel text-2xl font-black text-champagne">
+                      {coordinator.name}
+                    </span>
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-water-cyan mt-1">
+                      {coordinator.role}
+                    </span>
+                    <span className="text-[11px] text-steel-dim font-mono mt-1">
+                      {coordinator.department || 'Central River Operations'}
+                    </span>
+                  </div>
+
+                  {/* Photo Layer */}
+                  {coordinatorPhoto && (
                     <img
                       src={coordinatorPhoto}
                       alt={coordinator.name}
-                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
                       }}
                     />
-                  ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                        <Users className="text-water-cyan" size={48} />
-                      </div>
-                      <span className="font-cinzel text-2xl font-black text-champagne">
-                        {coordinator.name}
-                      </span>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-water-cyan mt-1">
-                        {coordinator.role}
-                      </span>
-                      <span className="text-[11px] text-steel-dim font-mono mt-1">
-                        {coordinator.department || 'Central River Operations'}
-                      </span>
-                    </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Chief Coordinator
@@ -502,27 +515,29 @@ export default function TeamPage() {
                 <div>
                   {/* Big Impressive Portrait Frame */}
                   <div className="relative h-72 sm:h-80 w-full overflow-hidden rounded-2xl mb-5 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
-                    {photoSrc ? (
+                    {/* Fallback Initials Monogram always present */}
+                    <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-river-surface/80 to-river-abyss">
+                      <div className="h-24 w-24 rounded-2xl border-2 border-molten-gold/40 bg-molten-gold/10 flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition-transform duration-500">
+                        <span className="font-cinzel text-3xl font-black text-champagne">
+                          {initials}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-molten-gold/80">
+                        COEP Boat Club
+                      </span>
+                    </div>
+
+                    {/* Live Image on top */}
+                    {photoSrc && (
                       <img
                         src={photoSrc}
                         alt={member.name}
-                        className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                        className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
                         loading="lazy"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
                         }}
                       />
-                    ) : (
-                      <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-river-surface/80 to-river-abyss">
-                        <div className="h-24 w-24 rounded-2xl border-2 border-molten-gold/40 bg-molten-gold/10 flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition-transform duration-500">
-                          <span className="font-cinzel text-3xl font-black text-champagne">
-                            {initials}
-                          </span>
-                        </div>
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-molten-gold/80">
-                          COEP Boat Club
-                        </span>
-                      </div>
                     )}
 
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/25 pointer-events-none" />
