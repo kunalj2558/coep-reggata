@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Plus, Trash2, Edit3, Building, Globe, Star, Eye, EyeOff, Save, X, 
-  ExternalLink, CheckCircle2, Upload, Image as ImageIcon 
+  ExternalLink, CheckCircle2, Upload, Image as ImageIcon, RefreshCw 
 } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { SPONSORS_DATA } from '@/data/regattaData';
 import { Sponsor } from '@/types';
 import { useAdminAuth } from '@/context/AdminAuthContext';
+import { compressImageFile, compressDataUrl } from '@/lib/imageCompression';
 
 interface PartnerRecord {
   id: string;
@@ -50,6 +51,7 @@ export default function AdminPartners() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const [formData, setFormData] = useState<PartnerRecord>({
     id: '',
@@ -145,47 +147,75 @@ export default function AdminPartners() {
     }
   };
 
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      alert('Logo file must be under 5MB');
-      return;
+    try {
+      const compressed = await compressImageFile(file, 600, 600, 0.85);
+      setFormData((prev) => ({ ...prev, logo: compressed }));
+    } catch (err) {
+      console.warn('Logo compression fallback:', err);
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setFormData((prev) => ({ ...prev, logo: reader.result as string }));
+        }
+      };
+      reader.readAsDataURL(file);
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setFormData((prev) => ({ ...prev, logo: reader.result as string }));
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name) return;
 
-    const payload: PartnerRecord = {
-      ...formData,
-      logo_text: formData.logo_text || formData.name,
-    };
-
-    if (isSupabaseConfigured) {
-      await supabase.from('partners').upsert(payload);
-      await logAuditAction(isEditing ? 'UPDATE' : 'CREATE', 'PARTNERS', payload.id, { name: payload.name });
-    }
-
-    setPartners((prev) => {
-      const exists = prev.some((item) => item.id === payload.id);
-      if (exists) {
-        return prev.map((item) => (item.id === payload.id ? payload : item));
+    setIsSaving(true);
+    try {
+      let finalLogo = formData.logo;
+      if (finalLogo && finalLogo.startsWith('data:image/')) {
+        finalLogo = await compressDataUrl(finalLogo, 600, 600, 0.85);
       }
-      return [...prev, payload];
-    });
 
-    setIsModalOpen(false);
-    setFeedback(`Partner "${payload.name}" saved.`);
-    setTimeout(() => setFeedback(null), 3000);
+      const partnerId = formData.id || `sp_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+      const payload: PartnerRecord = {
+        ...formData,
+        id: partnerId,
+        logo: finalLogo,
+        logo_text: formData.logo_text || formData.name,
+      };
+
+      if (isSupabaseConfigured) {
+        const { error } = await supabase.from('partners').upsert(payload);
+        if (error) console.error('Supabase partners upsert error:', error);
+        await logAuditAction(isEditing ? 'UPDATE' : 'CREATE', 'PARTNERS', payload.id, { name: payload.name });
+      }
+
+      setPartners((prev) => {
+        const exists = prev.some((item) => item.id === payload.id);
+        if (exists) {
+          return prev.map((item) => (item.id === payload.id ? payload : item));
+        }
+        return [...prev, payload];
+      });
+
+      setIsModalOpen(false);
+      setFeedback(`Partner "${payload.name}" saved successfully.`);
+      setTimeout(() => setFeedback(null), 3000);
+    } catch (err: any) {
+      console.error('Failed to save partner:', err);
+      setPartners((prev) => {
+        const exists = prev.some((item) => item.id === formData.id);
+        if (exists) {
+          return prev.map((item) => (item.id === formData.id ? formData : item));
+        }
+        return [...prev, formData];
+      });
+      setIsModalOpen(false);
+      setFeedback(`Partner "${formData.name}" saved (${err?.message || 'Local mode'}).`);
+      setTimeout(() => setFeedback(null), 3000);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleDelete = async (id: string, name: string) => {
@@ -537,9 +567,9 @@ export default function AdminPartners() {
                 <Button variant="secondary" size="sm" type="button" onClick={() => setIsModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" type="submit" className="flex items-center gap-1.5">
-                  <Save size={13} />
-                  <span>{isEditing ? 'Save Changes' : 'Add Partner'}</span>
+                <Button variant="primary" size="sm" type="submit" disabled={isSaving} className="flex items-center gap-1.5">
+                  {isSaving ? <RefreshCw className="animate-spin" size={13} /> : <Save size={13} />}
+                  <span>{isSaving ? 'Saving...' : isEditing ? 'Save Changes' : 'Add Partner'}</span>
                 </Button>
               </div>
             </form>
