@@ -135,7 +135,7 @@ export default function GalleryPage() {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
 
               {/* Information Overlay */}
               <div className="relative z-10 space-y-1">
@@ -145,7 +145,7 @@ export default function GalleryPage() {
                 <h4 className="font-cinzel text-base font-bold text-white group-hover:text-molten-gold transition-colors">
                   {item.title}
                 </h4>
-                <p className="text-[11px] text-steel-light line-clamp-2 drop-shadow-sm font-light">
+                <p className="text-[11px] text-slate-200 line-clamp-2 drop-shadow-sm font-light">
                   {item.caption}
                 </p>
               </div>

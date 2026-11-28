@@ -39,9 +39,9 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
       position={[0, -2.4, -4]}
     >
       <meshStandardMaterial
-        color={isLight ? '#0284c7' : '#ffffff'}
-        emissive={isLight ? '#0369a1' : '#ffffff'}
-        emissiveIntensity={isLight ? 0.35 : 0.75}
+        color={isLight ? '#0284c7' : '#cbd5e1'}
+        emissive={isLight ? '#0369a1' : '#94a3b8'}
+        emissiveIntensity={isLight ? 0.35 : 0.22}
         roughness={isLight ? 0.2 : 0.25}
         metalness={isLight ? 0.6 : 0.05}
         flatShading={false}
@@ -296,7 +296,7 @@ export default function MulaRiverCanvas() {
         className={`absolute bottom-0 left-0 right-0 h-[52%] transition-colors duration-500 pointer-events-none ${
           isLight
             ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/70 to-transparent'
-            : 'bg-gradient-to-t from-[#ffffff] via-[#ffffff]/80 to-transparent'
+            : 'bg-gradient-to-t from-[#cbd5e1]/80 via-[#cbd5e1]/40 to-transparent'
         }`}
       />
 
