@@ -129,9 +129,14 @@ export default function Footer() {
       <div className="border-t border-river-mist/30 bg-obsidian/50">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-steel-dim sm:flex-row lg:px-8">
           <p>&copy; {new Date().getFullYear()} COEP Boat Club Regatta. All rights reserved.</p>
-          <p className="font-cinzel tracking-[0.2em] text-molten-gold/60">
-            FORGED IN GLORY
-          </p>
+          <div className="flex items-center gap-6">
+            <Link to="/admin" className="text-steel-dim hover:text-molten-gold transition-colors font-mono text-[11px]">
+              Coordinator Control
+            </Link>
+            <p className="font-cinzel tracking-[0.2em] text-molten-gold/60">
+              FORGED IN GLORY
+            </p>
+          </div>
         </div>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import { Droplet, Heart, CheckCircle2, Shield, Users, TreePine, Sparkles } from 
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function JaldootPage() {
   const [volName, setVolName] = useState('');
@@ -12,12 +13,24 @@ export default function JaldootPage() {
   const [initiative, setInitiative] = useState('River Cleanup');
   const [registered, setRegistered] = useState(false);
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!volName || !email) return;
-    setTimeout(() => {
-      setRegistered(true);
-    }, 400);
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase.from('volunteers').insert([{
+          name: volName,
+          email,
+          phone: phone || '+91 90000 00000',
+          role: initiative,
+        }]);
+      } catch (err) {
+        console.error('Failed to sync volunteer to Supabase:', err);
+      }
+    }
+
+    setRegistered(true);
   };
 
   return (

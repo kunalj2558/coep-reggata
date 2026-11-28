@@ -6,6 +6,7 @@ import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
 import { SpectatorPassData } from '@/types';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function PassesPage() {
   const [activeTab, setActiveTab] = useState<'claim' | 'verify'>('claim');
@@ -55,6 +56,22 @@ export default function PassesPage() {
       qrPayload: payload,
       status: 'valid',
     };
+
+    // Save to Supabase
+    if (isSupabaseConfigured) {
+      supabase.from('passes').insert([{
+        pass_id: pass.passId,
+        name: pass.fullName,
+        email: pass.email,
+        phone: pass.phone,
+        category: pass.affiliation,
+        enclosure: pass.enclosure,
+        status: 'valid',
+        qr_data: qrUrl,
+      }]).then(({ error }) => {
+        if (error) console.error('Failed to sync pass to Supabase:', error);
+      });
+    }
 
     setTimeout(() => {
       setIssuedPass(pass);
@@ -116,13 +133,48 @@ export default function PassesPage() {
     qrImg.src = qrDataUrl;
   };
 
-  const handleVerify = (e: React.FormEvent) => {
+  const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!verifyIdInput.trim()) return;
+    const queryId = verifyIdInput.trim().toUpperCase();
+    if (!queryId) return;
 
-    if (issuedPass && verifyIdInput.trim().toUpperCase() === issuedPass.passId) {
-      setVerifyResult({ status: 'valid', pass: issuedPass });
-    } else if (verifyIdInput.trim().toUpperCase() === 'REG99-ML-1928') {
+    if (issuedPass && queryId === issuedPass.passId) {
+      setVerifyResult({ status: issuedPass.status as 'valid' | 'invalid', pass: issuedPass });
+      return;
+    }
+
+    if (isSupabaseConfigured) {
+      try {
+        const { data: dbPass, error } = await supabase
+          .from('passes')
+          .select('*')
+          .eq('pass_id', queryId)
+          .single();
+
+        if (dbPass) {
+          setVerifyResult({
+            status: dbPass.status === 'valid' ? 'valid' : 'invalid',
+            pass: {
+              passId: dbPass.pass_id,
+              fullName: dbPass.name,
+              affiliation: dbPass.category,
+              email: dbPass.email,
+              phone: dbPass.phone || '',
+              enclosure: dbPass.enclosure,
+              gate: 'Official Verified Gate',
+              issuedAt: dbPass.created_at ? new Date(dbPass.created_at).toLocaleDateString() : 'Verified',
+              qrPayload: dbPass.qr_data || 'VALID',
+              status: dbPass.status,
+            },
+          });
+          return;
+        }
+      } catch (err) {
+        console.error('Verify error:', err);
+      }
+    }
+
+    if (queryId === 'REG99-ML-1928') {
       setVerifyResult({
         status: 'valid',
         pass: {

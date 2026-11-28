@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -12,12 +13,26 @@ export default function ContactPage() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email) return;
-    setTimeout(() => {
-      setSent(true);
-    }, 400);
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase.from('inquiries').insert([{
+          name,
+          email,
+          company: subject,
+          tier: subject,
+          message,
+          status: 'pending',
+        }]);
+      } catch (err) {
+        console.error('Failed to sync inquiry to Supabase:', err);
+      }
+    }
+
+    setSent(true);
   };
 
   return (
