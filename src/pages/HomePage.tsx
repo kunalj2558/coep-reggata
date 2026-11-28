@@ -95,19 +95,23 @@ export default function HomePage() {
             </span>
           </motion.div>
 
-          {/* Monumental Hero Typography with High Contrast Drop Shadow */}
+          {/* Monumental Hero Typography with Theme-Aware Depth */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="font-cinzel text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black leading-[0.92] sm:leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] px-2"
+            className={`font-cinzel text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black leading-[0.92] sm:leading-[0.88] tracking-tight px-2 transition-all duration-300 ${
+              isLight
+                ? 'drop-shadow-[0_2px_8px_rgba(179,129,24,0.18)]'
+                : 'drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]'
+            }`}
           >
-            <span className="text-gradient-gold text-glow-gold block">
+            <span className={`text-gradient-gold block ${isLight ? '' : 'text-glow-gold'}`}>
               FORGED IN GLORY
             </span>
           </motion.h1>
 
-          {/* Subtitle with High Contrast over Blue/White Water */}
+          {/* Subtitle */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,8 +121,8 @@ export default function HomePage() {
             <p
               className={`font-playfair text-lg italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
                 isLight
-                  ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
-                  : 'text-slate-950 drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]'
+                  ? 'text-slate-900 drop-shadow-none'
+                  : 'text-champagne/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]'
               }`}
             >
               A Legacy Beyond Time
@@ -130,10 +134,10 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed font-medium transition-colors duration-300 px-3 ${
+            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed transition-colors duration-300 px-3 ${
               isLight
-                ? 'text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]'
-                : 'text-slate-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.8)]'
+                ? 'text-slate-800 font-medium drop-shadow-none'
+                : 'text-steel-light font-light drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]'
             }`}
           >
             &ldquo;Glory is not inherited. It is forged through generations.&rdquo;

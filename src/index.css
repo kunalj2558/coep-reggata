@@ -132,6 +132,17 @@ html.light .text-steel-dim {
   color: #64748b !important;
 }
 
+/* Input and form field overrides for light theme */
+html.light input,
+html.light textarea,
+html.light select {
+  color: #0f172a !important;
+}
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b !important;
+}
+
 /* Ensure buttons, badges, and dark cards maintain crisp white text */
 html.light button.bg-gradient-to-r,
 html.light .bg-slate-900,
@@ -269,6 +280,10 @@ html.light .badge-heritage {
 
 .text-glow-gold {
   text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+html.light .text-glow-gold {
+  text-shadow: none;
 }
 
 /* =========================================
