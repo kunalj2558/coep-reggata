@@ -134,7 +134,7 @@ export default function TeamPage() {
           subtitle="Guided by esteemed university faculty and student visionaries driving 99 years of aquatic dominance and collegiate festival excellence."
         />
 
-        {/* Executive Quad Leadership Showcase: Incharge, Secretary, Chief Coordinator, Web & Tech Head */}
+        {/* Executive Leadership Showcase: Incharge, Secretary, Chief Coordinator */}
         <div className="mb-16">
           <div className="flex items-center gap-2 mb-6">
             <span className="h-2 w-2 rounded-full bg-molten-gold animate-pulse" />
@@ -143,7 +143,7 @@ export default function TeamPage() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* 1. Regatta Incharge */}
             <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border border-molten-gold/40 flex flex-col justify-between">
               <div>
@@ -266,52 +266,6 @@ export default function TeamPage() {
               <div className="mt-5 pt-4 border-t border-molten-gold/15 flex items-center gap-2">
                 <span className="text-[11px] font-mono text-steel-dim">
                   Chief Operations Vertical
-                </span>
-              </div>
-            </div>
-
-            {/* 4. Head of Web and Tech (Kunal Jadhav) */}
-            <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border-2 border-molten-gold/50 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss flex flex-col justify-between shadow-[0_0_30px_rgba(212,175,55,0.12)]">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="rounded-full bg-molten-gold/25 border border-molten-gold/50 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase flex items-center gap-1.5">
-                    <Code2 size={11} className="text-molten-gold" />
-                    <span>Web & Tech Ops</span>
-                  </span>
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
-                    Live
-                  </span>
-                </div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-16 w-16 rounded-2xl border-2 border-molten-gold bg-gradient-to-br from-molten-gold/20 to-river-abyss flex items-center justify-center overflow-hidden flex-shrink-0 shadow-lg">
-                    <span className="font-cinzel text-xl font-black text-champagne">KJ</span>
-                  </div>
-                  <div>
-                    <h3 className="font-cinzel text-lg font-bold text-gold-foil leading-tight">
-                      Kunal Jadhav
-                    </h3>
-                    <p className="text-xs font-semibold text-molten-gold mt-0.5">
-                      Head of Web and Tech
-                    </p>
-                    <p className="text-[10px] text-steel-dim font-mono">
-                      Digital Infrastructure & CMS
-                    </p>
-                  </div>
-                </div>
-                <p className="text-xs text-steel leading-relaxed font-light">
-                  Architect of the 99th Regatta digital platform, live spectator pass engine, 3D naval fleet, and real-time CMS.
-                </p>
-              </div>
-              <div className="mt-5 pt-4 border-t border-molten-gold/20 flex items-center gap-2">
-                <a
-                  href="mailto:kunaljadhav4222@gmail.com"
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                  title="Email Kunal Jadhav"
-                >
-                  <Mail size={12} />
-                </a>
-                <span className="text-[11px] font-mono text-champagne truncate">
-                  kunaljadhav4222@gmail.com
                 </span>
               </div>
             </div>
