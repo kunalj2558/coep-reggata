@@ -6,17 +6,28 @@ import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
 
 // Automatically recover from stale chunks when a new deployment occurs
-window.addEventListener('vite:preloadError', () => {
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
   window.location.reload();
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  const reason = event.reason;
+  const msg = typeof reason === 'string' ? reason : reason?.message || '';
+  if (
+    msg.includes('dynamically imported module') ||
+    msg.includes('Failed to fetch') ||
+    reason?.name === 'ChunkLoadError'
+  ) {
+    event.preventDefault();
+    window.location.reload();
+  }
 });
 
 window.addEventListener('error', (e) => {
   if (e.message && e.message.includes('dynamically imported module')) {
-    const key = 'chunk_reload_' + window.location.pathname;
-    if (!sessionStorage.getItem(key)) {
-      sessionStorage.setItem(key, 'true');
-      window.location.reload();
-    }
+    e.preventDefault();
+    window.location.reload();
   }
 });
 

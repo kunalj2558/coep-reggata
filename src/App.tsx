@@ -6,37 +6,57 @@ import WaterRippleEffect from './components/ui/WaterRippleEffect';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import AdminProtectedRoute from './components/admin/AdminProtectedRoute';
 
+// Production helper: catches outdated deployment chunks and reloads cleanly
+function safeLazy<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (err: any) {
+      const hasReloaded = sessionStorage.getItem('chunk_retry_' + window.location.pathname);
+      if (!hasReloaded) {
+        sessionStorage.setItem('chunk_retry_' + window.location.pathname, 'true');
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      sessionStorage.removeItem('chunk_retry_' + window.location.pathname);
+      throw err;
+    }
+  });
+}
+
 // Lazy-loaded public pages
-const HomePage = lazy(() => import('./pages/HomePage'));
-const LegacyPage = lazy(() => import('./pages/LegacyPage'));
-const EventsPage = lazy(() => import('./pages/EventsPage'));
-const SchedulePage = lazy(() => import('./pages/SchedulePage'));
-const RiverCoursePage = lazy(() => import('./pages/RiverCoursePage'));
-const BoatsPage = lazy(() => import('./pages/BoatsPage'));
-const TeamPage = lazy(() => import('./pages/TeamPage'));
-const PartnersPage = lazy(() => import('./pages/PartnersPage'));
-const GalleryPage = lazy(() => import('./pages/GalleryPage'));
-const MemoriesPage = lazy(() => import('./pages/MemoriesPage'));
-const JaldootPage = lazy(() => import('./pages/JaldootPage'));
-const PassesPage = lazy(() => import('./pages/PassesPage'));
-const QuizPage = lazy(() => import('./pages/QuizPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const HomePage = safeLazy(() => import('./pages/HomePage'));
+const LegacyPage = safeLazy(() => import('./pages/LegacyPage'));
+const EventsPage = safeLazy(() => import('./pages/EventsPage'));
+const SchedulePage = safeLazy(() => import('./pages/SchedulePage'));
+const RiverCoursePage = safeLazy(() => import('./pages/RiverCoursePage'));
+const BoatsPage = safeLazy(() => import('./pages/BoatsPage'));
+const TeamPage = safeLazy(() => import('./pages/TeamPage'));
+const PartnersPage = safeLazy(() => import('./pages/PartnersPage'));
+const GalleryPage = safeLazy(() => import('./pages/GalleryPage'));
+const MemoriesPage = safeLazy(() => import('./pages/MemoriesPage'));
+const JaldootPage = safeLazy(() => import('./pages/JaldootPage'));
+const PassesPage = safeLazy(() => import('./pages/PassesPage'));
+const QuizPage = safeLazy(() => import('./pages/QuizPage'));
+const ContactPage = safeLazy(() => import('./pages/ContactPage'));
+const NotFoundPage = safeLazy(() => import('./pages/NotFoundPage'));
 
 // Lazy-loaded admin CMS pages
-const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage'));
-const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
-const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
-const AdminEvents = lazy(() => import('./pages/admin/AdminEvents'));
-const AdminSchedule = lazy(() => import('./pages/admin/AdminSchedule'));
-const AdminGallery = lazy(() => import('./pages/admin/AdminGallery'));
-const AdminTeams = lazy(() => import('./pages/admin/AdminTeams'));
-const AdminPartners = lazy(() => import('./pages/admin/AdminPartners'));
-const AdminMedia = lazy(() => import('./pages/admin/AdminMedia'));
-const AdminPasses = lazy(() => import('./pages/admin/AdminPasses'));
-const AdminInquiries = lazy(() => import('./pages/admin/AdminInquiries'));
-const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
-const AdminAudit = lazy(() => import('./pages/admin/AdminAudit'));
+const AdminLoginPage = safeLazy(() => import('./pages/admin/AdminLoginPage'));
+const AdminLayout = safeLazy(() => import('./pages/admin/AdminLayout'));
+const AdminDashboard = safeLazy(() => import('./pages/admin/AdminDashboard'));
+const AdminEvents = safeLazy(() => import('./pages/admin/AdminEvents'));
+const AdminSchedule = safeLazy(() => import('./pages/admin/AdminSchedule'));
+const AdminGallery = safeLazy(() => import('./pages/admin/AdminGallery'));
+const AdminTeams = safeLazy(() => import('./pages/admin/AdminTeams'));
+const AdminPartners = safeLazy(() => import('./pages/admin/AdminPartners'));
+const AdminMedia = safeLazy(() => import('./pages/admin/AdminMedia'));
+const AdminPasses = safeLazy(() => import('./pages/admin/AdminPasses'));
+const AdminInquiries = safeLazy(() => import('./pages/admin/AdminInquiries'));
+const AdminSettings = safeLazy(() => import('./pages/admin/AdminSettings'));
+const AdminAudit = safeLazy(() => import('./pages/admin/AdminAudit'));
 
 export default function App() {
   return (
