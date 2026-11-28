@@ -1,14 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Navigation, Info, X, Shield, Eye } from 'lucide-react';
+import { MapPin, Navigation, Info, X, Shield, Eye, Play, RotateCcw, Award, Zap, Flag } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { RIVER_LANDMARKS } from '@/data/regattaData';
 import { Landmark } from '@/types';
+import { playOarStrokeSound, playGoldenCelebrationChime } from '@/utils/audioHaptics';
 
 export default function RiverCoursePage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedLandmark, setSelectedLandmark] = useState<Landmark | null>(RIVER_LANDMARKS[0] || null);
+
+  // Live 500m Sprint Simulator State
+  const [isSimulating, setIsSimulating] = useState(false);
+  const [raceProgress, setRaceProgress] = useState(0); // 0 to 100%
+  const [raceWinner, setRaceWinner] = useState<string | null>(null);
+  const [boat1Lead, setBoat1Lead] = useState(0);
 
   const categories = ['All', 'Racing', 'Spectator', 'Facility', 'Historic'];
 
@@ -16,14 +23,126 @@ export default function RiverCoursePage() {
     (l) => activeCategory === 'All' || l.category === activeCategory
   );
 
+  // Simulation tick engine
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval>;
+    if (isSimulating && raceProgress < 100) {
+      interval = setInterval(() => {
+        setRaceProgress((prev) => {
+          const next = prev + 1.2;
+          // Play periodic stroke sound
+          if (Math.floor(next) % 12 === 0) {
+            playOarStrokeSound();
+          }
+          if (next >= 100) {
+            setIsSimulating(false);
+            const winner = Math.random() > 0.4 ? 'COEP Varsity Stroke' : 'Alumni Rowers Guild';
+            setRaceWinner(winner);
+            playGoldenCelebrationChime();
+            return 100;
+          }
+          // Slight realistic lead variation
+          setBoat1Lead(Math.sin(next * 0.15) * 12);
+          return next;
+        });
+      }, 60);
+    }
+    return () => clearInterval(interval);
+  }, [isSimulating, raceProgress]);
+
+  const handleStartRace = () => {
+    setRaceProgress(0);
+    setRaceWinner(null);
+    setIsSimulating(true);
+    playOarStrokeSound();
+  };
+
+  const handleResetRace = () => {
+    setIsSimulating(false);
+    setRaceProgress(0);
+    setRaceWinner(null);
+  };
+
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          kicker="Venue Coordinates & Navigation"
+          kicker="Venue Coordinates & Live Race Telemetry"
           title="Mula River Course Map"
-          subtitle="Explore the 500-meter sprint course, judges finish tower, historic boathouse, and spectator enclosures on the Mula River."
+          subtitle="Explore the 500-meter sprint course, judges finish tower, historic boathouse, or run the live 500m Regatta Sprint Simulator."
         />
+
+        {/* Live Race Sprint Simulator Banner */}
+        <div className="mb-10 rounded-2xl border border-molten-gold/40 bg-gradient-to-r from-river-abyss via-obsidian to-river-abyss p-5 sm:p-6 shadow-[0_0_40px_rgba(212,175,55,0.12)]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-molten-gold to-amber-600 text-obsidian shadow-md">
+                <Zap size={22} className="animate-pulse" />
+              </div>
+              <div>
+                <h3 className="font-cinzel text-base sm:text-lg font-bold text-champagne">
+                  500M Regatta Sprint Simulator
+                </h3>
+                <p className="text-xs text-steel">
+                  Experience a real-time regatta sprint: Lane 1 (COEP Varsity) vs Lane 2 (Alumni Guild)
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              {!isSimulating && raceProgress === 0 && (
+                <button
+                  onClick={handleStartRace}
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-molten-gold to-amber-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian shadow-lg hover:scale-105 transition-all"
+                >
+                  <Play size={14} fill="currentColor" />
+                  <span>Flag Off Race</span>
+                </button>
+              )}
+              {isSimulating && (
+                <div className="flex items-center gap-2 rounded-xl bg-amber-500/20 border border-amber-500/40 px-4 py-2 text-xs font-mono text-molten-gold animate-pulse">
+                  <span className="h-2 w-2 rounded-full bg-mashaal-ember animate-ping" />
+                  Racing: {(raceProgress * 5).toFixed(0)}m / 500m
+                </div>
+              )}
+              {raceProgress > 0 && (
+                <button
+                  onClick={handleResetRace}
+                  className="flex items-center gap-1.5 rounded-xl border border-molten-gold/30 bg-river-surface px-4 py-2 text-xs font-semibold text-champagne hover:border-molten-gold"
+                >
+                  <RotateCcw size={14} />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Race Progress Bar & Winner Alert */}
+          {(isSimulating || raceProgress > 0) && (
+            <div className="mt-5 pt-4 border-t border-molten-gold/15 space-y-3">
+              <div className="flex justify-between text-xs font-mono">
+                <span className="text-molten-gold font-bold">Lane 1: COEP Varsity (Stroke 40 SPM)</span>
+                <span className="text-water-cyan font-bold">Lane 2: Alumni Guild (Stroke 38 SPM)</span>
+              </div>
+              <div className="relative h-3 w-full overflow-hidden rounded-full bg-river-surface border border-river-mist">
+                <div
+                  className="h-full bg-gradient-to-r from-amber-500 to-molten-gold transition-all duration-75"
+                  style={{ width: `${raceProgress}%` }}
+                />
+              </div>
+              {raceWinner && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-molten-gold/15 border border-molten-gold/50 p-3 text-center text-xs font-cinzel font-bold text-champagne"
+                >
+                  <Award size={18} className="text-molten-gold" />
+                  <span>VICTORY! {raceWinner} claims the Centenary Gold Trophy!</span>
+                </motion.div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Category Filters */}
         <div className="mb-8 flex flex-wrap justify-center gap-2">
@@ -88,6 +207,45 @@ export default function RiverCoursePage() {
               <line x1="68%" y1="35%" x2="68%" y2="65%" stroke="#D4AF37" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" />
               <text x="68%" y="30%" fill="#D4AF37" fontSize="11" fontFamily="monospace" textAnchor="middle">FINISH TOWER</text>
             </svg>
+
+            {/* Live Racing Boats Overlay on Track */}
+            {raceProgress > 0 && (
+              <>
+                <div
+                  style={{
+                    left: `${Math.min(68, 15 + (raceProgress / 100) * 53 + (boat1Lead / 500) * 53)}%`,
+                    top: '46%',
+                  }}
+                  className="absolute -translate-y-1/2 pointer-events-none transition-all duration-75 z-20"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-14 rounded-full bg-gradient-to-r from-amber-600 via-molten-gold to-yellow-200 shadow-[0_0_14px_#D4AF37] relative flex items-center justify-end">
+                      <span className="h-3.5 w-1 rounded-full bg-red-600 absolute right-0" />
+                    </span>
+                    <span className="font-mono text-[9px] font-bold text-champagne bg-black/85 px-1.5 py-0.5 rounded border border-molten-gold/50 whitespace-nowrap shadow-md">
+                      L1 • COEP
+                    </span>
+                  </div>
+                </div>
+
+                <div
+                  style={{
+                    left: `${Math.min(68, 15 + (raceProgress / 100) * 53 - (boat1Lead / 500) * 53)}%`,
+                    top: '55%',
+                  }}
+                  className="absolute -translate-y-1/2 pointer-events-none transition-all duration-75 z-20"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-14 rounded-full bg-gradient-to-r from-blue-700 via-water-cyan to-sky-200 shadow-[0_0_14px_#38bdf8] relative flex items-center justify-end">
+                      <span className="h-3.5 w-1 rounded-full bg-amber-400 absolute right-0" />
+                    </span>
+                    <span className="font-mono text-[9px] font-bold text-water-cyan bg-black/85 px-1.5 py-0.5 rounded border border-water-cyan/50 whitespace-nowrap shadow-md">
+                      L2 • ALUMNI
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* Interactive Pins */}
             {filteredLandmarks.map((landmark) => {

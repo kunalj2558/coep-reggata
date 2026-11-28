@@ -1,5 +1,6 @@
 import { ReactNode, ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
+import { playWaterDropletSound, playOarStrokeSound } from '@/utils/audioHaptics';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'ember';
 type Size = 'sm' | 'md' | 'lg';
@@ -33,10 +34,24 @@ export default function Button({
   size = 'md',
   children,
   className,
+  onMouseEnter,
+  onClick,
   ...props
 }: ButtonProps) {
   return (
     <button
+      onMouseEnter={(e) => {
+        playWaterDropletSound();
+        onMouseEnter?.(e);
+      }}
+      onClick={(e) => {
+        if (variant === 'ember') {
+          playOarStrokeSound();
+        } else {
+          playWaterDropletSound();
+        }
+        onClick?.(e);
+      }}
       className={cn(
         'inline-flex items-center justify-center rounded-lg font-semibold uppercase tracking-[0.15em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-molten-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:cursor-not-allowed',
         variantStyles[variant],

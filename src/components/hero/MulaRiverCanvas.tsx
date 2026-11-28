@@ -153,6 +153,70 @@ function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
           metalness={0.6}
         />
       </mesh>
+
+      {/* Stern Mashaal Flame Torch */}
+      <group position={[2.6, 0.35, 0]}>
+        <mesh position={[0, 0, 0]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.5, 8]} />
+          <meshStandardMaterial color="#78350f" metalness={0.2} roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]}>
+          <coneGeometry args={[0.09, 0.22, 8]} />
+          <meshBasicMaterial color="#FF4500" />
+        </mesh>
+        <pointLight position={[0, 0.35, 0]} intensity={1.6} distance={6} color="#FF6B35" />
+      </group>
+    </group>
+  );
+}
+
+// Floating Diya lamps drifting down the Mula river (traditional COEP Regatta dusk tradition)
+function FloatingRiverDiyas({ isLight }: { isLight: boolean }) {
+  const diyas = useMemo(() => {
+    return Array.from({ length: 8 }).map((_, i) => ({
+      baseX: -14 + i * 3.8 + (Math.random() - 0.5) * 1.5,
+      baseZ: -2.5 - Math.random() * 4.5,
+      speed: 0.35 + (i % 3) * 0.12,
+      phase: i * 0.8,
+    }));
+  }, []);
+
+  const groupRef = useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    if (!groupRef.current) return;
+    const t = clock.getElapsedTime();
+    groupRef.current.children.forEach((child, i) => {
+      const d = diyas[i];
+      if (d) {
+        child.position.x = ((d.baseX + t * d.speed + 22) % 44) - 22;
+        child.position.y = -1.95 + Math.sin(t * 2 + d.phase) * 0.05;
+      }
+    });
+  });
+
+  return (
+    <group ref={groupRef}>
+      {diyas.map((d, i) => (
+        <group key={i} position={[d.baseX, -1.95, d.baseZ]}>
+          {/* Clay Diya Base */}
+          <mesh>
+            <cylinderGeometry args={[0.1, 0.05, 0.05, 8]} />
+            <meshStandardMaterial color="#92400e" roughness={0.9} />
+          </mesh>
+          {/* Flame */}
+          <mesh position={[0, 0.05, 0]}>
+            <sphereGeometry args={[0.04, 8, 8]} />
+            <meshBasicMaterial color={isLight ? '#f59e0b' : '#fbbf24'} />
+          </mesh>
+          <pointLight
+            position={[0, 0.08, 0]}
+            intensity={isLight ? 0.5 : 0.8}
+            distance={3.5}
+            color="#f59e0b"
+          />
+        </group>
+      ))}
     </group>
   );
 }
@@ -270,6 +334,7 @@ export default function MulaRiverCanvas() {
         <WaterSurface isLight={isLight} />
         <FloatingEmbers count={isPortrait ? 40 : 70} isLight={isLight} />
         <RowingBoatSilhouette isLight={isLight} />
+        <FloatingRiverDiyas isLight={isLight} />
       </Canvas>
     </div>
   );
