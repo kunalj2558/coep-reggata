@@ -13,13 +13,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-molten-gold text-obsidian hover:bg-champagne font-bold shadow-[0_0_20px_rgba(212,175,55,0.2)]',
+    'bg-gradient-to-r from-molten-gold via-champagne to-amber-500 text-obsidian font-bold shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_28px_rgba(212,175,55,0.55)] hover:scale-[1.02] active:scale-[0.98] border border-amber-200/50 transition-all duration-300',
   secondary:
-    'border border-molten-gold/30 text-champagne hover:border-molten-gold hover:bg-molten-gold/5',
+    'border border-molten-gold/40 text-champagne bg-river-surface/40 hover:border-molten-gold hover:bg-molten-gold/15 hover:text-molten-gold backdrop-blur-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm',
   ghost:
-    'text-steel hover:text-champagne hover:bg-river-surface',
+    'text-steel hover:text-champagne hover:bg-river-surface/60 transition-all duration-200',
   ember:
-    'bg-mashaal-ember text-white hover:bg-ember-glow font-bold shadow-[0_0_20px_rgba(255,69,0,0.2)]',
+    'bg-gradient-to-r from-mashaal-ember via-amber-600 to-red-700 !text-white hover:brightness-110 font-bold shadow-[0_4px_25px_rgba(255,69,0,0.4)] hover:shadow-[0_6px_32px_rgba(255,69,0,0.6)] hover:scale-[1.02] active:scale-[0.98] border border-amber-500/40 transition-all duration-300',
 };
 
 const sizeStyles: Record<Size, string> = {

@@ -60,6 +60,15 @@ export default function LegacyPage() {
 
           {/* Parchment Inner Book Sheet */}
           <div className="relative rounded-2xl bg-[#1c1813] border border-amber-900/30 p-4 xs:p-6 sm:p-14 text-stone-200 min-h-[440px] sm:min-h-[480px] flex flex-col justify-between">
+            {/* Archival Gold Foil Embossed Seal */}
+            <div className="hidden sm:flex absolute top-6 right-6 h-16 w-16 rounded-full border-2 border-amber-500/30 bg-gradient-to-br from-amber-700/20 via-molten-gold/15 to-transparent items-center justify-center p-1 text-center shadow-inner pointer-events-none">
+              <div className="flex flex-col items-center leading-none">
+                <Award size={16} className="text-molten-gold mb-0.5" />
+                <span className="font-cinzel text-[7px] font-bold text-molten-gold tracking-tight uppercase">COEP 1928</span>
+                <span className="font-mono text-[6px] text-amber-300/70 tracking-widest uppercase">PUNE</span>
+              </div>
+            </div>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentChapter.id}
@@ -70,7 +79,7 @@ export default function LegacyPage() {
                 className="space-y-4 sm:space-y-6"
               >
                 {/* Chapter Meta */}
-                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-3 sm:pb-4 gap-2">
+                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-3 sm:pb-4 gap-2 pr-0 sm:pr-20">
                   <div className="flex items-center gap-2 text-molten-gold">
                     <History size={15} />
                     <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest font-bold">
@@ -83,7 +92,7 @@ export default function LegacyPage() {
                 </div>
 
                 {/* Chapter Heading */}
-                <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl font-bold text-gradient-gold">
+                <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl font-bold text-gold-foil">
                   {currentChapter.title}
                 </h2>
 

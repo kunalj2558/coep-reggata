@@ -109,36 +109,36 @@ body {
    LIGHT THEME OVERRIDES FOR CONTRAST
    ========================================= */
 
-html.light .text-white {
-  color: #0f172a !important;
+html.light {
+  color-scheme: light;
 }
 
-html.light .text-slate-100 {
-  color: #1e293b !important;
+/* Base text contrast for light theme */
+html.light p,
+html.light span:not([class*="bg-"]):not([class*="text-"]):not([class*="badge"]),
+html.light label {
+  color: #1e293b;
 }
 
-html.light .text-slate-200 {
-  color: #334155 !important;
-}
-
-html.light .text-slate-300 {
+html.light .text-steel {
   color: #475569 !important;
 }
 
-html.light .text-amber-100\/90 {
-  color: #2e1c07 !important;
+html.light .text-steel-light {
+  color: #0f172a !important;
 }
 
-html.light .text-amber-200\/80 {
-  color: #42280a !important;
+html.light .text-steel-dim {
+  color: #64748b !important;
 }
 
-html.light .text-amber-300\/60 {
-  color: #633c0e !important;
-}
-
-html.light .text-amber-400\/60 {
-  color: #784910 !important;
+/* Ensure buttons, badges, and dark cards maintain crisp white text */
+html.light button.bg-gradient-to-r,
+html.light .bg-slate-900,
+html.light .bg-black,
+html.light [class*="bg-mashaal-ember"],
+html.light [class*="from-mashaal-ember"] {
+  color: #ffffff;
 }
 
 html.light .bg-\[\#120e0a\] {
@@ -169,9 +169,55 @@ html.light .bg-\[\#0d1624\] {
   background-color: #f4efe4 !important;
 }
 
-html.light .bg-white\/95 {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
+/* =========================================
+   PRESTIGE VISUAL UTILITIES (ALUMNI & FACULTY)
+   ========================================= */
+
+.card-prestige {
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: linear-gradient(135deg, rgba(13, 14, 18, 0.85) 0%, rgba(26, 28, 35, 0.65) 100%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 217, 138, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-prestige:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 16px 40px -10px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(240, 217, 138, 0.3);
+}
+
+html.light .card-prestige {
+  border: 1px solid rgba(179, 129, 24, 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 240, 230, 0.88) 100%);
+  box-shadow: 0 10px 30px -10px rgba(179, 129, 24, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.light .card-prestige:hover {
+  border-color: rgba(179, 129, 24, 0.6);
+  box-shadow: 0 16px 40px -10px rgba(179, 129, 24, 0.2);
+}
+
+.text-gold-foil {
+  background: linear-gradient(135deg, #d4af37 0%, #f6e27a 25%, #cb9b28 50%, #f9f5db 75%, #aa771c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gold-foil {
+  background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 25%, #aa771c 50%, #f0d98a 75%, #805a1b 100%);
+}
+
+.badge-heritage {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(240, 217, 138, 0.05) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--color-champagne);
+}
+
+html.light .badge-heritage {
+  background: linear-gradient(135deg, rgba(179, 129, 24, 0.12) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border: 1px solid rgba(179, 129, 24, 0.35);
+  color: #7d5706;
 }
 
 /* =========================================

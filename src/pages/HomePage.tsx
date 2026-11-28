@@ -206,7 +206,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== HISTORICAL STATS STRIP ===== */}
-      <section className="relative border-y border-molten-gold/15 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
+      <section className="relative border-y border-molten-gold/20 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {[
@@ -214,25 +214,25 @@ export default function HomePage() {
                 value: '1928',
                 label: 'Year Established',
                 desc: 'Founded on the Mula riverbanks at Pune',
-                icon: <Anchor className="text-molten-gold" size={20} />,
+                icon: <Anchor className="text-molten-gold" size={22} />,
               },
               {
                 value: '99TH',
-                label: 'Edition',
-                desc: 'Uninterrupted heritage towards Centenary',
-                icon: <Flame className="text-mashaal-ember" size={20} />,
+                label: 'Edition Milestone',
+                desc: 'Uninterrupted heritage towards the 2028 Centenary',
+                icon: <Flame className="text-mashaal-ember" size={22} />,
               },
               {
                 value: '12,000+',
                 label: 'Spectators Annually',
-                desc: 'Crowding the riverbanks every February',
-                icon: <ShieldCheck className="text-champagne" size={20} />,
+                desc: 'Crowding the riverbanks and Sangam Bridge every February',
+                icon: <ShieldCheck className="text-champagne" size={22} />,
               },
               {
                 value: 'LIMCA',
                 label: 'National Record',
-                desc: "Certified as India's Oldest College Festival",
-                icon: <Award className="text-molten-gold" size={20} />,
+                desc: "Certified in the Limca Book of Records as India's Oldest College Festival",
+                icon: <Award className="text-molten-gold" size={22} />,
               },
             ].map((stat, i) => (
               <motion.div
@@ -241,15 +241,18 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="rounded-2xl border border-molten-gold/10 bg-river-surface/40 p-6 backdrop-blur-sm"
+                className="card-prestige rounded-2xl p-6 relative overflow-hidden group"
               >
+                <div className="absolute top-0 right-0 h-16 w-16 bg-molten-gold/5 rounded-bl-full pointer-events-none transition-all group-hover:scale-125" />
                 <div className="flex items-center justify-between">
-                  <span className="font-cinzel text-3xl sm:text-4xl font-bold text-champagne">
+                  <span className="font-cinzel text-3xl sm:text-4xl font-black text-gold-foil">
                     {stat.value}
                   </span>
-                  {stat.icon}
+                  <div className="p-2 rounded-xl bg-molten-gold/10 border border-molten-gold/20">
+                    {stat.icon}
+                  </div>
                 </div>
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-steel-dim">
+                <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-molten-gold">
                   {stat.label}
                 </p>
                 <p className="mt-1 text-xs text-steel leading-relaxed">{stat.desc}</p>
@@ -260,21 +263,21 @@ export default function HomePage() {
       </section>
 
       {/* ===== SIGNATURE PERFORMANCES PREVIEW ===== */}
-      <section className="bg-obsidian px-6 py-24 lg:px-8">
+      <section className="bg-obsidian px-4 sm:px-6 py-20 sm:py-28 lg:px-8 relative overflow-hidden">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-16 text-center">
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-molten-gold">
-              Nautical & Fire Mastery
+          <div className="mb-14 sm:mb-20 text-center">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-molten-gold">
+              Nautical Prowess & Fire Choreography
             </span>
-            <h2 className="mt-3 font-cinzel text-3xl font-bold text-gradient-gold sm:text-5xl">
+            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl lg:text-6xl font-black text-gold-foil">
               Signature Performances
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm text-steel">
-              From daylight collegiate scull sprints to the sacred flame of the night Mashaal Dance.
+            <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
+              From daylight sprint heats to the sacred darkness of the Mashaal Dance — the culmination of 99 years of river mastery.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {SIGNATURE_EVENTS.map((event, i) => (
               <motion.div
                 key={event.id}
@@ -282,19 +285,27 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 * i }}
                 viewport={{ once: true }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-molten-gold/15 bg-river-abyss/70 p-7 transition-all duration-500 hover:border-molten-gold/40 hover:bg-river-surface/50 hover:shadow-[0_0_30px_rgba(212,175,55,0.08)]"
+                className={`card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7 transition-all duration-500 ${
+                  event.id.includes('mashaal')
+                    ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.2)]'
+                    : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.15)]'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-molten-gold/15 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne">
+                    <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest ${
+                      event.id.includes('mashaal')
+                        ? 'bg-mashaal-ember/20 text-mashaal-ember border border-mashaal-ember/30'
+                        : 'bg-molten-gold/15 text-champagne border border-molten-gold/30'
+                    }`}>
                       {event.category}
                     </span>
                     <span className="font-mono text-xs text-steel-dim">{event.timing}</span>
                   </div>
-                  <h3 className="mt-4 font-cinzel text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
+                  <h3 className="mt-4 font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
                     {event.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-steel font-light">
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-steel font-light">
                     {event.shortDesc}
                   </p>
                 </div>
@@ -303,14 +314,106 @@ export default function HomePage() {
                   <span className="text-steel-dim font-mono">{event.period} Regatta</span>
                   <Link
                     to="/events"
-                    className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                    className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
                   >
-                    <span>Details</span>
+                    <span>Inspect</span>
                     <ArrowRight size={13} />
                   </Link>
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== ALUMNI & FACULTY CHRONICLES: VOICES OF THE MULA ===== */}
+      <section className="relative border-t border-molten-gold/20 bg-gradient-to-b from-river-abyss via-[#0b0e14] to-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center mb-16">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-molten-gold">
+              Living Heritage • Est. 1928
+            </span>
+            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl font-black text-gold-foil">
+              Voices of the Mula River
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
+              Words from the faculty guardians, national rowers, and alumni whose sweat and spirit forged the Boat Club across generations.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {[
+              {
+                quote: "For 99 unbroken years, the Boat Club has forged engineers into leaders. The discipline learned at 5:00 AM in the chilly Mula mist remains etched in a rower's character for life.",
+                author: "Dr. S.M. Navghare",
+                title: "Regatta Incharge & Faculty Leader",
+                batch: "COEP Applied Mechanics",
+              },
+              {
+                quote: "Standing on the punt in pitch-black darkness, holding the roaring fire torch during the Mashaal Dance, is an emotion that no corporate success can ever match. It is pure brotherhood.",
+                author: "Er. Vijay Shinde",
+                title: "Veteran Stroke Rower",
+                batch: "Batch of 1984 • Alumni Rowers Guild",
+              },
+              {
+                quote: "COEP Boat Club gave me the grit to row for the National Championship. The river taught us that limits exist only until the starter's flag drops. The centenary will be legendary.",
+                author: "Priya Deshpande",
+                title: "National Rowing Champion",
+                batch: "Batch of 2012 • Gold Medalist",
+              },
+            ].map((t, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: idx * 0.12 }}
+                viewport={{ once: true }}
+                className="card-prestige rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-playfair text-4xl sm:text-5xl text-molten-gold/30 block mb-2 leading-none">“</span>
+                  <p className="font-playfair text-sm sm:text-base italic text-amber-100/90 leading-relaxed font-light">
+                    {t.quote}
+                  </p>
+                </div>
+                <div className="mt-6 pt-5 border-t border-molten-gold/15">
+                  <h4 className="font-cinzel text-base font-bold text-champagne">{t.author}</h4>
+                  <p className="text-xs text-molten-gold font-medium mt-0.5">{t.title}</p>
+                  <p className="text-[10px] font-mono text-steel-dim mt-0.5">{t.batch}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Centenary Countdown Callout */}
+          <div className="mt-16 rounded-3xl border border-molten-gold/30 bg-gradient-to-r from-molten-gold/15 via-champagne/10 to-amber-600/15 p-8 sm:p-12 text-center backdrop-blur-xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-molten-gold block mb-2">
+              The Centenary Horizon (1928 – 2028)
+            </span>
+            <h3 className="font-cinzel text-2xl sm:text-4xl font-black text-champagne max-w-3xl mx-auto">
+              You Are Standing at the Threshold of 100 Years of Nautical Glory
+            </h3>
+            <p className="mt-4 text-xs sm:text-sm text-steel-light max-w-2xl mx-auto leading-relaxed">
+              Every alumnus, faculty mentor, and student who ever stroked an oar or held a Mashaal torch is invited to inscribe their story in the permanent records.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link to="/legacy" className="w-full sm:w-auto">
+                <Button variant="primary" size="lg" className="w-full">
+                  Explore Logbook of Legends
+                </Button>
+              </Link>
+              <Link to="/memories" className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" className="w-full">
+                  Submit Alumni Story
+                </Button>
+              </Link>
+              <Link to="/passes" className="w-full sm:w-auto">
+                <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
+                  <Flame size={15} />
+                  <span>Get VIP / Spectator Pass</span>
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
