@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Edit3, Building, Globe, Star, Eye, EyeOff, Save, X, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { 
+  Plus, Trash2, Edit3, Building, Globe, Star, Eye, EyeOff, Save, X, 
+  ExternalLink, CheckCircle2, Upload, Image as ImageIcon 
+} from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { SPONSORS_DATA } from '@/data/regattaData';
@@ -140,6 +143,22 @@ export default function AdminPartners() {
       await supabase.from('partners').update({ is_featured: nextFeatured }).eq('id', p.id);
       await logAuditAction('TOGGLE_FEATURED', 'PARTNERS', p.id, { is_featured: nextFeatured });
     }
+  };
+
+  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Logo file must be under 5MB');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setFormData((prev) => ({ ...prev, logo: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -391,9 +410,71 @@ export default function AdminPartners() {
                 </div>
               </div>
 
+              {/* Sponsor Logo Upload & Preview */}
+              <div className="rounded-2xl border border-molten-gold/25 bg-river-surface/50 p-3.5">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-steel-dim flex items-center gap-1.5">
+                    <ImageIcon size={13} className="text-molten-gold" />
+                    <span>Sponsor Brand Logo</span>
+                  </span>
+                  {formData.logo && (
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, logo: '' })}
+                      className="text-red-400 hover:text-red-300 text-[10px] font-mono lowercase"
+                    >
+                      clear logo
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="h-16 w-24 rounded-xl border border-molten-gold/40 bg-white/95 flex items-center justify-center p-2 overflow-hidden flex-shrink-0 shadow-inner">
+                    {formData.logo ? (
+                      <img
+                        src={formData.logo}
+                        alt="Preview"
+                        className="max-h-full max-w-full object-contain"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <span className="font-cinzel text-xs font-bold text-obsidian text-center line-clamp-1">
+                        {formData.logo_text || formData.name || 'Logo'}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex-1 space-y-2">
+                    <input
+                      type="text"
+                      value={formData.logo || ''}
+                      onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
+                      placeholder="Paste image/SVG URL or upload file"
+                      className="w-full rounded-xl border border-molten-gold/20 bg-river-abyss px-3 py-1.5 text-xs text-white placeholder-steel-dim/50 focus:border-molten-gold focus:outline-none font-mono"
+                    />
+
+                    <div className="flex items-center gap-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-molten-gold/30 bg-river-surface text-[11px] text-champagne hover:bg-molten-gold/20 transition-colors font-mono">
+                        <Upload size={12} className="text-molten-gold" />
+                        <span>Upload Logo File</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleLogoUpload}
+                        />
+                      </label>
+                      <span className="text-[10px] text-steel-dim">SVG, PNG, JPG, WebP</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-steel-dim mb-1">
-                  Logo Text (Typography Logo Display)
+                  Logo Text (Fallback Typography Display)
                 </label>
                 <input
                   type="text"

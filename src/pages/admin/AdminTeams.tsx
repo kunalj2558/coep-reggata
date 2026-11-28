@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Edit3, ArrowUp, ArrowDown, CheckCircle2, User, Mail, Instagram, Linkedin, Eye, EyeOff, Save, X, Layers, Users } from 'lucide-react';
+import { 
+  Plus, Trash2, Edit3, ArrowUp, ArrowDown, CheckCircle2, User, Mail, 
+  Instagram, Linkedin, Eye, EyeOff, Save, X, Layers, Users, Upload, Image as ImageIcon 
+} from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { COMMITTEE_MEMBERS } from '@/data/regattaData';
 import { CommitteeMember } from '@/types';
 import { useAdminAuth } from '@/context/AdminAuthContext';
+import { formatPhotoUrl } from '../TeamPage';
 
 interface DepartmentItem {
   id: string;
@@ -234,6 +238,22 @@ export default function AdminTeams() {
     setMemberForm({ ...m });
     setIsEditingMember(true);
     setIsMemberModalOpen(true);
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Photo file must be under 5MB');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setMemberForm((prev) => ({ ...prev, image: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveMember = async (e: React.FormEvent) => {
@@ -610,6 +630,66 @@ export default function AdminTeams() {
                       </option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              {/* Member Photo / Avatar Upload & URL */}
+              <div className="rounded-2xl border border-molten-gold/25 bg-river-surface/50 p-3.5">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-steel-dim flex items-center gap-1.5">
+                    <ImageIcon size={13} className="text-molten-gold" />
+                    <span>Member Photo / Avatar</span>
+                  </span>
+                  {memberForm.image && (
+                    <button
+                      type="button"
+                      onClick={() => setMemberForm({ ...memberForm, image: '' })}
+                      className="text-red-400 hover:text-red-300 text-[10px] font-mono lowercase"
+                    >
+                      clear photo
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="h-16 w-16 rounded-2xl border border-molten-gold/40 bg-river-abyss flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                    {memberForm.image ? (
+                      <img
+                        src={formatPhotoUrl(memberForm.image) || memberForm.image}
+                        alt="Preview"
+                        className="h-full w-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <User size={24} className="text-steel-dim" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 space-y-2">
+                    <input
+                      type="text"
+                      value={memberForm.image || ''}
+                      onChange={(e) => setMemberForm({ ...memberForm, image: e.target.value })}
+                      placeholder="Paste image URL (Drive, Kommodo, web link)"
+                      className="w-full rounded-xl border border-molten-gold/20 bg-river-abyss px-3 py-1.5 text-xs text-white placeholder-steel-dim/50 focus:border-molten-gold focus:outline-none font-mono"
+                    />
+
+                    <div className="flex items-center gap-2">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-molten-gold/30 bg-river-surface text-[11px] text-champagne hover:bg-molten-gold/20 transition-colors font-mono">
+                        <Upload size={12} className="text-molten-gold" />
+                        <span>Upload File</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handlePhotoUpload}
+                        />
+                      </label>
+                      <span className="text-[10px] text-steel-dim">JPG, PNG, WebP up to 5MB</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 

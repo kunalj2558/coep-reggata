@@ -131,8 +131,19 @@ export default function PartnersPage() {
                       whileHover={{ scale: 1.03 }}
                       className="flex flex-col items-center justify-center rounded-2xl border border-molten-gold/20 bg-river-abyss p-6 shadow-md min-w-[240px] max-w-xs transition-all hover:border-molten-gold/40"
                     >
-                      <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white/95 p-4 text-obsidian font-black font-cinzel text-center text-sm shadow-inner">
-                        {sp.logoText}
+                      <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white/95 p-3 text-obsidian font-black font-cinzel text-center text-sm shadow-inner overflow-hidden">
+                        {(sp as any).logo ? (
+                          <img
+                            src={(sp as any).logo}
+                            alt={sp.name}
+                            className="max-h-full max-w-full object-contain"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : (
+                          <span>{sp.logoText}</span>
+                        )}
                       </div>
                       <h4 className="mt-4 font-cinzel text-sm font-bold text-champagne">{sp.name}</h4>
                       <p className="mt-1 text-[11px] text-steel font-light text-center leading-relaxed">{sp.description}</p>
