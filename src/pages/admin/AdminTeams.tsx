@@ -31,16 +31,18 @@ interface TeamMemberRecord {
 }
 
 const DEFAULT_DEPARTMENTS: DepartmentItem[] = [
-  { id: 'leadership', name: 'Secretariat & Executive Leadership', description: 'Core administration and festival direction', display_order: 1 },
-  { id: 'web-tech', name: 'Web & Technology Operations', description: 'Web platform, live scoring, and cloud architecture', display_order: 2 },
-  { id: 'accounts', name: 'Finance & Documentation', description: 'Budgeting and corporate audit', display_order: 3 },
-  { id: 'design', name: 'Creative & Visual Design', description: 'Emblem aesthetics and visual branding', display_order: 4 },
-  { id: 'esm', name: 'Equipment & Fleet Safety (ESM)', description: 'Boat maintenance and dock rigging', display_order: 5 },
-  { id: 'infra', name: 'Infrastructure & River Staging', description: 'Pontoons and spectator arenas', display_order: 6 },
-  { id: 'vfx', name: 'VFX & Media Arts', description: 'Synchronized river lighting and pyrotechnics', display_order: 7 },
-  { id: 'media', name: 'Media & Public Relations', description: 'Press dispatches and broadcast', display_order: 8 },
-  { id: 'sponsorship', name: 'Sponsorship & Partnerships', description: 'Corporate alliances and hospitality', display_order: 9 },
-  { id: 'safety', name: 'Safety & Emergency Rescue', description: 'Naval rescue divers and medical support', display_order: 10 },
+  { id: 'leadership', name: 'Secretariat & Executive Leadership', description: 'Core administration, Incharge, Secretary, and Chief Coordinator', display_order: 1 },
+  { id: 'web-tech', name: 'Web & Technology Operations', description: 'Web platform, live scoring, CMS, and cloud architecture', display_order: 2 },
+  { id: 'events', name: 'Events & Water Races', description: 'Racing fixtures, heats, and competitive fixtures', display_order: 3 },
+  { id: 'sponsorship', name: 'Sponsorship & Partnerships', description: 'Corporate alliances, sponsor tiers, and hospitality', display_order: 4 },
+  { id: 'accounts', name: 'Finance & Documentation', description: 'Budgeting, financial records, and archival audit', display_order: 5 },
+  { id: 'infra', name: 'Infrastructure & River Staging', description: 'Pontoons, river staging, and spectator enclosures', display_order: 6 },
+  { id: 'esm', name: 'Equipment & Fleet Safety (ESM)', description: 'Boat maintenance, fleet inspection, and river safety', display_order: 7 },
+  { id: 'design-vfx', name: 'Creative Design & VFX', description: 'Visual branding, graphics, lighting, and stage visuals', display_order: 8 },
+  { id: 'media', name: 'Media & Public Relations', description: 'Press dispatches, social channels, and broadcast', display_order: 9 },
+  { id: 'refreshment', name: 'Hospitality & Refreshments', description: 'Catering, crew nutrition, and guest hospitality', display_order: 10 },
+  { id: 'purchase', name: 'Purchase & Procurement', description: 'Material procurement, race day essentials, and logistics', display_order: 11 },
+  { id: 'aog', name: 'Alumni & Outreach (AOG)', description: 'Alumni guild relationships and centenary networks', display_order: 12 },
 ];
 
 const DEFAULT_MEMBERS: TeamMemberRecord[] = COMMITTEE_MEMBERS.map((m, idx) => ({

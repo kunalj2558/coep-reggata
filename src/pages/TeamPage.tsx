@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Mail, Instagram, Shield, Users, Linkedin } from 'lucide-react';
+import { Shield, Mail, Instagram, Linkedin, Search, Users, ExternalLink, Code2 } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { COMMITTEE_MEMBERS } from '@/data/regattaData';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { COMMITTEE_MEMBERS } from '@/data/regattaData';
 
-interface DepartmentItem {
+interface Department {
   id: string;
   name: string;
-  description?: string;
   display_order: number;
 }
 
@@ -23,47 +22,72 @@ interface TeamMemberItem {
   instagram?: string;
   linkedin?: string;
   image?: string;
-  display_order?: number;
+  display_order: number;
 }
 
-const DEFAULT_DEPARTMENTS: DepartmentItem[] = [
-  { id: 'All', name: 'Full Committee', display_order: 0 },
+// Convert Google Drive view links to direct embeddable URLs
+export function formatPhotoUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveMatch && driveMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  }
+  return url;
+}
+
+const DEFAULT_DEPARTMENTS: Department[] = [
+  { id: 'All', name: 'All Departments', display_order: 0 },
   { id: 'leadership', name: 'Executive Leadership', display_order: 1 },
-  { id: 'web-tech', name: 'Web & Technology Operations', display_order: 2 },
-  { id: 'accounts', name: 'Finance & Documentation', display_order: 3 },
-  { id: 'design', name: 'Creative & Visual Design', display_order: 4 },
-  { id: 'esm', name: 'Equipment & Safety (ESM)', display_order: 5 },
-  { id: 'infra', name: 'Infrastructure & Venue', display_order: 6 },
-  { id: 'vfx', name: 'VFX & Media Arts', display_order: 7 },
-  { id: 'media', name: 'Media & PR', display_order: 8 },
-  { id: 'sponsorship', name: 'Sponsorship', display_order: 9 },
-  { id: 'safety', name: 'Safety & Security', display_order: 10 },
+  { id: 'web-tech', name: 'Web & Tech', display_order: 2 },
+  { id: 'events', name: 'Events & Races', display_order: 3 },
+  { id: 'sponsorship', name: 'Sponsorship', display_order: 4 },
+  { id: 'accounts', name: 'Accounts & Docs', display_order: 5 },
+  { id: 'infra', name: 'Infrastructure', display_order: 6 },
+  { id: 'esm', name: 'ESM & Safety', display_order: 7 },
+  { id: 'design-vfx', name: 'Design & VFX', display_order: 8 },
+  { id: 'media', name: 'Media & PR', display_order: 9 },
+  { id: 'refreshment', name: 'Refreshment', display_order: 10 },
+  { id: 'purchase', name: 'Purchase', display_order: 11 },
+  { id: 'aog', name: 'AOG Outreach', display_order: 12 },
 ];
 
 export default function TeamPage() {
   const [selectedDept, setSelectedDept] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [departments, setDepartments] = useState<DepartmentItem[]>(DEFAULT_DEPARTMENTS);
-  const [members, setMembers] = useState<TeamMemberItem[]>(COMMITTEE_MEMBERS);
+  const [departments, setDepartments] = useState<Department[]>(DEFAULT_DEPARTMENTS);
+  const [members, setMembers] = useState<TeamMemberItem[]>(
+    COMMITTEE_MEMBERS.map((m, idx) => ({
+      id: m.id,
+      name: m.name,
+      role: m.role,
+      departmentId: m.departmentId,
+      department: m.department,
+      email: m.email,
+      instagram: m.instagram,
+      linkedin: m.linkedin,
+      image: (m as any).image,
+      display_order: idx + 1,
+    }))
+  );
 
   useEffect(() => {
     async function loadDynamicTeam() {
       if (!isSupabaseConfigured) return;
       try {
-        // 1. Fetch dynamic departments in exact order set by Admin
+        // 1. Fetch departments ordered by admin display_order
         const { data: deptData } = await supabase
           .from('departments')
-          .select('*')
+          .select('id, name, display_order')
           .order('display_order', { ascending: true });
 
         if (deptData && deptData.length > 0) {
           setDepartments([
-            { id: 'All', name: 'Full Committee', display_order: 0 },
+            { id: 'All', name: 'All Departments', display_order: 0 },
             ...deptData,
           ]);
         }
 
-        // 2. Fetch published members
+        // 2. Fetch published members ordered by display_order
         const { data: memberData } = await supabase
           .from('team_members')
           .select('*')
@@ -76,7 +100,7 @@ export default function TeamPage() {
             name: m.name,
             role: m.role,
             departmentId: m.department_id || 'leadership',
-            department: m.department_name,
+            department: m.department_name || 'Committee',
             email: m.email,
             instagram: m.instagram,
             linkedin: m.linkedin,
@@ -110,129 +134,199 @@ export default function TeamPage() {
           subtitle="Guided by esteemed university faculty and student visionaries driving 99 years of aquatic dominance and collegiate festival excellence."
         />
 
-        {/* Executive Faculty & Secretarial Spotlight */}
-        <div className="mb-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {/* Dr. S.M. Navghare (Regatta Incharge) */}
-          <div className="card-prestige rounded-3xl p-6 sm:p-8 md:col-span-1 relative overflow-hidden border-2 border-molten-gold/40">
-            <div className="flex items-center justify-between mb-4">
-              <span className="rounded-full bg-molten-gold/20 border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
-                Faculty Governance
-              </span>
-              <Shield className="text-molten-gold" size={20} />
-            </div>
-            <h3 className="font-cinzel text-2xl font-bold text-gold-foil">
-              Dr. S.M. Navghare
+        {/* Executive Quad Leadership Showcase: Incharge, Secretary, Chief Coordinator, Web & Tech Head */}
+        <div className="mb-16">
+          <div className="flex items-center gap-2 mb-6">
+            <span className="h-2 w-2 rounded-full bg-molten-gold animate-pulse" />
+            <h3 className="font-cinzel text-xs font-bold uppercase tracking-[0.3em] text-molten-gold">
+              Executive Core Leadership
             </h3>
-            <p className="text-xs font-semibold text-molten-gold mt-1">
-              Regatta Incharge
-            </p>
-            <p className="text-xs text-steel-dim font-mono mt-0.5">
-              Department of Applied Mechanics, COEP Tech
-            </p>
-            <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-              &ldquo;The 99th Regatta represents the culmination of a century of student discipline, river stewardship, and unyielding collegiate spirit.&rdquo;
-            </p>
-            <div className="mt-6 pt-4 border-t border-molten-gold/20 flex items-center gap-2">
-              <a
-                href="mailto:smn.appmech@coeptech.ac.in"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-molten-gold/15 px-3 py-1.5 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors"
-              >
-                <Mail size={13} />
-                <span>smn.appmech@coeptech.ac.in</span>
-              </a>
-            </div>
           </div>
 
-          {/* Yuvraj Fulsoundar (Regatta Secretary) */}
-          <div className="card-prestige rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <span className="rounded-full bg-molten-gold/15 border border-molten-gold/30 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
-                Student Secretariat
-              </span>
-              <Users className="text-champagne" size={20} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* 1. Regatta Incharge */}
+            <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border border-molten-gold/40 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="rounded-full bg-molten-gold/20 border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
+                    Faculty Governance
+                  </span>
+                  <Shield className="text-molten-gold" size={18} />
+                </div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="h-16 w-16 rounded-2xl border-2 border-molten-gold/40 bg-river-surface flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                    <span className="font-cinzel text-lg font-black text-champagne">SN</span>
+                  </div>
+                  <div>
+                    <h3 className="font-cinzel text-lg font-bold text-gold-foil leading-tight">
+                      Dr. S.M. Navghare
+                    </h3>
+                    <p className="text-xs font-semibold text-molten-gold mt-0.5">
+                      Regatta Incharge
+                    </p>
+                    <p className="text-[10px] text-steel-dim font-mono">
+                      Applied Mechanics Dept.
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-steel leading-relaxed font-light">
+                  Directing century-old collegiate boat club operations, faculty oversight, and university aquatic traditions.
+                </p>
+              </div>
+              <div className="mt-5 pt-4 border-t border-molten-gold/20">
+                <a
+                  href="mailto:smn.appmech@coeptech.ac.in"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-molten-gold/15 px-3 py-1.5 text-[11px] text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors"
+                >
+                  <Mail size={12} />
+                  <span>smn.appmech@coeptech.ac.in</span>
+                </a>
+              </div>
             </div>
-            <h3 className="font-cinzel text-xl font-bold text-champagne">
-              Yuvraj Fulsoundar
-            </h3>
-            <p className="text-xs font-semibold text-molten-gold mt-1">
-              Regatta Secretary
-            </p>
-            <p className="text-xs text-steel-dim font-mono mt-0.5">
-              Executive Committee Lead • 99th Edition
-            </p>
-            <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-              Leading the 16 student verticals and over 350 student volunteers who power every race heat, pontoon setup, and the sacred night show.
-            </p>
-            <div className="mt-6 pt-4 border-t border-molten-gold/15 flex items-center gap-3">
-              <a
-                href="mailto:fulsoundaryp23.elec@coeptech.ac.in"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                title="Email Secretary"
-              >
-                <Mail size={13} />
-              </a>
-              <a
-                href="https://instagram.com/yuvrajfulsoundar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                title="Instagram"
-              >
-                <Instagram size={13} />
-              </a>
-            </div>
-          </div>
 
-          {/* Mangesh Patil (Chief Coordinator) */}
-          <div className="card-prestige rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-            <div className="flex items-center justify-between mb-4">
-              <span className="rounded-full bg-molten-gold/15 border border-molten-gold/30 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
-                Chief Operations
-              </span>
-              <Users className="text-champagne" size={20} />
+            {/* 2. Regatta Secretary */}
+            <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border border-molten-gold/30 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="rounded-full bg-molten-gold/15 border border-molten-gold/30 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
+                    Student Secretariat
+                  </span>
+                  <Users className="text-champagne" size={18} />
+                </div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="h-16 w-16 rounded-2xl border-2 border-molten-gold/40 bg-river-surface flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                    <img
+                      src="https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X"
+                      alt="Sanket Khedkar"
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-cinzel text-lg font-bold text-champagne leading-tight">
+                      Sanket Khedkar
+                    </h3>
+                    <p className="text-xs font-semibold text-molten-gold mt-0.5">
+                      Regatta Secretary
+                    </p>
+                    <p className="text-[10px] text-steel-dim font-mono">
+                      Executive Secretariat
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-steel leading-relaxed font-light">
+                  Head of student leadership presiding over all vertical operations, race heats, and institutional safety.
+                </p>
+              </div>
+              <div className="mt-5 pt-4 border-t border-molten-gold/15 flex items-center gap-2">
+                <a
+                  href="mailto:sanketkhedkar9767@gmail.com"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                  title="Email Secretary"
+                >
+                  <Mail size={12} />
+                </a>
+                <span className="text-[11px] font-mono text-steel-dim truncate">
+                  sanketkhedkar9767@gmail.com
+                </span>
+              </div>
             </div>
-            <h3 className="font-cinzel text-xl font-bold text-champagne">
-              Mangesh Patil
-            </h3>
-            <p className="text-xs font-semibold text-molten-gold mt-1">
-              Regatta Chief Coordinator
-            </p>
-            <p className="text-xs text-steel-dim font-mono mt-0.5">
-              Operational & Venue Synchronization
-            </p>
-            <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-              Orchestrating river safety protocols, emergency rescue skiffs, pontoon anchoring, and synchronization across the 500m racing arena.
-            </p>
-            <div className="mt-6 pt-4 border-t border-molten-gold/15 flex items-center gap-3">
-              <a
-                href="mailto:patilmangeshguruling03@gmail.com"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                title="Email Coordinator"
-              >
-                <Mail size={13} />
-              </a>
-              <a
-                href="https://instagram.com/mangeshpatil03"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                title="Instagram"
-              >
-                <Instagram size={13} />
-              </a>
+
+            {/* 3. Regatta Chief Coordinator */}
+            <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border border-molten-gold/30 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="rounded-full bg-molten-gold/15 border border-molten-gold/30 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase">
+                    Operations Lead
+                  </span>
+                  <Users className="text-water-cyan" size={18} />
+                </div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="h-16 w-16 rounded-2xl border-2 border-molten-gold/40 bg-river-surface flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
+                    <span className="font-cinzel text-lg font-black text-champagne">UM</span>
+                  </div>
+                  <div>
+                    <h3 className="font-cinzel text-lg font-bold text-champagne leading-tight">
+                      Utkarsh More
+                    </h3>
+                    <p className="text-xs font-semibold text-molten-gold mt-0.5">
+                      Regatta Chief Coordinator
+                    </p>
+                    <p className="text-[10px] text-steel-dim font-mono">
+                      Venue & Synchronization
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-steel leading-relaxed font-light">
+                  Synchronizing on-water boat fleet movements, safety escorts, pontoon staging, and festival crowd flows.
+                </p>
+              </div>
+              <div className="mt-5 pt-4 border-t border-molten-gold/15 flex items-center gap-2">
+                <span className="text-[11px] font-mono text-steel-dim">
+                  Chief Operations Vertical
+                </span>
+              </div>
+            </div>
+
+            {/* 4. Head of Web and Tech (Kunal Jadhav) */}
+            <div className="card-prestige group rounded-3xl p-6 relative overflow-hidden border-2 border-molten-gold/50 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss flex flex-col justify-between shadow-[0_0_30px_rgba(212,175,55,0.12)]">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="rounded-full bg-molten-gold/25 border border-molten-gold/50 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase flex items-center gap-1.5">
+                    <Code2 size={11} className="text-molten-gold" />
+                    <span>Web & Tech Ops</span>
+                  </span>
+                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                    Live
+                  </span>
+                </div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="h-16 w-16 rounded-2xl border-2 border-molten-gold bg-gradient-to-br from-molten-gold/20 to-river-abyss flex items-center justify-center overflow-hidden flex-shrink-0 shadow-lg">
+                    <span className="font-cinzel text-xl font-black text-champagne">KJ</span>
+                  </div>
+                  <div>
+                    <h3 className="font-cinzel text-lg font-bold text-gold-foil leading-tight">
+                      Kunal Jadhav
+                    </h3>
+                    <p className="text-xs font-semibold text-molten-gold mt-0.5">
+                      Head of Web and Tech
+                    </p>
+                    <p className="text-[10px] text-steel-dim font-mono">
+                      Digital Infrastructure & CMS
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-steel leading-relaxed font-light">
+                  Architect of the 99th Regatta digital platform, live spectator pass engine, 3D naval fleet, and real-time CMS.
+                </p>
+              </div>
+              <div className="mt-5 pt-4 border-t border-molten-gold/20 flex items-center gap-2">
+                <a
+                  href="mailto:kunaljadhav4222@gmail.com"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                  title="Email Kunal Jadhav"
+                >
+                  <Mail size={12} />
+                </a>
+                <span className="text-[11px] font-mono text-champagne truncate">
+                  kunaljadhav4222@gmail.com
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Search & Dynamic Department Tabs */}
-        <div className="mb-12 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-molten-gold/15 pb-8">
-          {/* Department Tabs dynamically ordered by Admin */}
+        {/* Search & Dynamic Department Filter Bar */}
+        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-molten-gold/15 pb-6">
+          {/* Department Tabs */}
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
             {departments.map((dept) => (
               <button
                 key={dept.id}
                 onClick={() => setSelectedDept(dept.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+                className={`rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider transition-all ${
                   selectedDept === dept.id
                     ? 'bg-molten-gold text-obsidian shadow font-bold'
                     : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
@@ -250,7 +344,7 @@ export default function TeamPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search member or role..."
+              placeholder="Search member or head..."
               className="w-full rounded-xl border border-molten-gold/20 bg-river-surface pl-9 pr-4 py-2 text-xs text-white placeholder-steel-dim focus:border-molten-gold focus:outline-none"
             />
           </div>
@@ -258,68 +352,111 @@ export default function TeamPage() {
 
         {/* Member Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredMembers.map((member, i) => (
-            <motion.div
-              key={member.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: i * 0.03 }}
-              whileHover={{ y: -5 }}
-              className="group relative flex flex-col justify-between rounded-2xl border border-molten-gold/20 bg-gradient-to-b from-river-abyss to-river-surface/50 p-6 shadow-md transition-all hover:border-molten-gold/50 hover:shadow-[0_0_25px_rgba(212,175,55,0.1)]"
-            >
-              <div>
-                {/* Department Tag */}
-                <span className="text-[9px] font-bold uppercase tracking-widest text-molten-gold block mb-3">
-                  {member.department}
-                </span>
+          {filteredMembers.map((member, i) => {
+            const photoSrc = formatPhotoUrl(member.image);
+            const initials = member.name
+              .split(' ')
+              .map((n) => n[0])
+              .filter(Boolean)
+              .slice(0, 2)
+              .join('');
 
-                {/* Name */}
-                <h3 className="font-cinzel text-lg font-bold text-champagne group-hover:text-molten-gold transition-colors">
-                  {member.name}
-                </h3>
+            return (
+              <motion.div
+                key={member.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: i * 0.02 }}
+                whileHover={{ y: -5 }}
+                className="group relative flex flex-col justify-between rounded-2xl border border-molten-gold/20 bg-gradient-to-b from-river-abyss to-river-surface/50 p-5 sm:p-6 shadow-md transition-all hover:border-molten-gold/50 hover:shadow-[0_0_25px_rgba(212,175,55,0.12)]"
+              >
+                <div>
+                  {/* Photo / Avatar & Department */}
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[9px] font-bold uppercase tracking-widest text-molten-gold line-clamp-1">
+                      {member.department}
+                    </span>
+                    <span className="font-mono text-[9px] text-steel-dim">
+                      #{member.display_order}
+                    </span>
+                  </div>
 
-                {/* Role */}
-                <p className="mt-1 text-xs text-steel font-light">
-                  {member.role}
-                </p>
-              </div>
+                  <div className="flex items-center gap-3.5 mb-3.5">
+                    {photoSrc ? (
+                      <div className="h-14 w-14 rounded-xl border border-molten-gold/40 bg-river-surface overflow-hidden flex-shrink-0 shadow-inner">
+                        <img
+                          src={photoSrc}
+                          alt={member.name}
+                          className="h-full w-full object-cover group-hover:scale-105 transition-transform"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-14 w-14 rounded-xl border border-molten-gold/30 bg-river-surface flex items-center justify-center flex-shrink-0">
+                        <span className="font-cinzel text-sm font-bold text-champagne">
+                          {initials}
+                        </span>
+                      </div>
+                    )}
 
-              {/* Contact Icons */}
-              <div className="mt-6 pt-4 border-t border-river-mist/30 flex items-center gap-3">
-                {member.email && (
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                    title={`Email ${member.name}`}
-                  >
-                    <Mail size={13} />
-                  </a>
-                )}
-                {member.instagram && (
-                  <a
-                    href={member.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                    title="Instagram Profile"
-                  >
-                    <Instagram size={13} />
-                  </a>
-                )}
-                {member.linkedin && (
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
-                    title="LinkedIn Profile"
-                  >
-                    <Linkedin size={13} />
-                  </a>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                    <div className="min-w-0">
+                      <h3 className="font-cinzel text-base font-bold text-champagne group-hover:text-molten-gold transition-colors truncate">
+                        {member.name}
+                      </h3>
+                      <p className="text-xs text-steel font-light mt-0.5 line-clamp-2">
+                        {member.role}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Contact Icons */}
+                <div className="mt-4 pt-3.5 border-t border-river-mist/30 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2">
+                    {member.email && (
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                        title={`Email ${member.name}`}
+                      >
+                        <Mail size={12} />
+                      </a>
+                    )}
+                    {member.instagram && (
+                      <a
+                        href={member.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                        title="Instagram"
+                      >
+                        <Instagram size={12} />
+                      </a>
+                    )}
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors"
+                        title="LinkedIn"
+                      >
+                        <Linkedin size={12} />
+                      </a>
+                    )}
+                  </div>
+                  {member.email && (
+                    <span className="text-[10px] font-mono text-steel-dim truncate max-w-[130px]">
+                      {member.email.split('@')[0]}
+                    </span>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </PageWrapper>

@@ -174,35 +174,55 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
 ];
 
 export const COMMITTEE_MEMBERS: CommitteeMember[] = [
+  // 1. Executive Leadership
   { id: 'ri', name: 'Dr. S.M. Navghare', role: 'Regatta Incharge', department: 'Executive Leadership', departmentId: 'leadership', email: 'smn.appmech@coeptech.ac.in' },
-  { id: 'rs', name: 'Yuvraj Fulsoundar', role: 'Regatta Secretary', department: 'Executive Leadership', departmentId: 'leadership', email: 'fulsoundaryp23.elec@coeptech.ac.in', instagram: 'https://instagram.com/yuvrajfulsoundar' },
-  { id: 'rcc', name: 'Mangesh Patil', role: 'Regatta Chief Coordinator', department: 'Executive Leadership', departmentId: 'leadership', email: 'patilmangeshguruling03@gmail.com', instagram: 'https://instagram.com/mangeshpatil03' },
-  { id: 'ac1', name: 'Siddhesh Dawange', role: 'Head of Accounts & Documentation', department: 'Finance & Documentation', departmentId: 'accounts', email: 'siddheshdawange12@gmail.com', instagram: 'https://instagram.com/siddhesh_30' },
-  { id: 'ac2', name: 'Krushna Bankar', role: 'Accounts Coordinator', department: 'Finance & Documentation', departmentId: 'accounts' },
-  { id: 'd1', name: 'Harshal Neharkar', role: 'Design Lead', department: 'Creative & Design', departmentId: 'design', email: 'neharkarharshal25@gmail.com', instagram: 'https://instagram.com/harshal_neharkar' },
-  { id: 'd2', name: 'Rohit Chavan', role: 'Lead UI/UX & Visuals', department: 'Creative & Design', departmentId: 'design', email: 'chavanrs23.comp@coeptech.ac.in', instagram: 'https://instagram.com/its_rohit_chavan05' },
-  { id: 'd3', name: 'Aashutosh Gudnawar', role: 'Creative Visualizer', department: 'Creative & Design', departmentId: 'design', email: 'gudnawaraa23.instru@coeptech.ac.in', instagram: 'https://instagram.com/_ashu.g_' },
-  { id: 'esm1', name: 'Abhinav Ramesh Kadam', role: 'Head of Equipment & Safety (ESM)', department: 'Equipment & Safety', departmentId: 'esm', email: 'kadamar23.mech@coeptech.ac.in', instagram: 'https://instagram.com/abhinav.kadam47' },
-  { id: 'esm2', name: 'Harsh Khandare', role: 'Equipment & Fleet Manager', department: 'Equipment & Safety', departmentId: 'esm', email: 'khandareha23.mech@coeptech.ac.in', instagram: 'https://instagram.com/harshkhandare09' },
-  { id: 'i1', name: 'Archit Shelar', role: 'Infrastructure Head', department: 'Infrastructure & Venue', departmentId: 'infra', email: 'architshelar6@gmail.com', instagram: 'https://instagram.com/fr.archit_shelar' },
-  { id: 'i2', name: 'Yash Ekhande', role: 'Pontoons & River Staging Lead', department: 'Infrastructure & Venue', departmentId: 'infra', email: 'ekhandeys23.comp@coeptech.ac.in', instagram: 'https://instagram.com/michtohyashhh' },
-  { id: 'vfx1', name: 'Pruthviraj Govind Chavan', role: 'VFX & River Lighting Lead', department: 'VFX & Media Arts', departmentId: 'vfx', email: 'chavanpg23.elec@coeptech.ac.in', instagram: 'https://instagram.com/pruthvirajchavan2005' },
-  { id: 'vfx2', name: 'Rupesh Sanap', role: 'Cinematography Director', department: 'VFX & Media Arts', departmentId: 'vfx', email: 'sanapstories@gmail.com', instagram: 'https://instagram.com/sanapstories' },
-  { id: 'vfx3', name: 'Gourav Dhavane', role: 'Multimedia & Drone Operations', department: 'VFX & Media Arts', departmentId: 'vfx', email: 'dhavanegg23.elec@coeptech.ac.in', instagram: 'https://instagram.com/gordey_1010' },
-  { id: 'm1', name: 'Tanushree Gangurde', role: 'Media & Public Relations Head', department: 'Media & Public Relations', departmentId: 'media', email: 'gangurdetanushree@gmail.com', instagram: 'https://instagram.com/tanu_shreee08' },
-  { id: 'm2', name: 'Janhavi Chemate', role: 'Press & Broadcast Coordinator', department: 'Media & Public Relations', departmentId: 'media', email: 'Chematejs23.plan@coeptech.ac.in', instagram: 'https://instagram.com/janhavii_.fr' },
-  { id: 'p1', name: 'Sanket Jagdale', role: 'Head of Purchase & Logistics', department: 'Logistics & Purchase', departmentId: 'purchase', email: 'sanketjagdale9850@gmail.com', instagram: 'https://instagram.com/sanket_jagdale_05' },
-  { id: 'p2', name: 'Advay Harde', role: 'Material Procurement Lead', department: 'Logistics & Purchase', departmentId: 'purchase', email: 'advayharde26@gmail.com', instagram: 'https://instagram.com/advayyharde' },
-  { id: 'r1', name: 'Prem Lokhande', role: 'Head of Refreshment & Hospitality', department: 'Hospitality', departmentId: 'refreshment', email: 'lokhandepv23.mech@coeptech.ac.in' },
-  { id: 'r2', name: 'Sarthak Godge', role: 'Catering & Crew Nutrition Lead', department: 'Hospitality', departmentId: 'refreshment' },
-  { id: 'r3', name: 'Siddhesh Nanaware', role: 'Guest Hospitality Coordinator', department: 'Hospitality', departmentId: 'refreshment', email: 'sdnanaware10@gmail.com', instagram: 'https://instagram.com/siddhesh_1009' },
-  { id: 's1', name: 'Mruganksha Kudake', role: 'Head of Corporate Partnerships', department: 'Sponsorship & Partnerships', departmentId: 'sponsorship', email: 'kudakemv23.comp@coeptech.ac.in' },
-  { id: 's2', name: 'Kartik Khandait', role: 'Sponsorship Outreach Coordinator', department: 'Sponsorship & Partnerships', departmentId: 'sponsorship', email: 'kartikworkspace1@gmail.com' },
-  { id: 'e1', name: 'Shrawan Kolekar', role: 'Head of Events & Water Races', department: 'Events & Water Races', departmentId: 'events', email: 'shrawankolekar07@gmail.com', instagram: 'https://instagram.com/Shrawan3035' },
-  { id: 'a1', name: 'Aarya Sontakke', role: 'Head of Alumni Relations', department: 'Alumni Outreach', departmentId: 'alumni', email: 'aaryasontakke.0103@gmail.com', instagram: 'https://instagram.com/r.ya.underscore' },
-  { id: 'sf1', name: 'Sanskruti Mane', role: 'Head of River Safety & Rescue', department: 'Safety & Security', departmentId: 'safety', email: 'manesv23.civil@coeptech.ac.in', instagram: 'https://instagram.com/sanskruti_010' },
-  { id: 'sf2', name: 'Pratik Jadhav', role: 'Emergency Response Lead', department: 'Safety & Security', departmentId: 'safety', email: 'pratik108jadhav108@gmail.com', instagram: 'https://instagram.com/pratikjadhav.108' },
-  { id: 'dc1', name: 'Sangram Chavan', role: 'Head of Riverfront Decor & Ambiance', department: 'Decor & Campus Art', departmentId: 'decor' },
+  { id: 'rs', name: 'Sanket Khedkar', role: 'Regatta Secretary', department: 'Executive Leadership', departmentId: 'leadership', email: 'sanketkhedkar9767@gmail.com', image: 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X' },
+  { id: 'rcc', name: 'Utkarsh More', role: 'Regatta Chief Coordinator', department: 'Executive Leadership', departmentId: 'leadership' },
+  
+  // 2. Web & Technology Operations
+  { id: 'wt1', name: 'Kunal Jadhav', role: 'Head of Web and Tech', department: 'Web & Technology Operations', departmentId: 'web-tech', email: 'kunaljadhav4222@gmail.com' },
+
+  // 3. Events & Water Races
+  { id: 'er1', name: 'Vaishnavi G. Kekan', role: 'Events & Races Head', department: 'Events & Water Races', departmentId: 'events', email: 'Vaishnavikekan1111@gmail.com', image: 'https://kommodo.ai/i/PvAgJ8h911WdF9WkJ8zO' },
+  { id: 'er2', name: 'Rohit Naikwade', role: 'Events & Races Head', department: 'Events & Water Races', departmentId: 'events', email: 'rohitnaikwade59@gmail.com', image: 'https://kommodo.ai/i/drXzBR7uGIrgccFKdaEF' },
+
+  // 4. Sponsorship & Corporate Relations
+  { id: 'sp1', name: 'Shravni Shinde', role: 'Sponsorship Head', department: 'Sponsorship & Corporate Relations', departmentId: 'sponsorship', email: 'shravnis243@gmail.com', image: 'https://kommodo.ai/i/j2pV2E8Xa7N3k4re2mlq' },
+  { id: 'sp2', name: 'Shreya Garje', role: 'Sponsorship Head', department: 'Sponsorship & Corporate Relations', departmentId: 'sponsorship', email: 'shreyagarje1512@gmail.com', image: 'https://drive.google.com/file/d/1AenEoVfHAj1NG6lpGzjxVdXKFL-VxLAN/view?usp=drive_link' },
+  { id: 'sp3', name: 'Kanak Chavan', role: 'Sponsorship Head', department: 'Sponsorship & Corporate Relations', departmentId: 'sponsorship', email: 'kanakchavan19@gmail.com', image: 'https://drive.google.com/file/d/1o_qpBmps1r-4fsh7H-eKEWyY1-bArCk9/view?usp=drivesdk' },
+
+  // 5. Finance & Documentation
+  { id: 'ac1', name: 'Sanket Rokade', role: 'Accounts and Documentation Head', department: 'Finance & Documentation', departmentId: 'accounts', email: 'sanketrokadepatil@gmail.com', image: 'https://kommodo.ai/i/Mchb9a4KpFFKS2j3KjHs' },
+  { id: 'ac2', name: 'Sahil Mulay', role: 'Accounts and Documentation Head', department: 'Finance & Documentation', departmentId: 'accounts', email: 'sahilmulay9088@gmail.com', image: 'https://kommodo.ai/i/VHAcgPlc5jWaXBL8PxD0' },
+
+  // 6. Infrastructure & River Staging
+  { id: 'inf1', name: 'Deep More', role: 'Infra Head', department: 'Infrastructure & River Staging', departmentId: 'infra', email: 'deepmorepatil@gmail.com', image: 'https://drive.google.com/file/d/1Lm1At0SZPPWqAYX04TdDI1twXmBbO_9T/view?usp=drivesdk' },
+  { id: 'inf2', name: 'Suyog Sawant', role: 'Infrastructure Head', department: 'Infrastructure & River Staging', departmentId: 'infra', email: 'suyogsawant091@gmail.com', image: 'https://kommodo.ai/i/aR5zhebTjbjknkPEYdCw' },
+
+  // 7. Equipment, Safety & Fleet (ESM)
+  { id: 'esm1', name: 'Om Kolape', role: 'Safety Head', department: 'Equipment & Fleet Safety (ESM)', departmentId: 'esm', email: 'omkolape2005@gmail.com', image: 'https://kommodo.ai/i/jC4ZtcbDM7iqeXB7kNxD' },
+  { id: 'esm2', name: 'Sahil Sabale', role: 'ESM Head', department: 'Equipment & Fleet Safety (ESM)', departmentId: 'esm', email: 'sahilsabale16@gmail.com', image: 'https://kommodo.ai/i/hbfMCbusKKj3HWNb6SxS' },
+  { id: 'esm3', name: 'Omkar Kekan', role: 'ESM Head', department: 'Equipment & Fleet Safety (ESM)', departmentId: 'esm' },
+
+  // 8. Creative Design & VFX
+  { id: 'des1', name: 'Dhananjay Jire', role: 'Design Head', department: 'Creative Design & VFX', departmentId: 'design-vfx', email: 'dhananjaym14821@gmail.com' },
+  { id: 'vfx1', name: 'Sahil Gade', role: 'VFX Head', department: 'Creative Design & VFX', departmentId: 'design-vfx', email: 'gadesahil202@gmail.com' },
+  { id: 'vfx2', name: 'Soham Tonape', role: 'VFX Head', department: 'Creative Design & VFX', departmentId: 'design-vfx', email: 'sohamtonape0@gmail.com', image: 'https://drive.google.com/file/d/1bcW_RxOqWpVGOQxXqMniF8Q7IfUeQJDi/view?usp=sharing' },
+
+  // 9. Media & Public Relations
+  { id: 'med1', name: 'Nandini Tayade', role: 'Media Head', department: 'Media & Public Relations', departmentId: 'media', email: 'nandinitayade2006@gmail.com' },
+  { id: 'med2', name: 'Aditya Thube', role: 'Media Head', department: 'Media & Public Relations', departmentId: 'media', email: 'adiryathube11723@gmail.com', image: 'https://kommodo.ai/i/Z2YtiLalGsvpr95wi50U' },
+
+  // 10. Hospitality & Refreshments
+  { id: 'ref1', name: 'Om Haral', role: 'Refreshment Head', department: 'Hospitality & Refreshments', departmentId: 'refreshment', email: 'omharal8@gmail.com', image: 'https://drive.google.com/file/d/1euReTOoReAuQeJnNUcofxEtGrisMB4s_/view?usp=drivesdk' },
+  { id: 'ref2', name: 'Siddhesh Honde', role: 'Refreshment Head', department: 'Hospitality & Refreshments', departmentId: 'refreshment', email: 'siddheshhonde68@gmail.com', image: 'https://kommodo.ai/i/vEoGPRJgZEs0whWQIq1C' },
+  { id: 'ref3', name: 'Suraj Thete', role: 'Refreshment Head', department: 'Hospitality & Refreshments', departmentId: 'refreshment', email: 'surajthete2006@gmail.com' },
+
+  // 11. Purchase & Logistics
+  { id: 'pur1', name: 'Atharv Gadekar', role: 'Purchase Head', department: 'Purchase & Procurement', departmentId: 'purchase', email: 'atharv9734@gmail.com', image: 'https://kommodo.ai/i/UN8UfhqrFqVvRkzBA271' },
+
+  // 12. Alumni & Outreach (AOG)
+  { id: 'aog1', name: 'Samiksha Teke', role: 'AOG Head', department: 'Alumni & Outreach (AOG)', departmentId: 'aog', image: 'https://kommodo.ai/i/wYPC09W8pHycwDIhNZnx' },
 ];
 
 export const RIVER_LANDMARKS: Landmark[] = [

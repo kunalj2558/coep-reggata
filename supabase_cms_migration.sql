@@ -221,16 +221,18 @@ GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
 -- ====================================================================
 INSERT INTO public.departments (id, name, description, display_order)
 VALUES 
-  ('leadership', 'Secretariat & Executive Leadership', 'Core administration and overall festival direction', 1),
-  ('web-tech', 'Web & Technology Operations', 'Digital systems, live streaming, pass generation and web platforms', 2),
-  ('accounts', 'Finance & Documentation', 'Budgeting, vendor auditing, and archival administration', 3),
-  ('design', 'Creative & Visual Design', 'Branding, stage design, festival emblems, and aesthetic direction', 4),
-  ('esm', 'Equipment & Fleet Safety (ESM)', 'Maintenance and safety protocols for 80+ historic boats and racing shells', 5),
-  ('infra', 'Infrastructure & River Staging', 'Pontoons, floating bridges, sound stages, and spectator enclosures', 6),
-  ('vfx', 'VFX & Media Arts', 'Synchronized river lighting, laser projection, and drone cinematography', 7),
-  ('media', 'Media & Public Relations', 'Press broadcasting, television coverage, and digital social media', 8),
-  ('sponsorship', 'Sponsorship & Partnerships', 'Corporate relationships, industrial partners, and hospitality', 9),
-  ('safety', 'Safety & Emergency Rescue', 'Certified naval rescue divers and 24/7 medical patrol squads', 10)
+  ('leadership', 'Secretariat & Executive Leadership', 'Core university administration, Incharge, Secretary, and Chief Coordinator', 1),
+  ('web-tech', 'Web & Technology Operations', 'Digital architecture, live passes, 3D fleet simulation, and CMS infrastructure', 2),
+  ('events', 'Events & Water Races', 'Races, heats, competitive fixtures, and rowing coordination', 3),
+  ('sponsorship', 'Sponsorship & Partnerships', 'Corporate relationships, industrial partners, and tier hospitality', 4),
+  ('accounts', 'Finance & Documentation', 'Budgeting, vendor auditing, financial governance, and records', 5),
+  ('infra', 'Infrastructure & River Staging', 'Pontoons, river staging, sound stages, and spectator barricades', 6),
+  ('esm', 'Equipment & Fleet Safety (ESM)', 'Maintenance, safety protocols, and gear check for 80+ racing shells', 7),
+  ('design-vfx', 'Creative Design & VFX', 'Visual identity, graphic direction, lighting, and video editing', 8),
+  ('media', 'Media & Public Relations', 'Press broadcasting, television coverage, and digital social channels', 9),
+  ('refreshment', 'Hospitality & Refreshments', 'Catering, crew nutrition, and guest hospitality management', 10),
+  ('purchase', 'Purchase & Procurement', 'Material procurement, race day essentials, and logistics', 11),
+  ('aog', 'Alumni & Outreach (AOG)', 'Alumni guild relationships, outreach, and centenary networks', 12)
 ON CONFLICT (id) DO UPDATE SET 
   name = EXCLUDED.name, 
   display_order = EXCLUDED.display_order;
@@ -285,16 +287,65 @@ VALUES
   ('/gallery/10.jpg', 'Tower of Courage Punt Stunt', 'Punt Formations', 'Tradition', 'High-risk standing formations executed atop moving wooden punts propelled by bamboo poles.', 10, 'published', false)
 ON CONFLICT DO NOTHING;
 
--- Seed Team Members
-INSERT INTO public.team_members (id, name, role, department_id, department_name, email, instagram, display_order, status)
+-- ====================================================================
+-- SEED DATA: TEAM MEMBERS (Ordered: Incharge, Secretary, Chief Coordinator, Web & Tech Head, etc.)
+-- ====================================================================
+INSERT INTO public.team_members (id, name, role, department_id, department_name, email, image, display_order, status)
 VALUES
+  -- 1. Executive Leadership
   ('ri', 'Dr. S.M. Navghare', 'Regatta Incharge', 'leadership', 'Secretariat & Executive Leadership', 'smn.appmech@coeptech.ac.in', NULL, 1, 'published'),
-  ('rs', 'Yuvraj Fulsoundar', 'Regatta Secretary', 'leadership', 'Secretariat & Executive Leadership', 'fulsoundaryp23.elec@coeptech.ac.in', 'https://instagram.com/yuvrajfulsoundar', 2, 'published'),
-  ('rcc', 'Mangesh Patil', 'Regatta Chief Coordinator', 'leadership', 'Secretariat & Executive Leadership', 'patilmangeshguruling03@gmail.com', 'https://instagram.com/mangeshpatil03', 3, 'published'),
-  ('wt1', 'Kunal J', 'Lead Web Architect & Systems', 'web-tech', 'Web & Technology Operations', 'tech.regatta@coeptech.ac.in', 'https://github.com/kunalj2558', 1, 'published'),
-  ('wt2', 'Aaryan Deshmukh', 'Full-Stack Developer & Cloud Admin', 'web-tech', 'Web & Technology Operations', 'web.regatta@coeptech.ac.in', NULL, 2, 'published'),
-  ('ac1', 'Siddhesh Dawange', 'Head of Accounts & Documentation', 'accounts', 'Finance & Documentation', 'siddheshdawange12@gmail.com', 'https://instagram.com/siddhesh_30', 1, 'published'),
-  ('d1', 'Harshal Neharkar', 'Design Lead', 'design', 'Creative & Visual Design', 'neharkarharshal25@gmail.com', 'https://instagram.com/harshal_neharkar', 1, 'published'),
-  ('esm1', 'Abhinav Ramesh Kadam', 'Head of Equipment & Safety (ESM)', 'esm', 'Equipment & Fleet Safety (ESM)', 'kadamar23.mech@coeptech.ac.in', 'https://instagram.com/abhinav.kadam47', 1, 'published'),
-  ('i1', 'Archit Shelar', 'Infrastructure Head', 'infra', 'Infrastructure & River Staging', 'architshelar6@gmail.com', 'https://instagram.com/fr.archit_shelar', 1, 'published')
-ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, role = EXCLUDED.role;
+  ('rs', 'Sanket Khedkar', 'Regatta Secretary', 'leadership', 'Secretariat & Executive Leadership', 'sanketkhedkar9767@gmail.com', 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X', 2, 'published'),
+  ('rcc', 'Utkarsh More', 'Regatta Chief Coordinator', 'leadership', 'Secretariat & Executive Leadership', NULL, NULL, 3, 'published'),
+
+  -- 2. Web & Technology Operations
+  ('wt1', 'Kunal Jadhav', 'Head of Web and Tech', 'web-tech', 'Web & Technology Operations', 'kunaljadhav4222@gmail.com', NULL, 4, 'published'),
+
+  -- 3. Events & Water Races
+  ('er1', 'Vaishnavi G. Kekan', 'Events & Races Head', 'events', 'Events & Water Races', 'Vaishnavikekan1111@gmail.com', 'https://kommodo.ai/i/PvAgJ8h911WdF9WkJ8zO', 5, 'published'),
+  ('er2', 'Rohit Naikwade', 'Events & Races Head', 'events', 'Events & Water Races', 'rohitnaikwade59@gmail.com', 'https://kommodo.ai/i/drXzBR7uGIrgccFKdaEF', 6, 'published'),
+
+  -- 4. Sponsorship & Corporate Relations
+  ('sp1', 'Shravni Shinde', 'Sponsorship Head', 'sponsorship', 'Sponsorship & Partnerships', 'shravnis243@gmail.com', 'https://kommodo.ai/i/j2pV2E8Xa7N3k4re2mlq', 7, 'published'),
+  ('sp2', 'Shreya Garje', 'Sponsorship Head', 'sponsorship', 'Sponsorship & Partnerships', 'shreyagarje1512@gmail.com', 'https://drive.google.com/file/d/1AenEoVfHAj1NG6lpGzjxVdXKFL-VxLAN/view?usp=drive_link', 8, 'published'),
+  ('sp3', 'Kanak Chavan', 'Sponsorship Head', 'sponsorship', 'Sponsorship & Partnerships', 'kanakchavan19@gmail.com', 'https://drive.google.com/file/d/1o_qpBmps1r-4fsh7H-eKEWyY1-bArCk9/view?usp=drivesdk', 9, 'published'),
+
+  -- 5. Finance & Documentation
+  ('ac1', 'Sanket Rokade', 'Accounts and Documentation Head', 'accounts', 'Finance & Documentation', 'sanketrokadepatil@gmail.com', 'https://kommodo.ai/i/Mchb9a4KpFFKS2j3KjHs', 10, 'published'),
+  ('ac2', 'Sahil Mulay', 'Accounts and Documentation Head', 'accounts', 'Finance & Documentation', 'sahilmulay9088@gmail.com', 'https://kommodo.ai/i/VHAcgPlc5jWaXBL8PxD0', 11, 'published'),
+
+  -- 6. Infrastructure & River Staging
+  ('inf1', 'Deep More', 'Infra Head', 'infra', 'Infrastructure & River Staging', 'deepmorepatil@gmail.com', 'https://drive.google.com/file/d/1Lm1At0SZPPWqAYX04TdDI1twXmBbO_9T/view?usp=drivesdk', 12, 'published'),
+  ('inf2', 'Suyog Sawant', 'Infrastructure Head', 'infra', 'Infrastructure & River Staging', 'suyogsawant091@gmail.com', 'https://kommodo.ai/i/aR5zhebTjbjknkPEYdCw', 13, 'published'),
+
+  -- 7. Equipment, Safety & Fleet (ESM)
+  ('esm1', 'Om Kolape', 'Safety Head', 'esm', 'Equipment & Fleet Safety (ESM)', 'omkolape2005@gmail.com', 'https://kommodo.ai/i/jC4ZtcbDM7iqeXB7kNxD', 14, 'published'),
+  ('esm2', 'Sahil Sabale', 'ESM Head', 'esm', 'Equipment & Fleet Safety (ESM)', 'sahilsabale16@gmail.com', 'https://kommodo.ai/i/hbfMCbusKKj3HWNb6SxS', 15, 'published'),
+  ('esm3', 'Omkar Kekan', 'ESM Head', 'esm', 'Equipment & Fleet Safety (ESM)', NULL, NULL, 16, 'published'),
+
+  -- 8. Creative Design & VFX
+  ('des1', 'Dhananjay Jire', 'Design Head', 'design-vfx', 'Creative Design & VFX', 'dhananjaym14821@gmail.com', NULL, 17, 'published'),
+  ('vfx1', 'Sahil Gade', 'VFX Head', 'design-vfx', 'Creative Design & VFX', 'gadesahil202@gmail.com', NULL, 18, 'published'),
+  ('vfx2', 'Soham Tonape', 'VFX Head', 'design-vfx', 'Creative Design & VFX', 'sohamtonape0@gmail.com', 'https://drive.google.com/file/d/1bcW_RxOqWpVGOQxXqMniF8Q7IfUeQJDi/view?usp=sharing', 19, 'published'),
+
+  -- 9. Media & Public Relations
+  ('med1', 'Nandini Tayade', 'Media Head', 'media', 'Media & Public Relations', 'nandinitayade2006@gmail.com', NULL, 20, 'published'),
+  ('med2', 'Aditya Thube', 'Media Head', 'media', 'Media & Public Relations', 'adiryathube11723@gmail.com', 'https://kommodo.ai/i/Z2YtiLalGsvpr95wi50U', 21, 'published'),
+
+  -- 10. Hospitality & Refreshments
+  ('ref1', 'Om Haral', 'Refreshment Head', 'refreshment', 'Hospitality & Refreshments', 'omharal8@gmail.com', 'https://drive.google.com/file/d/1euReTOoReAuQeJnNUcofxEtGrisMB4s_/view?usp=drivesdk', 22, 'published'),
+  ('ref2', 'Siddhesh Honde', 'Refreshment Head', 'refreshment', 'Hospitality & Refreshments', 'siddheshhonde68@gmail.com', 'https://kommodo.ai/i/vEoGPRJgZEs0whWQIq1C', 23, 'published'),
+  ('ref3', 'Suraj Thete', 'Refreshment Head', 'refreshment', 'Hospitality & Refreshments', 'surajthete2006@gmail.com', NULL, 24, 'published'),
+
+  -- 11. Purchase & Logistics
+  ('pur1', 'Atharv Gadekar', 'Purchase Head', 'purchase', 'Purchase & Procurement', 'atharv9734@gmail.com', 'https://kommodo.ai/i/UN8UfhqrFqVvRkzBA271', 25, 'published'),
+
+  -- 12. Alumni & Outreach (AOG)
+  ('aog1', 'Samiksha Teke', 'AOG Head', 'aog', 'Alumni & Outreach (AOG)', NULL, 'https://kommodo.ai/i/wYPC09W8pHycwDIhNZnx', 26, 'published')
+ON CONFLICT (id) DO UPDATE SET 
+  name = EXCLUDED.name, 
+  role = EXCLUDED.role, 
+  department_id = EXCLUDED.department_id,
+  department_name = EXCLUDED.department_name,
+  email = EXCLUDED.email,
+  image = EXCLUDED.image,
+  display_order = EXCLUDED.display_order;
