@@ -122,15 +122,15 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const cleanEmail = email.trim().toLowerCase();
     if (!authenticatedUser) {
       const isLeadAdmin = 
-        (cleanEmail === 'admin@coepregatta.com' || cleanEmail === 'superadmin@coeptech.ac.in') && 
+        (cleanEmail === 'admin@coepregatta.com' || cleanEmail === 'superadmin@coeptech.ac.in' || cleanEmail === 'kunaljadhav4222@gmail.com') && 
         (pass === 'Regatta@1928' || pass === 'ForgedInGlory99');
 
       if (isLeadAdmin) {
         authenticatedUser = {
-          id: 'super-admin-01',
+          id: cleanEmail === 'kunaljadhav4222@gmail.com' ? 'kunal-admin-01' : 'super-admin-01',
           email: cleanEmail,
           role: 'super-admin',
-          name: 'Super Administrator',
+          name: cleanEmail === 'kunaljadhav4222@gmail.com' ? 'Kunal Jadhav (Head of Web & Tech)' : 'Super Administrator',
         };
       }
     }

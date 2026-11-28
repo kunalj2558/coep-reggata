@@ -38,6 +38,11 @@ export default function AdminLoginPage() {
     setPassword('Regatta@1928');
   };
 
+  const handleFillKunalAdmin = () => {
+    setEmail('kunaljadhav4222@gmail.com');
+    setPassword('Regatta@1928');
+  };
+
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-[#06070a] px-4 py-12 text-slate-100 overflow-hidden">
       {/* Background Ambience */}
@@ -142,17 +147,27 @@ export default function AdminLoginPage() {
 
         {/* Super Admin Quickfill Pill */}
         <div className="mt-8 pt-5 border-t border-river-mist/30 text-center">
-          <p className="text-[10px] font-mono text-steel-dim mb-2">
-            Super Administrator Credentials Pre-Configured:
+          <p className="text-[10px] font-mono text-steel-dim mb-2.5">
+            Quick-Fill Authorized Administrator Access:
           </p>
-          <button
-            type="button"
-            onClick={handleFillDemoAdmin}
-            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-molten-gold hover:text-champagne transition-colors bg-molten-gold/10 border border-molten-gold/25 px-3 py-1 rounded-full"
-          >
-            <span>Autofill Super-Admin Access</span>
-            <ArrowRight size={11} />
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={handleFillKunalAdmin}
+              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-champagne hover:text-white transition-colors bg-molten-gold/20 border border-molten-gold/40 px-3 py-1.5 rounded-full shadow-sm"
+            >
+              <span>Autofill Kunal Jadhav</span>
+              <ArrowRight size={11} />
+            </button>
+            <button
+              type="button"
+              onClick={handleFillDemoAdmin}
+              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-molten-gold hover:text-champagne transition-colors bg-molten-gold/10 border border-molten-gold/25 px-3 py-1.5 rounded-full"
+            >
+              <span>Autofill Super-Admin</span>
+              <ArrowRight size={11} />
+            </button>
+          </div>
         </div>
       </motion.div>
     </div>
