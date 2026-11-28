@@ -59,7 +59,7 @@ export default function LegacyPage() {
           <div className="absolute bottom-2 right-2 h-8 w-8 border-b-2 border-r-2 border-molten-gold" />
 
           {/* Parchment Inner Book Sheet */}
-          <div className="relative rounded-2xl bg-[#1c1813] border border-amber-900/30 p-8 sm:p-14 text-stone-200 min-h-[480px] flex flex-col justify-between">
+          <div className="relative rounded-2xl bg-[#1c1813] border border-amber-900/30 p-4 xs:p-6 sm:p-14 text-stone-200 min-h-[440px] sm:min-h-[480px] flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentChapter.id}
@@ -67,40 +67,40 @@ export default function LegacyPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -25 }}
                 transition={{ duration: 0.35 }}
-                className="space-y-6"
+                className="space-y-4 sm:space-y-6"
               >
                 {/* Chapter Meta */}
-                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-4">
+                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-3 sm:pb-4 gap-2">
                   <div className="flex items-center gap-2 text-molten-gold">
-                    <History size={16} />
-                    <span className="font-mono text-xs uppercase tracking-widest font-bold">
+                    <History size={15} />
+                    <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest font-bold">
                       {currentChapter.subtitle}
                     </span>
                   </div>
-                  <span className="font-cinzel text-2xl font-bold text-champagne tabular-nums">
+                  <span className="font-cinzel text-lg sm:text-2xl font-bold text-champagne tabular-nums">
                     YEAR {currentChapter.year}
                   </span>
                 </div>
 
                 {/* Chapter Heading */}
-                <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-gradient-gold">
+                <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl font-bold text-gradient-gold">
                   {currentChapter.title}
                 </h2>
 
                 {/* Narrative Text */}
-                <p className="font-playfair text-base sm:text-lg leading-relaxed text-amber-100/90 font-light italic">
+                <p className="font-playfair text-sm xs:text-base sm:text-lg leading-relaxed text-amber-100/90 font-light italic">
                   &ldquo;{currentChapter.text}&rdquo;
                 </p>
 
                 {/* Chapter Highlights */}
-                <div className="mt-8 rounded-xl border border-amber-800/25 bg-[#14100b] p-5 space-y-2">
+                <div className="mt-4 sm:mt-8 rounded-xl border border-amber-800/25 bg-[#14100b] p-3.5 sm:p-5 space-y-2">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold block">
                     Verified Historical Milestones
                   </span>
                   <ul className="space-y-1.5 text-xs text-amber-200/80">
                     {currentChapter.highlights.map((h, i) => (
                       <li key={i} className="flex items-center gap-2">
-                        <span className="text-molten-gold">✦</span>
+                        <span className="text-molten-gold font-mono">•</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -117,19 +117,20 @@ export default function LegacyPage() {
             </AnimatePresence>
 
             {/* Bottom Book Controls: Previous & Next Page */}
-            <div className="mt-12 flex items-center justify-between border-t border-amber-700/30 pt-6">
+            <div className="mt-6 sm:mt-12 flex items-center justify-between border-t border-amber-700/30 pt-4 sm:pt-6">
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={handlePrev}
                 disabled={currentChapterIdx === 0}
-                className="flex items-center gap-2 text-xs"
+                className="flex items-center gap-1.5 text-xs"
               >
-                <ChevronLeft size={16} />
-                <span>Previous Era</span>
+                <ChevronLeft size={15} />
+                <span className="hidden xs:inline">Previous Era</span>
+                <span className="xs:hidden">Prev</span>
               </Button>
 
-              <span className="font-mono text-xs text-amber-300/60">
+              <span className="font-mono text-[10px] sm:text-xs text-amber-300/60">
                 Chapter {currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
               </span>
 
@@ -138,10 +139,11 @@ export default function LegacyPage() {
                 size="sm"
                 onClick={handleNext}
                 disabled={currentChapterIdx === LOGBOOK_CHAPTERS.length - 1}
-                className="flex items-center gap-2 text-xs"
+                className="flex items-center gap-1.5 text-xs"
               >
-                <span>Next Era</span>
-                <ChevronRight size={16} />
+                <span className="hidden xs:inline">Next Era</span>
+                <span className="xs:hidden">Next</span>
+                <ChevronRight size={15} />
               </Button>
             </div>
           </div>

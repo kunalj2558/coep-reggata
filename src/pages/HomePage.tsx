@@ -32,10 +32,10 @@ function useCountdown(target: Date) {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="font-mono text-3xl font-bold tabular-nums text-champagne sm:text-4xl md:text-5xl">
+      <span className="font-mono text-2xl xs:text-3xl font-bold tabular-nums text-champagne sm:text-4xl md:text-5xl">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.3em] text-steel-dim">
+      <span className="mt-1 text-[8px] xs:text-[9px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-steel-dim">
         {label}
       </span>
     </div>
@@ -50,7 +50,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-16">
+      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
         {/* 3D River Surface with Embers & Boat Silhouette */}
         <Suspense
           fallback={
@@ -76,21 +76,21 @@ export default function HomePage() {
         />
 
         {/* Ambient Gold & Ember Flares */}
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten-gold/[0.04] blur-[140px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[320px] sm:h-[500px] w-[340px] sm:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten-gold/[0.04] blur-[100px] sm:blur-[140px]" />
 
         {/* Hero Content */}
-        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
+        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
           {/* Edition & Centenary Badge */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7 }}
-            className={`mb-6 flex items-center gap-3 rounded-full border border-molten-gold/40 px-4 py-1.5 backdrop-blur-md shadow-lg ${
+            className={`mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3 rounded-full border border-molten-gold/40 px-3 py-1 sm:px-4 sm:py-1.5 backdrop-blur-md shadow-lg max-w-[95vw] ${
               isLight ? 'bg-white/85 text-molten-gold' : 'bg-river-abyss/80 text-molten-gold'
             }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-molten-gold animate-ping" />
-            <span className="font-mono text-[10px] font-bold tracking-[0.4em] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-molten-gold animate-ping flex-shrink-0" />
+            <span className="font-mono text-[8px] xs:text-[9px] sm:text-[10px] font-bold tracking-[0.2em] xs:tracking-[0.3em] sm:tracking-[0.4em] uppercase truncate">
               99TH REGATTA • EST. 1928 • ROAD TO CENTENARY
             </span>
           </motion.div>
@@ -100,7 +100,7 @@ export default function HomePage() {
             initial={{ opacity: 0, scale: 0.96, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="font-cinzel text-5xl font-black leading-[0.88] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+            className="font-cinzel text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black leading-[0.92] sm:leading-[0.88] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] px-2"
           >
             <span className="text-gradient-gold text-glow-gold block">
               FORGED IN GLORY
@@ -112,10 +112,10 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.7 }}
-            className="mt-5"
+            className="mt-3 sm:mt-5"
           >
             <p
-              className={`font-playfair text-xl italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
+              className={`font-playfair text-lg italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
                 isLight
                   ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]'
                   : 'text-slate-950 drop-shadow-[0_1px_4px_rgba(255,255,255,0.9)]'
@@ -130,58 +130,58 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className={`mt-6 max-w-2xl text-sm leading-relaxed sm:text-base font-medium transition-colors duration-300 ${
+            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed font-medium transition-colors duration-300 px-3 ${
               isLight
                 ? 'text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]'
                 : 'text-slate-900 drop-shadow-[0_1px_3px_rgba(255,255,255,0.8)]'
             }`}
           >
             &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
-            <br />
-            Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
+            <br className="hidden sm:inline" />
+            {' '}Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
             disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
           </motion.p>
 
-          {/* Live Countdown Card */}
+          {/* Live Countdown Card (Responsive & Wrap-safe on all screens) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.7 }}
-            className={`mt-9 flex items-center gap-3 sm:gap-6 rounded-2xl border border-molten-gold/40 px-6 py-4 sm:px-8 sm:py-5 backdrop-blur-xl transition-all duration-300 ${
+            className={`mt-6 sm:mt-9 flex items-center justify-center gap-2 xs:gap-3 sm:gap-6 rounded-2xl border border-molten-gold/40 px-3 py-3 sm:px-8 sm:py-5 backdrop-blur-xl transition-all duration-300 w-full max-w-xs xs:max-w-sm sm:max-w-none ${
               isLight
                 ? 'bg-slate-900/85 text-white shadow-[0_10px_35px_rgba(2,132,199,0.35)]'
                 : 'bg-black/90 text-white shadow-[0_10px_40px_rgba(0,0,0,0.7)]'
             }`}
           >
             <CountdownUnit value={countdown.days} label="Days" />
-            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
+            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
             <CountdownUnit value={countdown.hours} label="Hours" />
-            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
+            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
             <CountdownUnit value={countdown.minutes} label="Minutes" />
-            <span className="text-xl sm:text-2xl text-molten-gold/40">:</span>
+            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
             <CountdownUnit value={countdown.seconds} label="Seconds" />
           </motion.div>
 
-          {/* Call to Actions */}
+          {/* Call to Actions (Full touch-targets on Mobile) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.3, duration: 0.7 }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-4"
+            className="mt-6 sm:mt-9 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
           >
-            <Link to="/legacy">
-              <Button variant="primary" size="lg" className="flex items-center gap-2">
+            <Link to="/legacy" className="w-full sm:w-auto">
+              <Button variant="primary" size="lg" className="w-full flex items-center justify-center gap-2">
                 <span>Explore the Legacy</span>
                 <ArrowRight size={16} />
               </Button>
             </Link>
-            <Link to="/events">
-              <Button variant="secondary" size="lg">
+            <Link to="/events" className="w-full sm:w-auto">
+              <Button variant="secondary" size="lg" className="w-full justify-center">
                 Discover Events
               </Button>
             </Link>
-            <Link to="/passes">
-              <Button variant="ember" size="lg" className="flex items-center gap-2">
+            <Link to="/passes" className="w-full sm:w-auto">
+              <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
                 <Flame size={16} />
                 <span>Claim Spectator Pass</span>
               </Button>
@@ -194,21 +194,21 @@ export default function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.8, duration: 0.6 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2"
+          className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ChevronDown className="h-6 w-6 text-molten-gold/40" />
+            <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-molten-gold/40" />
           </motion.div>
         </motion.div>
       </section>
 
       {/* ===== HISTORICAL STATS STRIP ===== */}
-      <section className="relative border-y border-molten-gold/15 bg-river-abyss px-6 py-20 lg:px-8">
+      <section className="relative border-y border-molten-gold/15 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {[
               {
                 value: '1928',

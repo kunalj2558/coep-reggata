@@ -163,41 +163,49 @@ export default function MulaRiverCanvas() {
 
   const [hasWebGL, setHasWebGL] = useState(true);
   const [isLowPerformance, setIsLowPerformance] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
 
   useEffect(() => {
-    // Detect mobile or low performance device
     if (typeof window !== 'undefined') {
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      const isSlowHardware = navigator.hardwareConcurrency ? navigator.hardwareConcurrency <= 4 : false;
-      if (isMobile || isSlowHardware) {
+      const checkDimensions = () => {
+        setIsPortrait(window.innerWidth < 640 || window.innerHeight > window.innerWidth);
+      };
+      checkDimensions();
+      window.addEventListener('resize', checkDimensions);
+
+      // Only mark low performance if hardware is strictly constrained (e.g. <= 2 low cores)
+      const isExtremelySlow = navigator.hardwareConcurrency ? navigator.hardwareConcurrency <= 2 : false;
+      if (isExtremelySlow) {
         setIsLowPerformance(true);
       }
+
+      return () => window.removeEventListener('resize', checkDimensions);
     }
   }, []);
 
-  // Graceful fallback for devices that disable WebGL or have low performance
+  // Graceful fallback only for devices that fail WebGL or have extreme hardware constraints
   if (!hasWebGL || isLowPerformance) {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {isLight ? (
           <>
             <div className="absolute inset-0 bg-gradient-to-b from-[#faf8f5] via-[#e0f2fe] to-[#0284c7] opacity-90" />
-            <div className="absolute bottom-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(2,132,199,0.4),transparent_70%)] animate-pulse" />
+            <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(2,132,199,0.5),transparent_75%)] animate-pulse" />
           </>
         ) : (
           <>
             <div className="absolute inset-0 bg-gradient-to-b from-[#060709] via-[#1a1c23] to-[#ffffff] opacity-95" />
-            <div className="absolute bottom-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(255,255,255,0.7),transparent_70%)] animate-pulse" />
+            <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(255,255,255,0.8),transparent_75%)] animate-pulse" />
           </>
         )}
-        <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:48px_48px] opacity-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:36px_36px] sm:[background-size:48px_48px] opacity-20" />
       </div>
     );
   }
 
   return (
     <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Underlying water base gradient ensuring full coverage across all display aspect ratios */}
+      {/* Underlying water base gradient ensuring full coverage across all mobile/desktop aspect ratios */}
       <div
         className={`absolute bottom-0 left-0 right-0 h-[52%] transition-colors duration-500 pointer-events-none ${
           isLight
@@ -207,7 +215,10 @@ export default function MulaRiverCanvas() {
       />
 
       <Canvas
-        camera={{ position: [0, 1.5, 9], fov: 50 }}
+        camera={{
+          position: isPortrait ? [0, 2.0, 11] : [0, 1.5, 9],
+          fov: isPortrait ? 58 : 50,
+        }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           gl.setClearColor(0x000000, 0);
@@ -234,7 +245,7 @@ export default function MulaRiverCanvas() {
 
         {/* 3D Elements */}
         <WaterSurface isLight={isLight} />
-        <FloatingEmbers count={70} isLight={isLight} />
+        <FloatingEmbers count={isPortrait ? 40 : 70} isLight={isLight} />
         <RowingBoatSilhouette isLight={isLight} />
       </Canvas>
     </div>

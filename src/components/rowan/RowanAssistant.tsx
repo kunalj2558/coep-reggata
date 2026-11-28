@@ -106,47 +106,49 @@ export default function RowanAssistant() {
 
   return (
     <>
-      {/* Sound Toggle floating pill */}
-      <div className="fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-2 rounded-full border border-molten-gold/25 bg-river-abyss/80 px-4 py-2 backdrop-blur-md shadow-lg transition-all hover:border-molten-gold">
+      {/* Sound Toggle floating pill (Responsive on Mobile & Desktop) */}
+      <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-1.5 sm:gap-2 rounded-full border border-molten-gold/25 bg-river-abyss/85 px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-md shadow-lg transition-all hover:border-molten-gold">
         <button
           onClick={toggleSound}
-          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-champagne"
+          className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-champagne"
           title="Toggle River & Fire Ambience"
         >
           {soundEnabled ? (
             <>
-              <Volume2 size={15} className="text-molten-gold animate-pulse" />
-              <span>Ambience: ON</span>
+              <Volume2 size={13} className="text-molten-gold animate-pulse sm:size-4" />
+              <span className="hidden xs:inline">Ambience: </span>
+              <span className="text-molten-gold font-bold">ON</span>
             </>
           ) : (
             <>
-              <VolumeX size={15} className="text-steel" />
-              <span>Ambience: OFF</span>
+              <VolumeX size={13} className="text-steel sm:size-4" />
+              <span className="hidden xs:inline">Ambience: </span>
+              <span className="text-steel">OFF</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Floating Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      {/* Floating Trigger Button (Touch-optimized) */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-molten-gold bg-gradient-to-br from-molten-gold via-champagne to-amber-600 text-obsidian shadow-[0_0_25px_rgba(212,175,55,0.35)]"
+          className="group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-molten-gold bg-gradient-to-br from-molten-gold via-champagne to-amber-600 text-obsidian shadow-[0_0_25px_rgba(212,175,55,0.35)]"
           aria-label="Open Rowan AI Assistant"
         >
-          {isOpen ? <X size={24} /> : <Compass size={26} className="transition-transform group-hover:rotate-45" />}
+          {isOpen ? <X size={22} className="sm:size-6" /> : <Compass size={24} className="sm:size-7 transition-transform group-hover:rotate-45" />}
           {!isOpen && (
-            <span className="absolute -top-1 -right-1 flex h-4 w-4">
+            <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:w-4">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mashaal-ember opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-mashaal-ember"></span>
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-mashaal-ember"></span>
             </span>
           )}
         </motion.button>
       </div>
 
-      {/* Chat Drawer / Window */}
+      {/* Chat Drawer / Window (Viewport-safe for phones) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -154,7 +156,7 @@ export default function RowanAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-6 z-50 flex h-[580px] w-[92vw] max-w-sm flex-col overflow-hidden rounded-2xl border border-molten-gold/30 bg-river-abyss/95 shadow-[0_10px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:w-[390px]"
+            className="fixed bottom-18 right-3 sm:bottom-24 sm:right-6 z-50 flex h-[78vh] sm:h-[580px] max-h-[640px] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-molten-gold/30 bg-river-abyss/98 shadow-[0_10px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:w-[390px]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-molten-gold/20 bg-river-surface/80 px-4 py-3">

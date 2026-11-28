@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, Flame } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
 const NAV_LINKS = [
@@ -24,35 +24,46 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close mobile menu on route change & prevent body scroll when open
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   return (
     <header
-      className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 ${
+      className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-river-abyss/90 backdrop-blur-md shadow-[0_1px_0_rgba(212,175,55,0.15)] py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-river-abyss/95 backdrop-blur-md shadow-[0_1px_0_rgba(212,175,55,0.15)] py-2.5'
+          : 'bg-transparent py-3 sm:py-5'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
           to="/"
           className="relative z-50 flex flex-col leading-none group"
           aria-label="99th Regatta Home"
         >
-          <span className="font-cinzel text-xs font-bold tracking-[0.35em] text-molten-gold group-hover:text-champagne transition-colors">
+          <span className="font-cinzel text-xs sm:text-sm font-bold tracking-[0.25em] sm:tracking-[0.35em] text-molten-gold group-hover:text-champagne transition-colors">
             99TH REGATTA
           </span>
-          <span className="mt-0.5 text-[9px] tracking-[0.25em] text-steel-dim uppercase">
+          <span className="mt-0.5 text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-steel-dim uppercase">
             COEP Boat Club
           </span>
         </Link>
@@ -99,73 +110,89 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Actions: Theme Toggle + Menu */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
           <button
             onClick={toggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-molten-gold/25 bg-river-surface/80 text-champagne hover:border-molten-gold transition-all"
+            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-molten-gold/25 bg-river-surface/80 text-champagne hover:border-molten-gold transition-all"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? (
-              <Sun size={15} className="text-molten-gold" />
+              <Sun size={14} className="text-molten-gold" />
             ) : (
-              <Moon size={15} className="text-champagne" />
+              <Moon size={14} className="text-champagne" />
             )}
           </button>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="relative z-50 flex h-10 w-10 items-center justify-center text-steel-light"
+            className="relative z-50 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-molten-gold/20 bg-river-surface/60 text-steel-light"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer (Scrollable & Touch-friendly) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-5 bg-river-abyss/98 backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-river-abyss/98 px-6 pt-20 pb-8 backdrop-blur-2xl lg:hidden"
           >
-            {NAV_LINKS.map((link, i) => (
-              <motion.div
-                key={link.path}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.04 * i, duration: 0.3 }}
-              >
-                <Link
-                  to={link.path}
-                  className={`font-cinzel text-base tracking-[0.2em] transition-colors ${
-                    location.pathname === link.path
-                      ? 'text-molten-gold font-bold'
-                      : 'text-steel-light hover:text-champagne'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </motion.div>
-            ))}
+            <div className="flex flex-col items-center gap-3 sm:gap-4 my-auto py-4">
+              {NAV_LINKS.map((link, i) => {
+                const isActive = location.pathname === link.path;
+                return (
+                  <motion.div
+                    key={link.path}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.03 * i, duration: 0.25 }}
+                    className="w-full text-center"
+                  >
+                    <Link
+                      to={link.path}
+                      onClick={() => setMobileOpen(false)}
+                      className={`block py-1.5 font-cinzel text-sm sm:text-base tracking-[0.2em] transition-colors ${
+                        isActive
+                          ? 'text-molten-gold font-bold scale-105'
+                          : 'text-steel-light hover:text-champagne'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
 
-            {/* Mobile Theme Switch Button in Drawer */}
+            {/* Mobile Drawer Bottom Actions */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45 }}
-              className="mt-4 pt-4 border-t border-molten-gold/20 flex items-center gap-2"
+              transition={{ delay: 0.35 }}
+              className="mt-6 border-t border-molten-gold/20 pt-4 flex flex-col items-center gap-3"
             >
+              <Link
+                to="/passes"
+                onClick={() => setMobileOpen(false)}
+                className="w-full max-w-xs flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-molten-gold to-amber-500 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian shadow-lg"
+              >
+                <Flame size={15} />
+                <span>Claim Spectator Pass</span>
+              </Link>
+
               <button
                 onClick={toggleTheme}
-                className="flex items-center gap-2 rounded-full border border-molten-gold/30 bg-river-surface px-5 py-2 text-xs font-bold uppercase tracking-wider text-champagne"
+                className="flex items-center gap-2 rounded-full border border-molten-gold/30 bg-river-surface px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-champagne"
               >
-                {theme === 'dark' ? <Sun size={14} className="text-molten-gold" /> : <Moon size={14} />}
-                <span>Current Mode: {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+                {theme === 'dark' ? <Sun size={13} className="text-molten-gold" /> : <Moon size={13} />}
+                <span>{theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
               </button>
             </motion.div>
           </motion.div>

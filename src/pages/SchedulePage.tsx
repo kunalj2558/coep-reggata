@@ -28,46 +28,48 @@ export default function SchedulePage() {
         />
 
         {/* Controls: Day vs Night Toggle & Search */}
-        <div className="mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-molten-gold/20 bg-river-abyss p-4">
+        <div className="mb-8 sm:mb-12 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 rounded-2xl border border-molten-gold/20 bg-river-abyss p-3 sm:p-4">
           {/* Day / Night Switcher */}
-          <div className="flex gap-2 w-full sm:w-auto">
+          <div className="flex gap-1.5 sm:gap-2 w-full sm:w-auto">
             <button
               onClick={() => setActivePeriod('All')}
-              className={`flex-1 sm:flex-initial rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`flex-1 sm:flex-initial rounded-xl px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all text-center ${
                 activePeriod === 'All'
                   ? 'bg-molten-gold text-obsidian shadow'
                   : 'text-steel hover:text-champagne hover:bg-river-surface'
               }`}
             >
-              Full Schedule
+              All
             </button>
             <button
               onClick={() => setActivePeriod('Day')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
                 activePeriod === 'Day'
                   ? 'bg-amber-500 text-obsidian shadow'
                   : 'text-steel hover:text-champagne hover:bg-river-surface'
               }`}
             >
-              <Sun size={14} />
-              <span>Day Races (09:00 - 17:00)</span>
+              <Sun size={13} />
+              <span className="hidden sm:inline">Day Races (09:00 - 17:00)</span>
+              <span className="sm:hidden">Day</span>
             </button>
             <button
               onClick={() => setActivePeriod('Night')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 rounded-xl px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all ${
                 activePeriod === 'Night'
                   ? 'bg-mashaal-ember text-white shadow'
                   : 'text-steel hover:text-champagne hover:bg-river-surface'
               }`}
             >
-              <Moon size={14} />
-              <span>Night Shows (18:30 - 22:00)</span>
+              <Moon size={13} />
+              <span className="hidden sm:inline">Night Shows (18:30 - 22:00)</span>
+              <span className="sm:hidden">Night</span>
             </button>
           </div>
 
           {/* Search Box */}
           <div className="relative w-full sm:w-64">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-dim" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-dim" />
             <input
               type="text"
               value={searchQuery}
