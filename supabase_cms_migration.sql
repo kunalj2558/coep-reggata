@@ -293,14 +293,11 @@ ON CONFLICT DO NOTHING;
 INSERT INTO public.team_members (id, name, role, department_id, department_name, email, image, display_order, status)
 VALUES
   -- 1. Executive Leadership
-  ('ri', 'Dr. S.M. Navghare', 'Regatta Incharge', 'leadership', 'Secretariat & Executive Leadership', 'smn.appmech@coeptech.ac.in', NULL, 1, 'published'),
+  ('ri', 'Dr. Satish Kumbhar', 'Regatta Incharge', 'leadership', 'Secretariat & Executive Leadership', 'incharge.regatta@coeptech.ac.in', NULL, 1, 'published'),
   ('rs', 'Sanket Khedkar', 'Regatta Secretary', 'leadership', 'Secretariat & Executive Leadership', 'sanketkhedkar9767@gmail.com', 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X', 2, 'published'),
   ('rcc', 'Utkarsh More', 'Regatta Chief Coordinator', 'leadership', 'Secretariat & Executive Leadership', NULL, NULL, 3, 'published'),
 
-  -- 2. Web & Technology Operations
-  ('wt1', 'Kunal Jadhav', 'Head of Web and Tech', 'web-tech', 'Web & Technology Operations', 'kunaljadhav4222@gmail.com', NULL, 4, 'published'),
-
-  -- 3. Events & Water Races
+  -- 2. Events & Water Races
   ('er1', 'Vaishnavi G. Kekan', 'Events & Races Head', 'events', 'Events & Water Races', 'Vaishnavikekan1111@gmail.com', 'https://kommodo.ai/i/PvAgJ8h911WdF9WkJ8zO', 5, 'published'),
   ('er2', 'Rohit Naikwade', 'Events & Races Head', 'events', 'Events & Water Races', 'rohitnaikwade59@gmail.com', 'https://kommodo.ai/i/drXzBR7uGIrgccFKdaEF', 6, 'published'),
 

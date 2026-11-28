@@ -116,7 +116,64 @@ export default function TeamPage() {
     loadDynamicTeam();
   }, []);
 
+  // Dynamic Executive Core Leaders
+  const incharge = members.find(
+    (m) =>
+      m.id === 'ri' ||
+      m.role.toLowerCase().includes('incharge') ||
+      m.role.toLowerCase().includes('faculty')
+  ) || {
+    id: 'ri',
+    name: 'Dr. Satish Kumbhar',
+    role: 'Regatta Incharge',
+    department: 'Applied Mechanics Department • COEP Tech',
+    departmentId: 'leadership',
+    email: 'incharge.regatta@coeptech.ac.in',
+    image: undefined,
+  };
+
+  const secretary = members.find(
+    (m) =>
+      m.id === 'rs' ||
+      m.role.toLowerCase().includes('secretary')
+  ) || {
+    id: 'rs',
+    name: 'Sanket Khedkar',
+    role: 'Regatta Secretary',
+    department: 'Executive Student Committee Lead',
+    departmentId: 'leadership',
+    email: 'sanketkhedkar9767@gmail.com',
+    image: 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X',
+  };
+
+  const coordinator = members.find(
+    (m) =>
+      m.id === 'rcc' ||
+      m.role.toLowerCase().includes('coordinator')
+  ) || {
+    id: 'rcc',
+    name: 'Utkarsh More',
+    role: 'Regatta Chief Coordinator',
+    department: 'Central River Operations',
+    departmentId: 'leadership',
+    email: '',
+    image: undefined,
+  };
+
+  const execIds = new Set([incharge.id, secretary.id, coordinator.id, 'ri', 'rs', 'rcc']);
+
   const filteredMembers = members.filter((m) => {
+    // Exclude executive leaders (shown above) and Kunal Jadhav (per user request)
+    if (
+      execIds.has(m.id) ||
+      m.id === 'wt1' ||
+      m.role.toLowerCase().includes('incharge') ||
+      m.name.toLowerCase().includes('kunal') ||
+      (m.email && m.email.toLowerCase().includes('kunaljadhav'))
+    ) {
+      return false;
+    }
+
     const matchesDept = selectedDept === 'All' || m.departmentId === selectedDept;
     const matchesSearch =
       m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -124,6 +181,30 @@ export default function TeamPage() {
       m.department.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesDept && matchesSearch;
   });
+
+  const inchargePhoto = formatPhotoUrl(incharge.image);
+  const inchargeInitials = incharge.name
+    .split(' ')
+    .map((n) => n[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('');
+
+  const secretaryPhoto = formatPhotoUrl(secretary.image);
+  const secretaryInitials = secretary.name
+    .split(' ')
+    .map((n) => n[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('');
+
+  const coordinatorPhoto = formatPhotoUrl(coordinator.image);
+  const coordinatorInitials = coordinator.name
+    .split(' ')
+    .map((n) => n[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('');
 
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-28 sm:pt-32 pb-24 lg:px-8">
@@ -149,35 +230,53 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                      <Shield className="text-molten-gold" size={48} />
+                  {inchargePhoto ? (
+                    <img
+                      src={inchargePhoto}
+                      alt={incharge.name}
+                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <Shield className="text-molten-gold" size={48} />
+                      </div>
+                      <span className="font-cinzel text-2xl font-black text-gold-foil">
+                        {incharge.name}
+                      </span>
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
+                        {incharge.role}
+                      </span>
+                      <span className="text-[11px] text-steel-dim font-mono mt-1">
+                        {incharge.department || 'Applied Mechanics Department, COEP Tech'}
+                      </span>
                     </div>
-                    <span className="font-cinzel text-2xl font-black text-gold-foil">
-                      Dr. S.M. Navghare
-                    </span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
-                      Faculty Governance
-                    </span>
-                    <span className="text-[11px] text-steel-dim font-mono mt-1">
-                      Department of Applied Mechanics, COEP Tech
-                    </span>
-                  </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Faculty Incharge
                     </span>
                   </div>
+                  {inchargePhoto && (
+                    <div className="absolute bottom-3 left-3 right-3 z-10">
+                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{incharge.name}</p>
+                      <p className="text-[11px] font-mono text-molten-gold">{incharge.role}</p>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="font-cinzel text-2xl font-bold text-gold-foil">
-                  Dr. S.M. Navghare
+                  {incharge.name}
                 </h3>
                 <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  Regatta Incharge
+                  {incharge.role}
                 </p>
                 <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  Applied Mechanics Department &bull; COEP Tech
+                  {incharge.department || 'Applied Mechanics Department • COEP Tech'}
                 </p>
                 <p className="mt-4 text-xs text-steel leading-relaxed font-light">
                   Directing century-old collegiate boat club operations, university faculty oversight, safety protocols, and student athletic stewardship.
@@ -185,13 +284,17 @@ export default function TeamPage() {
               </div>
 
               <div className="mt-6 pt-5 border-t border-molten-gold/20 flex items-center justify-between">
-                <a
-                  href="mailto:smn.appmech@coeptech.ac.in"
-                  className="inline-flex items-center gap-2 rounded-xl bg-molten-gold/15 px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors"
-                >
-                  <Mail size={13} />
-                  <span>smn.appmech@coeptech.ac.in</span>
-                </a>
+                {incharge.email ? (
+                  <a
+                    href={`mailto:${incharge.email}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-molten-gold/15 px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
+                  >
+                    <Mail size={13} className="shrink-0" />
+                    <span className="truncate">{incharge.email}</span>
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-champagne">Faculty Incharge</span>
+                )}
                 <span className="text-[10px] font-mono text-steel-dim">COEP Tech</span>
               </div>
             </div>
@@ -201,34 +304,46 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
-                  <img
-                    src="https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X"
-                    alt="Sanket Khedkar"
-                    className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
+                  {secretaryPhoto ? (
+                    <img
+                      src={secretaryPhoto}
+                      alt={secretary.name}
+                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <span className="font-cinzel text-3xl font-black text-champagne">{secretaryInitials}</span>
+                      </div>
+                      <span className="font-cinzel text-2xl font-black text-champagne">{secretary.name}</span>
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">{secretary.role}</span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Secretariat Lead
                     </span>
                   </div>
-                  <div className="absolute bottom-3 left-3 right-3 z-10">
-                    <p className="font-cinzel text-lg font-bold text-white drop-shadow">Sanket Khedkar</p>
-                    <p className="text-[11px] font-mono text-molten-gold">Regatta Secretary</p>
-                  </div>
+                  {secretaryPhoto && (
+                    <div className="absolute bottom-3 left-3 right-3 z-10">
+                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{secretary.name}</p>
+                      <p className="text-[11px] font-mono text-molten-gold">{secretary.role}</p>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
-                  Sanket Khedkar
+                  {secretary.name}
                 </h3>
                 <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  Regatta Secretary
+                  {secretary.role}
                 </p>
                 <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  Executive Student Committee Lead
+                  {secretary.department || 'Executive Student Committee Lead'}
                 </p>
                 <p className="mt-4 text-xs text-steel leading-relaxed font-light">
                   Head of student leadership presiding over all 12 verticals, race fixtures, pontoon staging, and festival execution.
@@ -236,13 +351,17 @@ export default function TeamPage() {
               </div>
 
               <div className="mt-6 pt-5 border-t border-molten-gold/15 flex items-center justify-between">
-                <a
-                  href="mailto:sanketkhedkar9767@gmail.com"
-                  className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors"
-                >
-                  <Mail size={13} />
-                  <span>sanketkhedkar9767@gmail.com</span>
-                </a>
+                {secretary.email ? (
+                  <a
+                    href={`mailto:${secretary.email}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
+                  >
+                    <Mail size={13} className="shrink-0" />
+                    <span className="truncate">{secretary.email}</span>
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-champagne">Student Secretariat</span>
+                )}
                 <span className="text-[10px] font-mono text-steel-dim">Secretary</span>
               </div>
             </div>
@@ -252,35 +371,53 @@ export default function TeamPage() {
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                      <Users className="text-water-cyan" size={48} />
+                  {coordinatorPhoto ? (
+                    <img
+                      src={coordinatorPhoto}
+                      alt={coordinator.name}
+                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <div className="h-full w-full flex flex-col items-center justify-center p-6 text-center">
+                      <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
+                        <Users className="text-water-cyan" size={48} />
+                      </div>
+                      <span className="font-cinzel text-2xl font-black text-champagne">
+                        {coordinator.name}
+                      </span>
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-water-cyan mt-1">
+                        {coordinator.role}
+                      </span>
+                      <span className="text-[11px] text-steel-dim font-mono mt-1">
+                        {coordinator.department || 'Central River Operations'}
+                      </span>
                     </div>
-                    <span className="font-cinzel text-2xl font-black text-champagne">
-                      Utkarsh More
-                    </span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-water-cyan mt-1">
-                      Operations & Venue Lead
-                    </span>
-                    <span className="text-[11px] text-steel-dim font-mono mt-1">
-                      Central River Operations
-                    </span>
-                  </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
                       Chief Coordinator
                     </span>
                   </div>
+                  {coordinatorPhoto && (
+                    <div className="absolute bottom-3 left-3 right-3 z-10">
+                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{coordinator.name}</p>
+                      <p className="text-[11px] font-mono text-molten-gold">{coordinator.role}</p>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
-                  Utkarsh More
+                  {coordinator.name}
                 </h3>
                 <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  Regatta Chief Coordinator
+                  {coordinator.role}
                 </p>
                 <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  Venue & Fleet Synchronization
+                  {coordinator.department || 'Venue & Fleet Synchronization'}
                 </p>
                 <p className="mt-4 text-xs text-steel leading-relaxed font-light">
                   Synchronizing on-water boat fleet movements, safety escorts, pontoon staging, and festival crowd flows across the 500m arena.
@@ -288,9 +425,19 @@ export default function TeamPage() {
               </div>
 
               <div className="mt-6 pt-5 border-t border-molten-gold/15 flex items-center justify-between">
-                <span className="text-xs font-mono text-champagne">
-                  Chief Operations Vertical
-                </span>
+                {coordinator.email ? (
+                  <a
+                    href={`mailto:${coordinator.email}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
+                  >
+                    <Mail size={13} className="shrink-0" />
+                    <span className="truncate">{coordinator.email}</span>
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-champagne">
+                    Chief Operations Vertical
+                  </span>
+                )}
                 <span className="text-[10px] font-mono text-steel-dim">Coordinator</span>
               </div>
             </div>
