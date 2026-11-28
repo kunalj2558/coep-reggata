@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Compass, RotateCcw, Volume2, VolumeX, Sparkles } from 'lucide-react';
 import { SIGNATURE_EVENTS, SCHEDULE_DATA, RIVER_LANDMARKS, BOAT_FLEET, REGATTA_METADATA } from '@/data/regattaData';
+import { ambienceEngine } from '@/lib/ambienceAudio';
 
 interface Message {
   id: string;
@@ -36,35 +37,25 @@ export default function RowanAssistant() {
   ]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Sound generator using Web Audio API (no external file dependency!)
+  // River & Fire Ambience Sound Engine
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
 
-  const toggleSound = () => {
+  const toggleSound = async () => {
     if (!soundEnabled) {
-      try {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        audioCtxRef.current = new AudioCtx();
-        // Create subtle soothing low river wave sound
-        const osc = audioCtxRef.current.createOscillator();
-        const gain = audioCtxRef.current.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(55, audioCtxRef.current.currentTime);
-        gain.gain.setValueAtTime(0.02, audioCtxRef.current.currentTime);
-        osc.connect(gain);
-        gain.connect(audioCtxRef.current.destination);
-        osc.start();
-        setSoundEnabled(true);
-      } catch {
-        setSoundEnabled(false);
-      }
+      const started = await ambienceEngine.start();
+      setSoundEnabled(started);
     } else {
-      if (audioCtxRef.current) {
-        audioCtxRef.current.close();
-      }
+      ambienceEngine.stop();
       setSoundEnabled(false);
     }
   };
+
+  // Cleanup audio on component unmount
+  useEffect(() => {
+    return () => {
+      ambienceEngine.stop();
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
