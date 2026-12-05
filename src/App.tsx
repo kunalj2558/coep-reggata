@@ -5,6 +5,7 @@ import LoadingScreen from './components/ui/LoadingScreen';
 import WaterRippleEffect from './components/ui/WaterRippleEffect';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import { SiteConfigProvider, useSiteConfig } from './context/SiteConfigContext';
+import { NavigationTransitionProvider } from './context/NavigationTransitionContext';
 import AdminProtectedRoute from './components/admin/AdminProtectedRoute';
 
 // Production helper: catches outdated deployment chunks and reloads cleanly
@@ -71,11 +72,12 @@ export default function App() {
   return (
     <AdminAuthProvider>
       <SiteConfigProvider>
-        {/* Global Interactive Water Wave Ripple on any click */}
-        <WaterRippleEffect />
+        <NavigationTransitionProvider>
+          {/* Global Interactive Water Wave Ripple on any click */}
+          <WaterRippleEffect />
 
-        <Suspense fallback={<LoadingScreen />}>
-          <Routes>
+          <Suspense fallback={<div className="min-h-screen bg-obsidian" />}>
+            <Routes>
             {/* Public Website */}
             <Route element={<PublicLayout />}>
               <Route index element={<HomePage />} />
@@ -121,8 +123,9 @@ export default function App() {
             <Route path="settings" element={<AdminSettings />} />
             <Route path="audit" element={<AdminAudit />} />
           </Route>
-          </Routes>
-        </Suspense>
+            </Routes>
+          </Suspense>
+        </NavigationTransitionProvider>
       </SiteConfigProvider>
     </AdminAuthProvider>
   );

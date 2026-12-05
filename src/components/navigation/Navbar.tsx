@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, Flame } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useSiteConfig } from '@/context/SiteConfigContext';
+import { useNavigationTransition } from '@/context/NavigationTransitionContext';
 
 const NAV_LINKS = [
   { label: 'Legacy', path: '/legacy' },
@@ -43,6 +44,7 @@ export default function Navbar() {
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
   const { isTabVisible } = useSiteConfig();
+  const { navigateWithTransition } = useNavigationTransition();
   const activeNavLinks = NAV_LINKS.filter((link) => isTabVisible(link.path));
 
   useEffect(() => {
@@ -83,6 +85,10 @@ export default function Navbar() {
         {/* Heritage Crest & Logo */}
         <Link
           to="/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateWithTransition('/');
+          }}
           className="relative z-50 flex items-center gap-2.5 leading-none group"
           aria-label="99th Regatta Home"
         >
@@ -109,6 +115,10 @@ export default function Navbar() {
                 to={link.path}
                 onMouseEnter={() => prefetchRoute(link.path)}
                 onFocus={() => prefetchRoute(link.path)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateWithTransition(link.path);
+                }}
                 className={`relative px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-200 ${
                   isActive
                     ? 'text-mashaal-ember'
@@ -190,7 +200,11 @@ export default function Navbar() {
                   >
                     <Link
                       to={link.path}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileOpen(false);
+                        navigateWithTransition(link.path);
+                      }}
                       className={`block py-1.5 font-cinzel text-sm sm:text-base tracking-[0.2em] transition-colors ${
                         isActive
                           ? 'text-molten-gold font-bold scale-105'

@@ -7,15 +7,14 @@ interface PageWrapperProps {
 }
 
 /**
- * Wraps every page in a consistent fade-in transition.
+ * Wraps every page in a calm, GPU-composited settle reveal.
  */
 export default function PageWrapper({ children, className = '' }: PageWrapperProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0.4, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
