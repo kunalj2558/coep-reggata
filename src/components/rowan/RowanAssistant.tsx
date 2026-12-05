@@ -4,6 +4,7 @@ import { MessageSquare, X, Send, Compass, RotateCcw, Volume2, VolumeX, Sparkles 
 import { SIGNATURE_EVENTS, SCHEDULE_DATA, RIVER_LANDMARKS, BOAT_FLEET, REGATTA_METADATA } from '@/data/regattaData';
 import { ambienceEngine } from '@/lib/ambienceAudio';
 import { useTheme } from '@/context/ThemeContext';
+import { useSiteConfig } from '@/context/SiteConfigContext';
 
 interface Message {
   id: string;
@@ -23,6 +24,7 @@ const PREDEFINED_PROMPTS = [
 
 export default function RowanAssistant() {
   const { theme } = useTheme();
+  const { isTabVisible } = useSiteConfig();
   const isLight = theme === 'light';
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -206,17 +208,19 @@ export default function RowanAssistant() {
                     }`}
                   >
                     <p>{msg.text}</p>
-                    {msg.links && (
+                    {msg.links && msg.links.filter((l) => isTabVisible(l.url)).length > 0 && (
                       <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-molten-gold/15 pt-2">
-                        {msg.links.map((link) => (
-                          <a
-                            key={link.label}
-                            href={link.url}
-                            className="inline-block rounded-md bg-molten-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne hover:bg-molten-gold hover:text-obsidian transition-colors"
-                          >
-                            {link.label} →
-                          </a>
-                        ))}
+                        {msg.links
+                          .filter((l) => isTabVisible(l.url))
+                          .map((link) => (
+                            <a
+                              key={link.label}
+                              href={link.url}
+                              className="inline-block rounded-md bg-molten-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-champagne hover:bg-molten-gold hover:text-obsidian transition-colors"
+                            >
+                              {link.label} →
+                            </a>
+                          ))}
                       </div>
                     )}
                   </div>
