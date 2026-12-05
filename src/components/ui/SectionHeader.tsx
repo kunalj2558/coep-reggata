@@ -31,14 +31,14 @@ export default function SectionHeader({
             align === 'center' ? 'justify-center' : 'justify-start',
           )}
         >
-          <span className="h-[1px] w-10 bg-molten-gold/40" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-molten-gold">
+          <span className="h-[1px] w-8 bg-mashaal-ember/50" />
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-mashaal-ember">
             {kicker}
           </span>
-          <span className="h-[1px] w-10 bg-molten-gold/40" />
+          <span className="h-[1px] w-8 bg-mashaal-ember/50" />
         </div>
       )}
-      <h2 className="font-cinzel text-3xl font-bold tracking-tight text-gradient-gold sm:text-4xl md:text-5xl lg:text-6xl">
+      <h2 className="font-cinzel text-3xl font-semibold tracking-tight text-steel-light sm:text-4xl md:text-5xl lg:text-6xl">
         {title}
       </h2>
       {subtitle && (

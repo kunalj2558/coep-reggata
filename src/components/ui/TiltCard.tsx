@@ -14,8 +14,8 @@ interface TiltCardProps {
 export default function TiltCard({
   children,
   className = '',
-  maxTilt = 6,
-  glareOpacity = 0.14,
+  maxTilt = 2.5,
+  glareOpacity = 0.05,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);

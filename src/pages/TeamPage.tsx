@@ -543,42 +543,18 @@ export default function TeamPage() {
                       />
                     )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/25 pointer-events-none" />
-
-                    {/* Department Tag Pill Floating on Photo */}
-                    <div className="absolute top-3 left-3 z-10">
-                      <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-molten-gold uppercase shadow-sm">
-                        {member.department}
-                      </span>
-                    </div>
-
-                    {/* Display Order Badge */}
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur-md text-champagne border border-white/15 shadow-sm">
-                        #{member.display_order}
-                      </span>
-                    </div>
-
-                    {/* Floating Name Overlay at Bottom of Photo */}
-                    <div className="absolute bottom-3 left-3 right-3 z-10">
-                      <h4 className="font-cinzel text-lg font-bold text-white drop-shadow-md truncate">
-                        {member.name}
-                      </h4>
-                      <p className="text-xs font-semibold text-amber-200/90 drop-shadow line-clamp-1">
-                        {member.role}
-                      </p>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
                   </div>
 
                   {/* Title & Designation below photo */}
-                  <h3 className="font-cinzel text-xl font-bold text-champagne group-hover:text-molten-gold transition-colors truncate">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-mashaal-ember block">
+                    {member.department}
+                  </span>
+                  <h3 className="font-cinzel text-2xl font-semibold text-steel-light group-hover:text-mashaal-ember transition-colors truncate mt-1">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-xs text-molten-gold font-medium line-clamp-1">
+                  <p className="mt-0.5 text-xs text-steel font-medium line-clamp-1">
                     {member.role}
-                  </p>
-                  <p className="text-[11px] text-steel-dim font-mono mt-0.5">
-                    {member.department}
                   </p>
                 </div>
 

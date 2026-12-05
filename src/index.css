@@ -5,49 +5,49 @@
    ========================================= */
 
 :root, html.dark {
-  --bg-obsidian: #07090E;
-  --bg-river-abyss: #0D131F;
-  --bg-river-deep: #111927;
-  --bg-river-surface: #162032;
-  --bg-river-mist: #24324A;
+  --bg-obsidian: #0B0E14;
+  --bg-river-abyss: #111622;
+  --bg-river-deep: #161D2C;
+  --bg-river-surface: #1A2233;
+  --bg-river-mist: #2A354D;
 
-  --color-molten-gold: #D4AF37;
-  --color-champagne: #F3E2A3;
-  --color-gold-dim: #A68623;
-  --color-mashaal-ember: #FF5722;
-  --color-deep-crimson: #DC2626;
-  --color-ember-glow: #FF7849;
+  --color-molten-gold: #C9A050;
+  --color-champagne: #F5EFE6;
+  --color-gold-dim: #9A7835;
+  --color-mashaal-ember: #C2410C;
+  --color-deep-crimson: #991B1B;
+  --color-ember-glow: #EA580C;
 
-  --text-steel: #94A3B8;
-  --text-steel-light: #F1F5F9;
-  --text-steel-dim: #64748B;
-  --text-body-color: #E2E8F0;
+  --text-steel: #A8A29E;
+  --text-steel-light: #F5EFE6;
+  --text-steel-dim: #78716C;
+  --text-body-color: #E7E5E4;
 
-  --color-water-cyan: #38BDF8;
-  --color-water-deep: #0284C7;
+  --color-water-cyan: #60A5FA;
+  --color-water-deep: #38BDF8;
 }
 
 html.light {
-  --bg-obsidian: #FAF7F0;
-  --bg-river-abyss: #F1EAE0;
-  --bg-river-deep: #E7DEC9;
-  --bg-river-surface: #FFFFFF;
-  --bg-river-mist: #D5C8B0;
+  --bg-obsidian: #FAF6EE;
+  --bg-river-abyss: #F2E9DA;
+  --bg-river-deep: #E7DCC8;
+  --bg-river-surface: #FFFDF9;
+  --bg-river-mist: #DFD3BE;
 
-  --color-molten-gold: #A67512;
-  --color-champagne: #6E4B07;
-  --color-gold-dim: #573B05;
-  --color-mashaal-ember: #D9480F;
-  --color-deep-crimson: #B91C1C;
-  --color-ember-glow: #EA580C;
+  --color-molten-gold: #9A6E1C;
+  --color-champagne: #13293D;
+  --color-gold-dim: #785312;
+  --color-mashaal-ember: #8B2630;
+  --color-deep-crimson: #7A1C24;
+  --color-ember-glow: #B8323E;
 
-  --text-steel: #334155;
-  --text-steel-light: #0B132B;
-  --text-steel-dim: #64748B;
-  --text-body-color: #1E293B;
+  --text-steel: #44403C;
+  --text-steel-light: #1C1917;
+  --text-steel-dim: #78716C;
+  --text-body-color: #1C1917;
 
-  --color-water-cyan: #0284C7;
-  --color-water-deep: #0369A1;
+  --color-water-cyan: #13293D;
+  --color-water-deep: #1E3A5F;
 }
 
 @theme {
@@ -76,9 +76,10 @@ html.light {
   --color-water-deep: var(--color-water-deep);
 
   /* Typography */
-  --font-cinzel: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-cinzel: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-crest: 'Cinzel', Georgia, serif;
   --font-playfair: 'Playfair Display', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', 'Courier New', monospace;
 }
 
@@ -185,28 +186,26 @@ html.light .bg-\[\#0d1624\] {
    ========================================= */
 
 .card-prestige {
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(13, 19, 31, 0.68) 100%);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 12px 35px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 226, 163, 0.14);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #131926;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.35s ease;
 }
 
 .card-prestige:hover {
-  border-color: rgba(212, 175, 55, 0.48);
-  box-shadow: 0 20px 45px -12px rgba(212, 175, 55, 0.16), inset 0 1px 0 rgba(243, 226, 163, 0.28);
+  border-color: rgba(201, 160, 80, 0.35);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
 }
 
 html.light .card-prestige {
-  border: 1px solid rgba(166, 117, 18, 0.22);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 242, 232, 0.86) 100%);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px -12px rgba(11, 19, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border: 1px solid #E5DAC6;
+  background: #FFFDF9;
+  box-shadow: 0 8px 24px -10px rgba(28, 25, 23, 0.08), 0 2px 6px -2px rgba(28, 25, 23, 0.04);
 }
 
 html.light .card-prestige:hover {
-  border-color: rgba(166, 117, 18, 0.5);
-  box-shadow: 0 20px 44px -12px rgba(166, 117, 18, 0.16), 0 8px 20px -8px rgba(2, 132, 199, 0.08);
+  border-color: #C4B293;
+  box-shadow: 0 18px 38px -12px rgba(28, 25, 23, 0.14), 0 4px 12px -4px rgba(19, 41, 61, 0.08);
 }
 
 /* =========================================
@@ -238,10 +237,11 @@ html.light .card-prestige:hover {
 }
 
 .text-gold-foil {
-  background: linear-gradient(135deg, #d4af37 0%, #f6e27a 25%, #cb9b28 50%, #f9f5db 75%, #aa771c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #F5EFE6;
+}
+
+html.light .text-gold-foil {
+  color: #1C1917;
 }
 
 .bg-gold-foil {
@@ -276,15 +276,20 @@ html.light .badge-heritage {
   font-family: var(--font-mono);
 }
 
+.font-crest {
+  font-family: var(--font-crest);
+}
+
 /* =========================================
-   GOLD GRADIENT UTILITIES
+   EDITORIAL INK & ACCENT UTILITIES
    ========================================= */
 
 .text-gradient-gold {
-  background: linear-gradient(135deg, var(--color-champagne), var(--color-molten-gold), var(--color-gold-dim));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #F5EFE6;
+}
+
+html.light .text-gradient-gold {
+  color: #13293D;
 }
 
 .border-gold {

@@ -13,13 +13,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-gradient-to-r from-molten-gold via-champagne to-amber-500 text-obsidian font-bold shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_28px_rgba(212,175,55,0.55)] hover:scale-[1.02] active:scale-[0.98] border border-amber-200/50 transition-all duration-300',
+    'bg-champagne text-obsidian font-semibold shadow-[0_6px_18px_-6px_rgba(19,41,61,0.38)] hover:opacity-92 hover:-translate-y-0.5 active:translate-y-0 border border-champagne/80 transition-transform duration-200 ease-out',
   secondary:
-    'border border-molten-gold/40 text-champagne bg-river-surface/40 hover:border-molten-gold hover:bg-molten-gold/15 hover:text-molten-gold backdrop-blur-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm',
+    'border border-river-mist text-steel-light bg-river-surface hover:border-champagne hover:text-champagne hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200 ease-out shadow-sm',
   ghost:
-    'text-steel hover:text-champagne hover:bg-river-surface/60 transition-all duration-200',
+    'text-steel hover:text-steel-light hover:bg-river-abyss transition-colors duration-200',
   ember:
-    'bg-gradient-to-r from-mashaal-ember via-amber-600 to-red-700 !text-white hover:brightness-110 font-bold shadow-[0_4px_25px_rgba(255,69,0,0.4)] hover:shadow-[0_6px_32px_rgba(255,69,0,0.6)] hover:scale-[1.02] active:scale-[0.98] border border-amber-500/40 transition-all duration-300',
+    'bg-mashaal-ember !text-white hover:brightness-110 font-semibold shadow-[0_6px_18px_-6px_rgba(139,38,48,0.45)] hover:-translate-y-0.5 active:translate-y-0 border border-mashaal-ember/80 transition-transform duration-200 ease-out',
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -38,7 +38,7 @@ export default function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center rounded-lg font-semibold uppercase tracking-[0.15em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-molten-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:cursor-not-allowed',
+        'inline-flex items-center justify-center rounded-md font-semibold uppercase tracking-[0.14em] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:cursor-not-allowed',
         variantStyles[variant],
         sizeStyles[size],
         className,

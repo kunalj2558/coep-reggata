@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
+import { ChevronDown, ArrowRight, Flame } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import TiltCard from '@/components/ui/TiltCard';
 import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
@@ -164,57 +164,41 @@ export default function HomePage() {
           style={{ y: heroContentY, opacity: heroOpacity }}
           className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full"
         >
-          {/* Royal Centenary Insignia Badge */}
+          {/* Archival Edition Stamp */}
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className={`mb-5 sm:mb-7 inline-flex items-center gap-2 sm:gap-3 rounded-full border px-4 py-1.5 sm:px-5 sm:py-2 backdrop-blur-xl transition-all duration-300 shadow-md ${
-              isLight
-                ? 'border-molten-gold/40 bg-gradient-to-r from-amber-50/90 via-white/95 to-amber-50/90 text-amber-950 shadow-[0_2px_15px_rgba(212,175,55,0.15)]'
-                : 'border-molten-gold/50 bg-gradient-to-r from-molten-gold/15 via-black/85 to-molten-gold/15 text-champagne shadow-[0_0_25px_rgba(212,175,55,0.2)]'
-            }`}
+            transition={{ delay: 0.15, duration: 0.6 }}
+            className="mb-5 sm:mb-7 inline-flex items-center gap-2.5 border-b border-molten-gold/40 pb-2"
           >
-            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-molten-gold/20 border border-molten-gold/40 text-molten-gold flex-shrink-0">
-              <Flame size={12} className="animate-pulse" />
-            </div>
-            <div className="flex items-center gap-1.5 sm:gap-2.5 font-cinzel text-[9px] xs:text-[10px] sm:text-xs font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase">
-              <span>99TH REGATTA</span>
-              <span className="text-molten-gold/50">•</span>
-              <span>EST. 1928</span>
-              <span className="text-molten-gold/50">•</span>
-              <span className="text-molten-gold">ROAD TO CENTENARY</span>
-            </div>
+            <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] uppercase text-mashaal-ember">
+              99th Edition
+            </span>
+            <span className="text-steel-dim">•</span>
+            <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-steel">
+              Est. 1928 • COEP Boat Club
+            </span>
           </motion.div>
 
-          {/* Monumental Hero Typography with Theme-Aware Depth */}
+          {/* Editorial Serif Hero Typography */}
           <motion.h1
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className={`font-cinzel text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black leading-[0.92] sm:leading-[0.88] tracking-tight px-2 transition-all duration-300 ${
-              isLight
-                ? 'drop-shadow-[0_2px_8px_rgba(179,129,24,0.18)]'
-                : 'drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]'
-            }`}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="font-cinzel text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-[7.25rem] font-semibold leading-[0.92] tracking-tight px-2 text-steel-light"
           >
-            <span className={`text-gradient-gold block ${isLight ? '' : 'text-glow-gold'}`}>
-              FORGED IN LEGACY
-            </span>
+            <span>FORGED IN </span>
+            <span className="italic font-normal text-mashaal-ember">Legacy</span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65, duration: 0.7 }}
-            className="mt-3 sm:mt-5"
+            transition={{ delay: 0.5, duration: 0.65 }}
+            className="mt-4 sm:mt-5"
           >
-            <p
-              className={`font-playfair text-xl italic font-bold sm:text-2xl md:text-3xl transition-colors duration-300 ${
-                isLight ? 'text-slate-900' : 'text-champagne'
-              }`}
-            >
+            <p className="font-playfair text-lg italic sm:text-2xl md:text-3xl text-champagne">
               99 Years of Tradition, Passion &amp; Perseverance
             </p>
           </motion.div>
@@ -223,23 +207,23 @@ export default function HomePage() {
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed transition-colors duration-300 px-3 ${
-              isLight ? 'text-slate-800 font-medium' : 'text-slate-200 font-normal'
+            transition={{ delay: 0.7, duration: 0.7 }}
+            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed px-3 ${
+              isLight ? 'text-steel font-normal' : 'text-slate-200 font-normal'
             }`}
           >
             Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
           </motion.p>
 
-          {/* Sculpted Brass Chronometer Countdown */}
+          {/* Sculpted Chronometer Countdown */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.7 }}
-            className={`mt-7 sm:mt-10 grid grid-cols-4 divide-x divide-molten-gold/25 rounded-2xl border border-molten-gold/40 px-2 py-3.5 sm:px-8 sm:py-5 backdrop-blur-2xl transition-all duration-300 w-full max-w-sm sm:max-w-xl ${
+            transition={{ delay: 0.85, duration: 0.65 }}
+            className={`mt-7 sm:mt-10 grid grid-cols-4 divide-x divide-river-mist/40 rounded-lg border px-2 py-3.5 sm:px-8 sm:py-5 w-full max-w-sm sm:max-w-xl ${
               isLight
-                ? 'bg-slate-950/85 text-white shadow-[0_18px_45px_-12px_rgba(2,132,199,0.35),inset_0_1px_0_rgba(243,226,163,0.2)]'
-                : 'bg-black/85 text-white shadow-[0_18px_50px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(243,226,163,0.15)]'
+                ? 'border-champagne/25 bg-[#13293D] text-white shadow-[0_14px_34px_-12px_rgba(19,41,61,0.45)]'
+                : 'border-white/15 bg-[#0B0E14]/95 text-white shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
             }`}
           >
             <div className="px-2 sm:px-5"><CountdownUnit value={countdown.days} label="Days" /></div>
@@ -306,65 +290,54 @@ export default function HomePage() {
       {/* ===== KINETIC HERITAGE MARQUEE RIBBON ===== */}
       <MarqueeRibbon />
 
-      {/* ===== ARCHITECTURAL STATS LEDGER ===== */}
-      <section className="relative border-b border-molten-gold/20 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
+      {/* ===== ARCHITECTURAL STATS LEDGER (BORDERLESS) ===== */}
+      <section className="relative border-b border-river-mist bg-river-abyss px-4 sm:px-6 py-12 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 divide-y xs:divide-y-0 lg:divide-x divide-river-mist">
             {[
               {
                 num: 1928,
                 suffix: '',
                 label: 'Year Established',
-                desc: 'Founded on the Mula riverbanks at Pune',
-                icon: <Anchor className="text-molten-gold" size={22} />,
+                desc: 'Started on the banks of the Mula River in Pune.',
               },
               {
                 num: 99,
-                suffix: 'TH',
+                suffix: 'th',
                 label: 'Edition Milestone',
-                desc: 'Uninterrupted heritage towards the 2028 Centenary',
-                icon: <Flame className="text-mashaal-ember" size={22} />,
+                desc: 'Continuous student tradition leading toward 2028.',
               },
               {
                 num: 12000,
                 suffix: '+',
-                label: 'Spectators Annually',
-                desc: 'Crowding the riverbanks and Sangam Bridge every season',
-                icon: <ShieldCheck className="text-water-cyan" size={22} />,
+                label: 'Annual Spectators',
+                desc: 'Students, alumni, and Pune residents along the river.',
               },
               {
-                textValue: 'LIMCA',
-                label: 'National Record',
-                desc: "Certified in the Limca Book of Records as India's Oldest College Festival",
-                icon: <Award className="text-molten-gold" size={22} />,
+                textValue: 'Limca Record',
+                label: 'National Recognition',
+                desc: "Listed in the Limca Book of Records as India's oldest college festival.",
               },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, margin: '-40px' }}
+                className="px-4 py-6 lg:px-8 lg:py-2"
               >
-                <TiltCard maxTilt={5} className="card-prestige rounded-2xl p-6 h-full overflow-hidden group">
-                  <div className="absolute top-0 right-0 h-16 w-16 bg-molten-gold/5 rounded-bl-full pointer-events-none transition-all group-hover:scale-125" />
-                  <div className="flex items-center justify-between">
-                    <span className="font-cinzel text-3xl sm:text-4xl font-black text-gold-foil">
-                      {stat.textValue ? (
-                        stat.textValue
-                      ) : (
-                        <AnimatedCounter target={stat.num!} suffix={stat.suffix} />
-                      )}
-                    </span>
-                    <div className="p-2.5 rounded-xl bg-molten-gold/10 border border-molten-gold/25">
-                      {stat.icon}
-                    </div>
-                  </div>
-                  <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-molten-gold">
-                    {stat.label}
-                  </p>
-                  <p className="mt-1.5 text-xs text-steel leading-relaxed">{stat.desc}</p>
-                </TiltCard>
+                <span className="font-cinzel text-3xl sm:text-4xl font-semibold text-steel-light">
+                  {stat.textValue ? (
+                    stat.textValue
+                  ) : (
+                    <AnimatedCounter target={stat.num!} suffix={stat.suffix} />
+                  )}
+                </span>
+                <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-mashaal-ember">
+                  {stat.label}
+                </p>
+                <p className="mt-1.5 text-xs text-steel leading-relaxed">{stat.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -375,46 +348,42 @@ export default function HomePage() {
       <section className="bg-obsidian px-4 sm:px-6 py-20 sm:py-28 lg:px-8 relative overflow-hidden">
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 sm:mb-20 text-center">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-molten-gold">
-              Nautical Prowess & Fire Choreography
+            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.35em] text-mashaal-ember">
+              On the Mula River
             </span>
-            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl lg:text-6xl font-black text-gold-foil">
+            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl lg:text-6xl font-semibold text-steel-light">
               Signature Performances
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
-              From daylight sprint heats to the sacred darkness of the Mashaal Dance — the culmination of 99 years of river mastery.
+              From early-morning sprint heats to the Mashaal Dance after dark — 99 years of life on the river.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event, i) => {
               const isHeroFeature = i === 0;
               return (
                 <motion.div
                   key={event.id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.07 * i }}
-                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: 0.06 * i, ease: [0.16, 1, 0.3, 1] }}
+                  viewport={{ once: true, margin: '-40px' }}
                   className={isHeroFeature ? 'md:col-span-2 lg:col-span-2' : ''}
                 >
                   <TiltCard
-                    maxTilt={4.5}
-                    className={`card-prestige group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-500 ${
-                      event.id.includes('mashaal')
-                        ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.22)]'
-                        : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]'
-                    }`}
+                    maxTilt={2.5}
+                    className="card-prestige group relative flex h-full flex-col justify-between overflow-hidden rounded-xl p-4 sm:p-5"
                   >
                     <div>
-                      {/* Authentic Regatta Photo Showcase */}
-                      <div className={`relative w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner ${
-                        isHeroFeature ? 'h-56 sm:h-64' : 'h-48 sm:h-52'
+                      {/* Clean Editorial Photo Frame */}
+                      <div className={`relative w-full overflow-hidden rounded-lg mb-5 bg-river-abyss ${
+                        isHeroFeature ? 'h-60 sm:h-72' : 'h-48 sm:h-56'
                       }`}>
                         <img
                           src={event.image || '/gallery/1.jpg'}
                           alt={event.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                           loading="lazy"
                           onError={(e) => {
                             const target = e.currentTarget;
@@ -422,47 +391,39 @@ export default function HomePage() {
                             target.src = '/gallery/1.jpg';
                           }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
 
-                        {/* Category Badge & Timing Pills on Image */}
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                          <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest backdrop-blur-md shadow-sm ${
-                            event.id.includes('mashaal')
-                              ? 'bg-mashaal-ember/30 text-amber-200 border border-mashaal-ember/50'
-                              : 'bg-black/60 text-amber-100 border border-molten-gold/40'
-                          }`}>
+                          <span className="rounded bg-black/70 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-white">
                             {event.category}
                           </span>
-                          <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-amber-100 border border-white/15 shadow-sm">
+                          <span className="rounded bg-black/70 px-2.5 py-1 font-mono text-[10px] text-white">
                             {event.timing}
-                          </span>
-                        </div>
-
-                        {/* Period tag at bottom right of image */}
-                        <div className="absolute bottom-2.5 right-3 z-10">
-                          <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-slate-200 border border-white/10">
-                            {event.period} Regatta
                           </span>
                         </div>
                       </div>
 
-                      {/* Title & Description */}
-                      <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
+                      <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-steel-dim mb-1.5">
+                        <span>{event.period} Session</span>
+                        <span>COEP Boat Club</span>
+                      </div>
+
+                      <h3 className="font-cinzel text-2xl sm:text-3xl font-semibold text-steel-light transition-colors duration-200 group-hover:text-mashaal-ember">
                         {event.title}
                       </h3>
-                      <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel font-light">
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-steel">
                         {event.shortDesc}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
-                      <span className="text-steel-dim font-mono text-[11px]">COEP Boat Club</span>
+                    <div className="mt-5 pt-4 border-t border-river-mist flex items-center justify-between text-xs">
+                      <span className="text-steel-dim font-mono text-[11px]">{event.venue}</span>
                       {isTabVisible('/events') && (
                         <Link
                           to="/events"
-                          className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
+                          className="font-semibold text-champagne uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1 transition-transform duration-200"
                         >
-                          <span>Inspect</span>
+                          <span>Details</span>
                           <ArrowRight size={13} />
                         </Link>
                       )}
@@ -476,76 +437,72 @@ export default function HomePage() {
       </section>
 
       {/* ===== ALUMNI & FACULTY CHRONICLES: VOICES OF THE MULA ===== */}
-      <section className="relative border-t border-molten-gold/20 bg-gradient-to-b from-river-abyss via-river-deep/45 to-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">
+      <section className="relative border-t border-river-mist bg-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-16">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-molten-gold">
+            <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.35em] text-mashaal-ember">
               Living Heritage • Est. 1928
             </span>
-            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl font-black text-gold-foil">
+            <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl font-semibold text-steel-light">
               Voices of the Mula River
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
-              Words from the faculty guardians, national rowers, and alumni whose sweat and spirit forged the Boat Club across generations.
+              Reflections from the faculty, alumni rowers, and crews who keep the Boat Club running across generations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {/* Open Editorial Pull-Quotes (No Heavy Boxes) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
             {[
               {
-                quote: "For 99 unbroken years, the Boat Club has forged engineers into leaders. The discipline learned at 5:00 AM in the chilly Mula mist remains etched in a rower's character for life.",
+                quote: "Practice begins before sunrise on the Mula. What students take away from those mornings at the Boat Club stays with them long after they graduate.",
                 author: inchargeName,
-                title: "Regatta Incharge & Faculty Leader",
+                title: "Regatta Incharge",
                 batch: "COEP Technological University",
               },
               {
-                quote: "Standing on the punt in pitch-black darkness, holding the roaring fire torch during the Mashaal Dance, is an emotion that no corporate success can ever match. It is pure brotherhood.",
+                quote: "Standing on a wooden punt in the dark with a lit mashaal is something you never forget. Everyone moves together in complete silence except for the oars.",
                 author: "Er. Vijay Shinde",
-                title: "Veteran Stroke Rower",
+                title: "Alumni Stroke Rower",
                 batch: "Batch of 1984 • Alumni Rowers Guild",
               },
               {
-                quote: "COEP Boat Club gave me the grit to row for the National Championship. The river taught us that limits exist only until the starter's flag drops. The centenary will be legendary.",
+                quote: "The Boat Club taught us patience and trust in the crew sitting behind you. Coming back to the riverbanks every year feels like coming home.",
                 author: "Priya Deshpande",
-                title: "National Rowing Champion",
-                batch: "Batch of 2012 • Gold Medalist",
+                title: "National Rowing Medalist",
+                batch: "Batch of 2012",
               },
             ].map((t, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: idx * 0.12 }}
-                viewport={{ once: true }}
-                className="card-prestige rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+                transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, margin: '-40px' }}
+                className="border-l-2 border-mashaal-ember/70 pl-6 flex flex-col justify-between"
               >
-                <div>
-                  <span className="font-playfair text-4xl sm:text-5xl text-molten-gold/40 block mb-2 leading-none">“</span>
-                  <p className={`font-playfair text-sm sm:text-base italic leading-relaxed font-light ${
-                    isLight ? 'text-slate-800' : 'text-amber-100/90'
-                  }`}>
-                    {t.quote}
-                  </p>
-                </div>
-                <div className="mt-6 pt-5 border-t border-molten-gold/15">
-                  <h4 className="font-cinzel text-base font-bold text-champagne">{t.author}</h4>
-                  <p className="text-xs text-molten-gold font-medium mt-0.5">{t.title}</p>
+                <p className="font-playfair text-base sm:text-lg italic leading-relaxed text-steel-light">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className="mt-6 pt-4 border-t border-river-mist">
+                  <h4 className="font-cinzel text-lg font-semibold text-steel-light">{t.author}</h4>
+                  <p className="text-xs text-mashaal-ember font-medium mt-0.5">{t.title}</p>
                   <p className="text-[10px] font-mono text-steel-dim mt-0.5">{t.batch}</p>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          {/* Centenary Countdown Callout */}
-          <div className="mt-16 rounded-3xl border border-molten-gold/30 bg-gradient-to-r from-molten-gold/15 via-champagne/10 to-amber-600/15 p-8 sm:p-12 text-center backdrop-blur-xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-molten-gold block mb-2">
-              The Centenary Horizon (1928 – 2028)
+          {/* Centenary Horizon Callout */}
+          <div className="mt-20 rounded-xl border border-river-mist bg-river-surface p-8 sm:p-12 text-center shadow-sm">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-mashaal-ember block mb-2">
+              1928 – 2028 • The Centenary Horizon
             </span>
-            <h3 className="font-cinzel text-2xl sm:text-4xl font-black text-champagne max-w-3xl mx-auto">
-              You Are Standing at the Threshold of 100 Years of Nautical Glory
+            <h3 className="font-cinzel text-2xl sm:text-4xl font-semibold text-steel-light max-w-3xl mx-auto">
+              Ninety-Nine Years on the Mula River
             </h3>
-            <p className="mt-4 text-xs sm:text-sm text-steel-light max-w-2xl mx-auto leading-relaxed">
-              Every alumnus, faculty mentor, and student who ever stroked an oar or held a Mashaal torch is invited to inscribe their story in the permanent records.
+            <p className="mt-4 text-xs sm:text-sm text-steel max-w-2xl mx-auto leading-relaxed">
+              Students, alumni, and faculty who have rowed these waters or carried a Mashaal torch can explore the Boat Club archives or share their own memories.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               {isTabVisible('/legacy') && (

@@ -13,7 +13,7 @@ const MARQUEE_ITEMS = [
 
 export default function MarqueeRibbon() {
   return (
-    <div className="relative w-full overflow-hidden border-y border-molten-gold/25 bg-river-abyss/90 py-3 sm:py-3.5 backdrop-blur-md select-none">
+    <div className="relative w-full overflow-hidden border-y border-river-mist bg-river-abyss py-3 sm:py-3.5 select-none">
       {/* Subtle edge fades */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 bg-gradient-to-r from-river-abyss to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 bg-gradient-to-l from-river-abyss to-transparent" />
@@ -23,13 +23,13 @@ export default function MarqueeRibbon() {
           <div key={dup} className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10">
             {MARQUEE_ITEMS.map((item, idx) => (
               <div key={`${dup}-${idx}`} className="flex items-center gap-6 sm:gap-10 whitespace-nowrap">
-                <span className="font-cinzel text-[10px] sm:text-xs font-bold tracking-[0.3em] text-champagne">
+                <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] text-steel-light">
                   {item}
                 </span>
                 {idx % 2 === 0 ? (
-                  <Anchor size={12} className="text-water-cyan/70 shrink-0" />
+                  <Anchor size={12} className="text-champagne/70 shrink-0" />
                 ) : (
-                  <Flame size={12} className="text-molten-gold/80 shrink-0" />
+                  <Flame size={12} className="text-mashaal-ember/80 shrink-0" />
                 )}
               </div>
             ))}

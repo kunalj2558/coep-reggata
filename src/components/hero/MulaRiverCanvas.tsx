@@ -247,9 +247,22 @@ export default function MulaRiverCanvas() {
   const { theme } = useTheme();
   const isLight = theme === 'light';
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const [hasWebGL, setHasWebGL] = useState(true);
   const [isLowPerformance, setIsLowPerformance] = useState(false);
   const [isPortrait, setIsPortrait] = useState(false);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.02 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -290,7 +303,7 @@ export default function MulaRiverCanvas() {
   }
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+    <div ref={containerRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Underlying water base gradient ensuring full coverage across all mobile/desktop aspect ratios */}
       <div
         className={`absolute bottom-0 left-0 right-0 h-[36%] transition-colors duration-500 pointer-events-none ${
@@ -301,6 +314,8 @@ export default function MulaRiverCanvas() {
       />
 
       <Canvas
+        frameloop={inView ? 'always' : 'demand'}
+        dpr={[1, 1.5]}
         camera={{
           position: isPortrait ? [0, 2.0, 11] : [0, 1.5, 9],
           fov: isPortrait ? 58 : 50,
@@ -326,7 +341,7 @@ export default function MulaRiverCanvas() {
         />
         <fog
           attach="fog"
-          args={[isLight ? '#faf8f5' : '#060709', 12, 35]}
+          args={[isLight ? '#FAF6EE' : '#0B0E14', 12, 35]}
         />
 
         {/* 3D Elements */}
