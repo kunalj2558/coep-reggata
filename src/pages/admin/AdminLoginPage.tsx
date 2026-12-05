@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Shield, Lock, Mail, Eye, EyeOff, ArrowRight, AlertTriangle, Flame, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, Mail, Eye, EyeOff, AlertTriangle, Flame, ArrowLeft } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import Button from '@/components/ui/Button';
 
@@ -31,16 +31,6 @@ export default function AdminLoginPage() {
     } else {
       setError(result.error || 'Authentication failed. Please verify credentials.');
     }
-  };
-
-  const handleFillDemoAdmin = () => {
-    setEmail('admin@coepregatta.com');
-    setPassword('Regatta@1928');
-  };
-
-  const handleFillKunalAdmin = () => {
-    setEmail('kunaljadhav4222@gmail.com');
-    setPassword('Regatta@1928');
   };
 
   return (
@@ -144,31 +134,6 @@ export default function AdminLoginPage() {
             {submitting ? 'Verifying Session...' : 'Authenticate & Enter CMS'}
           </Button>
         </form>
-
-        {/* Super Admin Quickfill Pill */}
-        <div className="mt-8 pt-5 border-t border-river-mist/30 text-center">
-          <p className="text-[10px] font-mono text-steel-dim mb-2.5">
-            Quick-Fill Authorized Administrator Access:
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={handleFillKunalAdmin}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-champagne hover:text-white transition-colors bg-molten-gold/20 border border-molten-gold/40 px-3 py-1.5 rounded-full shadow-sm"
-            >
-              <span>Autofill Kunal Jadhav</span>
-              <ArrowRight size={11} />
-            </button>
-            <button
-              type="button"
-              onClick={handleFillDemoAdmin}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-molten-gold hover:text-champagne transition-colors bg-molten-gold/10 border border-molten-gold/25 px-3 py-1.5 rounded-full"
-            >
-              <span>Autofill Super-Admin</span>
-              <ArrowRight size={11} />
-            </button>
-          </div>
-        </div>
       </motion.div>
     </div>
   );
