@@ -18,7 +18,7 @@ export default function LoadingScreen() {
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       />
       <p className="mt-6 font-cinzel text-xs tracking-[0.4em] text-molten-gold/60">
-        FORGED IN GLORY
+        FORGED IN LEGACY
       </p>
     </div>
   );

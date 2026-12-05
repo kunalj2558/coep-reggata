@@ -37,7 +37,7 @@ export default function LegacyPage() {
         <div className="mb-10 flex flex-wrap justify-center gap-2">
           {LOGBOOK_CHAPTERS.map((ch, idx) => {
             const shortTitle =
-              ch.year === '2027' ? 'Forged in Glory' :
+              ch.year === '2027' ? 'Forged in Legacy' :
               ch.year === '2005' ? 'Limca Record' :
               ch.year === '1976' ? 'Golden Fleet' :
               ch.year === '1944' ? 'Mashaal Spark' :

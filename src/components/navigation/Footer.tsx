@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useSiteConfig } from '@/context/SiteConfigContext';
 
 const FOOTER_LINKS = [
   {
@@ -37,6 +38,8 @@ const SOCIAL_LINKS = [
 ] as const;
 
 export default function Footer() {
+  const { isTabVisible } = useSiteConfig();
+
   return (
     <footer className="border-t border-river-mist/50 bg-river-abyss">
       {/* Upper section */}
@@ -65,25 +68,29 @@ export default function Footer() {
 
           {/* Link columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
-            {FOOTER_LINKS.map((group) => (
-              <div key={group.heading}>
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-steel-dim">
-                  {group.heading}
-                </h4>
-                <ul className="mt-4 space-y-3">
-                  {group.links.map((link) => (
-                    <li key={link.path}>
-                      <Link
-                        to={link.path}
-                        className="text-sm text-steel transition-colors hover:text-champagne"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {FOOTER_LINKS.map((group) => {
+              const visibleLinks = group.links.filter((link) => isTabVisible(link.path));
+              if (visibleLinks.length === 0) return null;
+              return (
+                <div key={group.heading}>
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-steel-dim">
+                    {group.heading}
+                  </h4>
+                  <ul className="mt-4 space-y-3">
+                    {visibleLinks.map((link) => (
+                      <li key={link.path}>
+                        <Link
+                          to={link.path}
+                          className="text-sm text-steel transition-colors hover:text-champagne"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           {/* Contact & Socials */}
@@ -134,7 +141,7 @@ export default function Footer() {
               Coordinator Control
             </Link>
             <p className="font-cinzel tracking-[0.2em] text-molten-gold/60">
-              FORGED IN GLORY
+              FORGED IN LEGACY
             </p>
           </div>
         </div>

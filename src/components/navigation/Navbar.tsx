@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, Flame } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { useSiteConfig } from '@/context/SiteConfigContext';
 
 const NAV_LINKS = [
   { label: 'Legacy', path: '/legacy' },
@@ -22,6 +23,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const { isTabVisible } = useSiteConfig();
+  const activeNavLinks = NAV_LINKS.filter((link) => isTabVisible(link.path));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -75,7 +78,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation & Actions */}
         <div className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
+          {activeNavLinks.map((link) => {
             const isActive = location.pathname === link.path;
             return (
               <Link
@@ -150,7 +153,7 @@ export default function Navbar() {
             className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-river-abyss/98 px-6 pt-20 pb-8 backdrop-blur-2xl lg:hidden"
           >
             <div className="flex flex-col items-center gap-3 sm:gap-4 my-auto py-4">
-              {NAV_LINKS.map((link, i) => {
+              {activeNavLinks.map((link, i) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <motion.div
@@ -183,14 +186,16 @@ export default function Navbar() {
               transition={{ delay: 0.35 }}
               className="mt-6 border-t border-molten-gold/20 pt-4 flex flex-col items-center gap-3"
             >
-              <Link
-                to="/passes"
-                onClick={() => setMobileOpen(false)}
-                className="w-full max-w-xs flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-molten-gold to-amber-500 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian shadow-lg"
-              >
-                <Flame size={15} />
-                <span>Claim Spectator Pass</span>
-              </Link>
+              {isTabVisible('/passes') && (
+                <Link
+                  to="/passes"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full max-w-xs flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-molten-gold to-amber-500 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian shadow-lg"
+                >
+                  <Flame size={15} />
+                  <span>Claim Spectator Pass</span>
+                </Link>
+              )}
 
               <button
                 onClick={toggleTheme}

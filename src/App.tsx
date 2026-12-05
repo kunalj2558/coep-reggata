@@ -4,6 +4,7 @@ import PublicLayout from './layouts/PublicLayout';
 import LoadingScreen from './components/ui/LoadingScreen';
 import WaterRippleEffect from './components/ui/WaterRippleEffect';
 import { AdminAuthProvider } from './context/AdminAuthContext';
+import { SiteConfigProvider, useSiteConfig } from './context/SiteConfigContext';
 import AdminProtectedRoute from './components/admin/AdminProtectedRoute';
 
 // Production helper: catches outdated deployment chunks and reloads cleanly
@@ -58,32 +59,41 @@ const AdminInquiries = safeLazy(() => import('./pages/admin/AdminInquiries'));
 const AdminSettings = safeLazy(() => import('./pages/admin/AdminSettings'));
 const AdminAudit = safeLazy(() => import('./pages/admin/AdminAudit'));
 
+function PublicTabGuard({ path, element }: { path: string; element: React.ReactElement }) {
+  const { isTabVisible } = useSiteConfig();
+  if (!isTabVisible(path)) {
+    return <Navigate to="/" replace />;
+  }
+  return element;
+}
+
 export default function App() {
   return (
     <AdminAuthProvider>
-      {/* Global Interactive Water Wave Ripple on any click */}
-      <WaterRippleEffect />
+      <SiteConfigProvider>
+        {/* Global Interactive Water Wave Ripple on any click */}
+        <WaterRippleEffect />
 
-      <Suspense fallback={<LoadingScreen />}>
-        <Routes>
-          {/* Public Website */}
-          <Route element={<PublicLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="legacy" element={<LegacyPage />} />
-            <Route path="events" element={<EventsPage />} />
-            <Route path="schedule" element={<SchedulePage />} />
-            <Route path="rivercourse" element={<RiverCoursePage />} />
-            <Route path="boats" element={<BoatsPage />} />
-            <Route path="team" element={<TeamPage />} />
-            <Route path="partners" element={<PartnersPage />} />
-            <Route path="gallery" element={<GalleryPage />} />
-            <Route path="memories" element={<MemoriesPage />} />
-            <Route path="jaldoot" element={<JaldootPage />} />
-            <Route path="passes" element={<PassesPage />} />
-            <Route path="quiz" element={<QuizPage />} />
-            <Route path="contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
+        <Suspense fallback={<LoadingScreen />}>
+          <Routes>
+            {/* Public Website */}
+            <Route element={<PublicLayout />}>
+              <Route index element={<HomePage />} />
+              <Route path="legacy" element={<PublicTabGuard path="/legacy" element={<LegacyPage />} />} />
+              <Route path="events" element={<PublicTabGuard path="/events" element={<EventsPage />} />} />
+              <Route path="schedule" element={<PublicTabGuard path="/schedule" element={<SchedulePage />} />} />
+              <Route path="rivercourse" element={<PublicTabGuard path="/rivercourse" element={<RiverCoursePage />} />} />
+              <Route path="boats" element={<PublicTabGuard path="/boats" element={<BoatsPage />} />} />
+              <Route path="team" element={<PublicTabGuard path="/team" element={<TeamPage />} />} />
+              <Route path="partners" element={<PublicTabGuard path="/partners" element={<PartnersPage />} />} />
+              <Route path="gallery" element={<PublicTabGuard path="/gallery" element={<GalleryPage />} />} />
+              <Route path="memories" element={<PublicTabGuard path="/memories" element={<MemoriesPage />} />} />
+              <Route path="jaldoot" element={<PublicTabGuard path="/jaldoot" element={<JaldootPage />} />} />
+              <Route path="passes" element={<PublicTabGuard path="/passes" element={<PassesPage />} />} />
+              <Route path="quiz" element={<PublicTabGuard path="/quiz" element={<QuizPage />} />} />
+              <Route path="contact" element={<PublicTabGuard path="/contact" element={<ContactPage />} />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
 
           {/* Admin Authentication & Redirection Aliases */}
           <Route path="admin/login" element={<AdminLoginPage />} />
@@ -111,8 +121,9 @@ export default function App() {
             <Route path="settings" element={<AdminSettings />} />
             <Route path="audit" element={<AdminAudit />} />
           </Route>
-        </Routes>
-      </Suspense>
+          </Routes>
+        </Suspense>
+      </SiteConfigProvider>
     </AdminAuthProvider>
   );
 }

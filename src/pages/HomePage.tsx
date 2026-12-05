@@ -158,7 +158,7 @@ export default function HomePage() {
             }`}
           >
             <span className={`text-gradient-gold block ${isLight ? '' : 'text-glow-gold'}`}>
-              FORGED IN GLORY
+              FORGED IN LEGACY
             </span>
           </motion.h1>
 
@@ -174,7 +174,7 @@ export default function HomePage() {
                 isLight ? 'text-slate-900' : 'text-champagne'
               }`}
             >
-              A Legacy Beyond Time
+              99 Years of Tradition, Passion &amp; Perseverance
             </p>
           </motion.div>
 
@@ -187,10 +187,7 @@ export default function HomePage() {
               isLight ? 'text-slate-800 font-medium' : 'text-slate-200 font-normal'
             }`}
           >
-            &ldquo;Glory is not inherited. It is forged through generations.&rdquo;
-            <br className="hidden sm:inline" />
-            {' '}Since 1928, India&apos;s oldest college festival has celebrated athletic dominance,
-            disciplined rowing, and the sacred flame of the Mashaal Dance on the historic Mula River.
+            Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
           </motion.p>
 
           {/* Live Countdown Card (Responsive & Wrap-safe on all screens) */}

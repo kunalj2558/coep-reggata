@@ -30,7 +30,7 @@ export default function RowanAssistant() {
     {
       id: 'welcome-1',
       sender: 'rowan',
-      text: `Ahoy! I'm ROWAN, the official digital Coxswain for the 99th COEP Regatta. "Glory is not inherited — it is forged through generations." Ask me anything about our events, race timings, venue enclosures, or boat fleets!`,
+      text: `Ahoy! I'm ROWAN, the official digital Coxswain for the 99th COEP Regatta — "Forged in Legacy". Ask me anything about our events, race timings, venue enclosures, or boat fleets!`,
       timestamp: 'Just now',
       links: [
         { label: 'View Events', url: '/events' },

@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
             Regatta CMS Portal
           </h1>
           <p className="font-playfair text-xs italic text-steel-dim mt-1.5">
-            Forged in Glory &bull; A Legacy Beyond Time
+            Forged in Legacy &bull; 99th Edition
           </p>
         </div>
 

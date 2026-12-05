@@ -154,7 +154,7 @@ export default function AdminDashboard() {
               99th Regatta Executive CMS
             </span>
             <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-molten-gold/15 text-champagne border border-molten-gold/30">
-              Forged in Glory
+              Forged in Legacy
             </span>
           </div>
           <h1 className="font-cinzel text-2xl sm:text-3xl font-black text-champagne mt-1">

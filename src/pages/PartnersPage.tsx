@@ -71,7 +71,7 @@ export default function PartnersPage() {
   };
 
   const handleDownloadDeck = () => {
-    const content = `99TH COEP BOAT CLUB REGATTA (EST. 1928)\nTHEME: FORGED IN GLORY - A LEGACY BEYOND TIME\n\nOfficial Corporate Partnership Deck 2027\n\nAudience: 12,000+ On-ground Spectators, 150,000+ Digital Impressions\nVenue: Mula River, Pune\n\nContact: boatclub@coeptech.ac.in | +91 77098 68683`;
+    const content = `99TH COEP BOAT CLUB REGATTA (EST. 1928)\nTHEME: FORGED IN LEGACY\n\nOfficial Corporate Partnership Deck 2027\n\nAudience: 12,000+ On-ground Spectators, 150,000+ Digital Impressions\nVenue: Mula River, Pune\n\nContact: boatclub@coeptech.ac.in | +91 77098 68683`;
     const blob = new Blob([content], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
