@@ -92,7 +92,7 @@ export default function MemoriesPage() {
         </div>
 
         {/* Submission Form Card */}
-        <div className="mb-16 rounded-3xl border border-molten-gold/30 bg-river-abyss p-8 shadow-xl">
+        <div className="mb-16 rounded-2xl border border-molten-gold/30 bg-river-abyss p-8 shadow-xl">
           <h3 className="font-cinzel text-xl font-bold text-champagne mb-2 flex items-center gap-2">
             <Sparkles size={16} className="text-molten-gold" />
             <span>Submit Your Regatta Memory</span>

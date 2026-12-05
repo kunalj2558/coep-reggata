@@ -47,7 +47,7 @@ export default function BoatsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* 3D / Blueprint Inspection Canvas */}
           <div className="lg:col-span-7 flex flex-col">
-            <div className="relative overflow-hidden rounded-3xl border-2 border-molten-gold/30 bg-gradient-to-b from-[#0a0f18] via-[#0f1726] to-[#080d16] p-8 shadow-2xl min-h-[460px] flex flex-col justify-between">
+            <div className="relative overflow-hidden rounded-2xl border-2 border-molten-gold/30 bg-gradient-to-b from-[#0a0f18] via-[#0f1726] to-[#080d16] p-8 shadow-2xl min-h-[460px] flex flex-col justify-between">
               {/* Header inside canvas */}
               <div className="flex items-center justify-between border-b border-molten-gold/20 pb-4">
                 <div>
@@ -154,7 +154,7 @@ export default function BoatsPage() {
 
           {/* Technical Specifications Panel */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-molten-gold/25 bg-river-abyss p-7 shadow-xl">
+            <div className="rounded-2xl border border-molten-gold/25 bg-river-abyss p-7 shadow-xl">
               <h4 className="font-cinzel text-xs font-bold uppercase tracking-[0.3em] text-champagne mb-6 flex items-center gap-2">
                 <Gauge size={16} className="text-molten-gold" />
                 <span>Naval Engineering Metrics</span>
@@ -195,7 +195,7 @@ export default function BoatsPage() {
             </div>
 
             {/* Inspection Checklist Card */}
-            <div className="rounded-3xl border border-molten-gold/15 bg-river-surface/40 p-6 text-xs space-y-3">
+            <div className="rounded-2xl border border-molten-gold/15 bg-river-surface/40 p-6 text-xs space-y-3">
               <h5 className="font-cinzel font-bold text-champagne flex items-center gap-2">
                 <Shield size={14} className="text-molten-gold" />
                 <span>Pre-Race Inspection Protocol</span>

@@ -70,7 +70,7 @@ export default function JaldootPage() {
 
         {/* Initiatives Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          <div className="rounded-3xl border border-molten-gold/15 bg-river-abyss p-7">
+          <div className="rounded-2xl border border-molten-gold/15 bg-river-abyss p-7">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-water-cyan/20 text-water-cyan mb-4">
               <Droplet size={24} />
             </div>
@@ -82,7 +82,7 @@ export default function JaldootPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-molten-gold/15 bg-river-abyss p-7">
+          <div className="rounded-2xl border border-molten-gold/15 bg-river-abyss p-7">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400 mb-4">
               <Users size={24} />
             </div>
@@ -94,7 +94,7 @@ export default function JaldootPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-molten-gold/15 bg-river-abyss p-7">
+          <div className="rounded-2xl border border-molten-gold/15 bg-river-abyss p-7">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400 mb-4">
               <TreePine size={24} />
             </div>
@@ -108,7 +108,7 @@ export default function JaldootPage() {
         </div>
 
         {/* Volunteer Sign-Up Card */}
-        <div className="max-w-xl mx-auto rounded-3xl border border-molten-gold/30 bg-river-abyss p-8 shadow-2xl">
+        <div className="max-w-xl mx-auto rounded-2xl border border-molten-gold/30 bg-river-abyss p-8 shadow-2xl">
           <h3 className="font-cinzel text-xl font-bold text-champagne text-center mb-1">
             Join Project Jaldoot
           </h3>

@@ -215,7 +215,7 @@ export default function EventsPage() {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.95, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-molten-gold/40 bg-river-abyss p-8 shadow-[0_15px_60px_rgba(0,0,0,0.9)]"
+                className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-molten-gold/40 bg-river-abyss p-8 shadow-[0_15px_60px_rgba(0,0,0,0.9)]"
               >
                 {/* Close Button */}
                 <button

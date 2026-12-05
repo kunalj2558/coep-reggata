@@ -233,7 +233,7 @@ export default function PassesPage() {
         {activeTab === 'claim' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Form Column */}
-            <div className="lg:col-span-5 rounded-3xl border border-molten-gold/25 bg-river-abyss p-7 shadow-xl">
+            <div className="lg:col-span-5 rounded-2xl border border-molten-gold/25 bg-river-abyss p-7 shadow-xl">
               <h3 className="font-cinzel text-lg font-bold text-champagne mb-4 flex items-center gap-2">
                 <Sparkles size={16} className="text-molten-gold" />
                 <span>Visitor Registration</span>
@@ -331,7 +331,7 @@ export default function PassesPage() {
                   {/* Luxury Nautical Boarding Pass Card */}
                   <div
                     ref={passCardRef}
-                    className="relative overflow-hidden rounded-3xl border-2 border-molten-gold/50 bg-gradient-to-br from-[#0c0f17] via-[#141824] to-[#0c0f17] p-7 shadow-[0_0_50px_rgba(212,175,55,0.2)]"
+                    className="relative overflow-hidden rounded-2xl border-2 border-molten-gold/50 bg-gradient-to-br from-[#0c0f17] via-[#141824] to-[#0c0f17] p-7 shadow-[0_0_50px_rgba(212,175,55,0.2)]"
                   >
                     {/* Metallic sheen top bar */}
                     <div className="flex items-center justify-between border-b border-molten-gold/30 pb-4">
@@ -399,7 +399,7 @@ export default function PassesPage() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-3xl border border-dashed border-molten-gold/30 bg-river-abyss/40 p-12 text-center w-full">
+                <div className="rounded-2xl border border-dashed border-molten-gold/30 bg-river-abyss/40 p-12 text-center w-full">
                   <QrCode size={48} className="mx-auto text-molten-gold/40 mb-4 animate-pulse" />
                   <p className="font-cinzel text-base font-bold text-champagne">
                     Pass Preview
@@ -413,7 +413,7 @@ export default function PassesPage() {
           </div>
         ) : (
           /* Verification Portal for Gate Desk */
-          <div className="max-w-xl mx-auto rounded-3xl border border-molten-gold/25 bg-river-abyss p-8 shadow-xl">
+          <div className="max-w-xl mx-auto rounded-2xl border border-molten-gold/25 bg-river-abyss p-8 shadow-xl">
             <h3 className="font-cinzel text-lg font-bold text-champagne mb-2 flex items-center gap-2">
               <UserCheck size={18} className="text-molten-gold" />
               <span>Gate Volunteer Verification</span>

@@ -94,7 +94,7 @@ export default function PartnersPage() {
         />
 
         {/* Partnership Deck Download Banner */}
-        <div className="mb-16 rounded-3xl border-2 border-molten-gold/30 bg-gradient-to-r from-river-abyss via-river-surface/50 to-river-abyss p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mb-16 rounded-2xl border-2 border-molten-gold/30 bg-gradient-to-r from-river-abyss via-river-surface/50 to-river-abyss p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="font-cinzel text-xl font-bold text-champagne">
               Official 99th Regatta Partnership Deck
@@ -156,7 +156,7 @@ export default function PartnersPage() {
         </div>
 
         {/* Corporate Partnership Inquiry Form */}
-        <div className="max-w-2xl mx-auto rounded-3xl border border-molten-gold/30 bg-river-abyss p-8 sm:p-10 shadow-2xl">
+        <div className="max-w-2xl mx-auto rounded-2xl border border-molten-gold/30 bg-river-abyss p-8 sm:p-10 shadow-2xl">
           <h3 className="font-cinzel text-2xl font-bold text-champagne text-center mb-2">
             Corporate Partnership Inquiry
           </h3>

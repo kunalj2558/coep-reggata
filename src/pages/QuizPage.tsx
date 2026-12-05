@@ -145,7 +145,7 @@ export default function QuizPage() {
 
           {/* Quiz Card Column */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-molten-gold/25 bg-river-abyss p-8 shadow-2xl">
+            <div className="rounded-2xl border border-molten-gold/25 bg-river-abyss p-8 shadow-2xl">
               {!isFinished && currentQ ? (
                 <div>
                   <div className="flex items-center justify-between border-b border-molten-gold/20 pb-4 mb-6">

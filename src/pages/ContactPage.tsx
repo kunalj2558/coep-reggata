@@ -47,7 +47,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Information & Venue Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl border border-molten-gold/25 bg-river-abyss p-8 shadow-xl space-y-6">
+            <div className="rounded-2xl border border-molten-gold/25 bg-river-abyss p-8 shadow-xl space-y-6">
               <div className="flex items-start gap-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-molten-gold/15 text-molten-gold">
                   <MapPin size={20} />
@@ -133,7 +133,7 @@ export default function ContactPage() {
 
           {/* Contact Message Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-molten-gold/25 bg-river-abyss p-8 shadow-2xl">
+            <div className="rounded-2xl border border-molten-gold/25 bg-river-abyss p-8 shadow-2xl">
               <h3 className="font-cinzel text-xl font-bold text-champagne mb-2">
                 Send an Official Dispatch
               </h3>

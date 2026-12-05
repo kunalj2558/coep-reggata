@@ -234,7 +234,7 @@ export default function TeamPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* 1. Regatta Incharge (Faculty Governance) */}
-            <div className="card-prestige group rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
+            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
@@ -311,7 +311,7 @@ export default function TeamPage() {
             </div>
 
             {/* 2. Regatta Secretary (Student Leadership) */}
-            <div className="card-prestige group rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
+            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
@@ -381,7 +381,7 @@ export default function TeamPage() {
             </div>
 
             {/* 3. Regatta Chief Coordinator */}
-            <div className="card-prestige group rounded-3xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
+            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
               <div>
                 {/* Big Impressive Portrait Showcase */}
                 <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
@@ -513,7 +513,7 @@ export default function TeamPage() {
               >
                 <TiltCard
                   maxTilt={4.5}
-                  className="card-prestige group relative flex h-full flex-col justify-between rounded-3xl border border-molten-gold/25 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-6 shadow-xl transition-all hover:border-molten-gold/60 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
+                  className="card-prestige group relative flex h-full flex-col justify-between rounded-2xl border border-molten-gold/25 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-6 shadow-xl transition-all hover:border-molten-gold/60 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
                 >
                 <div>
                   {/* Big Impressive Portrait Frame */}

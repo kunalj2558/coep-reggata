@@ -61,7 +61,7 @@ export default function LegacyPage() {
         </div>
 
         {/* Realistic Skeuomorphic Antique Logbook Container */}
-        <div className="relative overflow-hidden rounded-3xl border-4 border-[#3a2e1d] bg-[#120e0a] p-2 sm:p-5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]">
+        <div className="relative overflow-hidden rounded-2xl border-4 border-[#3a2e1d] bg-[#120e0a] p-2 sm:p-5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]">
           {/* Brass Corner Brackets */}
           <div className="absolute top-2 left-2 h-8 w-8 border-t-2 border-l-2 border-molten-gold" />
           <div className="absolute top-2 right-2 h-8 w-8 border-t-2 border-r-2 border-molten-gold" />

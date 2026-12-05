@@ -155,7 +155,7 @@ export default function RiverCoursePage() {
         </div>
 
         {/* Interactive Nautical Map Container */}
-        <div className="relative overflow-hidden rounded-3xl border-2 border-molten-gold/30 bg-[#080d16] p-4 sm:p-6 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
+        <div className="relative overflow-hidden rounded-2xl border border-molten-gold/30 bg-[#080d16] p-4 sm:p-6 shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
           {/* Map Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-molten-gold/20 pb-4 mb-4">
             <div className="flex items-center gap-2">
@@ -183,9 +183,9 @@ export default function RiverCoursePage() {
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.15" />
-                  <stop offset="50%" stopColor="#0284c7" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#0369a1" stopOpacity="0.1" />
+                  <stop offset="0%" stopColor="#3f7078" stopOpacity="0.22" />
+                  <stop offset="50%" stopColor="#244752" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#162c36" stopOpacity="0.16" />
                 </linearGradient>
               </defs>
               {/* Stylized Mula River Path */}
@@ -229,7 +229,7 @@ export default function RiverCoursePage() {
                   className="absolute -translate-y-1/2 pointer-events-none transition-all duration-75 z-20"
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-14 rounded-full bg-gradient-to-r from-blue-700 via-water-cyan to-sky-200 shadow-[0_0_14px_#38bdf8] relative flex items-center justify-end">
+                    <span className="h-2.5 w-14 rounded-full bg-gradient-to-r from-[#162c36] via-[#3f7078] to-[#cbd5e1] shadow-[0_0_12px_rgba(63,112,120,0.65)] relative flex items-center justify-end">
                       <span className="h-3.5 w-1 rounded-full bg-amber-400 absolute right-0" />
                     </span>
                     <span className="font-mono text-[9px] font-bold text-water-cyan bg-black/85 px-1.5 py-0.5 rounded border border-water-cyan/50 whitespace-nowrap shadow-md">
