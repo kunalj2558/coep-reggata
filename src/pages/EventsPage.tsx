@@ -72,17 +72,17 @@ export default function EventsPage() {
         />
 
         {/* Filter Controls */}
-        <div className="mb-12 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-molten-gold/15 pb-8">
+        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-river-mist/60 pb-6">
           {/* Category Tabs */}
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+                className={`rounded-lg px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
                   selectedCategory === cat
-                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
-                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
+                    ? 'btn-heritage-primary shadow-sm'
+                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
                 }`}
               >
                 {cat}
@@ -91,15 +91,15 @@ export default function EventsPage() {
           </div>
 
           {/* Period Selector (Day vs Night) */}
-          <div className="flex rounded-lg border border-molten-gold/30 bg-river-abyss p-1">
+          <div className="flex rounded-lg border border-river-mist bg-river-surface/70 p-1">
             {(['All', 'Day', 'Night'] as const).map((period) => (
               <button
                 key={period}
                 onClick={() => setSelectedPeriod(period)}
-                className={`rounded-md px-4 py-1 text-xs font-bold uppercase tracking-wider transition-all ${
+                className={`rounded-md px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
                   selectedPeriod === period
-                    ? 'bg-molten-gold text-obsidian font-bold shadow'
-                    : 'text-steel hover:text-champagne'
+                    ? 'btn-heritage-primary shadow-sm'
+                    : 'text-steel hover:text-steel-light'
                 }`}
               >
                 {period === 'All' ? 'Full Day' : `${period} Regatta`}
@@ -135,49 +135,49 @@ export default function EventsPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
 
-                  {/* Header Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                    <span className="rounded-full bg-molten-gold/25 backdrop-blur-md px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-champagne border border-molten-gold/40 shadow-sm">
+                  {/* Header Badges (High-contrast over event photography in both themes) */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                    <span className="rounded-md bg-[#0B0E14]/82 backdrop-blur-md px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-widest !text-[#FAF6EE] border border-[#D4AF37]/45 shadow-sm">
                       {event.category}
                     </span>
-                    <div className="flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-champagne border border-white/15 shadow-sm">
-                      <Clock size={11} className="text-molten-gold" />
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#0B0E14]/82 backdrop-blur-md !text-[#FAF6EE] border border-white/20 shadow-sm">
+                      <Clock size={11} className="text-[#D4AF37]" />
                       <span>{event.timing}</span>
                     </div>
                   </div>
 
                   <div className="absolute bottom-2.5 right-3 z-10">
-                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-steel-dim border border-white/10">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#0B0E14]/82 backdrop-blur-sm !text-[#E2E8F0] border border-white/15">
                       {event.period} Programme
                     </span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
+                <h3 className="font-cinzel text-2xl font-semibold text-steel-light group-hover:text-mashaal-ember transition-colors">
                   {event.title}
                 </h3>
 
                 {/* Venue tag */}
-                <div className="mt-2 flex items-center gap-1 text-xs text-steel-dim">
-                  <MapPin size={12} className="text-water-cyan" />
+                <div className="mt-1.5 flex items-center gap-1.5 text-xs text-steel-dim">
+                  <MapPin size={12} className="text-mashaal-ember" />
                   <span>{event.venue}</span>
                 </div>
 
                 {/* Short Description */}
-                <p className="mt-3 text-sm leading-relaxed text-steel font-light">
+                <p className="mt-3 text-sm leading-[1.65] text-steel font-normal">
                   {event.shortDesc}
                 </p>
 
                 {/* Spec preview pill */}
-                <div className="mt-5 rounded-xl border border-molten-gold/20 bg-river-abyss/85 p-3 text-xs space-y-1.5 backdrop-blur-sm">
+                <div className="mt-5 rounded-xl border border-river-mist/70 bg-river-abyss/75 p-3.5 text-xs space-y-1.5">
                   <div className="flex justify-between text-steel">
-                    <span className="text-steel-dim font-mono">Craft Length:</span>
-                    <span className="font-semibold text-champagne">{event.specs.length}</span>
+                    <span className="text-steel-dim font-mono">Craft Length</span>
+                    <span className="font-semibold text-steel-light">{event.specs.length}</span>
                   </div>
                   <div className="flex justify-between text-steel">
-                    <span className="text-steel-dim font-mono">Crew Size:</span>
-                    <span className="font-semibold text-champagne">{event.specs.crew}</span>
+                    <span className="text-steel-dim font-mono">Crew Size</span>
+                    <span className="font-semibold text-steel-light">{event.specs.crew}</span>
                   </div>
                 </div>
               </div>
@@ -215,12 +215,12 @@ export default function EventsPage() {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.95, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-molten-gold/40 bg-river-abyss p-8 shadow-[0_15px_60px_rgba(0,0,0,0.9)]"
+                className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-river-mist bg-river-surface p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,19,43,0.28)]"
               >
                 {/* Close Button */}
                 <button
                   onClick={() => setActiveModalEvent(null)}
-                  className="absolute top-6 right-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-steel hover:text-white border border-white/10"
+                  className="absolute top-6 right-6 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B0E14]/80 backdrop-blur-md !text-[#FAF6EE] hover:text-white border border-white/20"
                 >
                   <X size={18} />
                 </button>
