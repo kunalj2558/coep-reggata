@@ -177,7 +177,7 @@ export const COMMITTEE_MEMBERS: CommitteeMember[] = [
   // 1. Executive Leadership
   { id: 'ri', name: 'Dr. Satish Kumbhar', role: 'Regatta Incharge', department: 'Executive Leadership', departmentId: 'leadership', email: 'incharge.regatta@coeptech.ac.in' },
   { id: 'rs', name: 'Sanket Khedkar', role: 'Regatta Secretary', department: 'Executive Leadership', departmentId: 'leadership', email: 'sanketkhedkar9767@gmail.com', image: '/team/sanket-khedkar.jpg' },
-  { id: 'rcc', name: 'Utkarsh More', role: 'Regatta Chief Coordinator', department: 'Executive Leadership', departmentId: 'leadership' },
+  { id: 'rcc', name: 'Utkarsh More', role: 'Regatta Chief Coordinator', department: 'Executive Leadership', departmentId: 'leadership', image: '/team/utkarsh-more.jpg' },
   { id: 'wt1', name: 'Kunal Jadhav', role: 'Head of Web and Tech', department: 'Web & Technology Operations', departmentId: 'web-tech', email: 'kunaljadhav4222@gmail.com' },
 
   // 3. Events & Water Races

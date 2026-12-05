@@ -161,7 +161,7 @@ export default function TeamPage() {
     department: 'Central River Operations',
     departmentId: 'leadership',
     email: '',
-    image: undefined,
+    image: '/team/utkarsh-more.jpg',
   };
 
   const execIds = new Set([incharge.id, secretary.id, coordinator.id, 'ri', 'rs', 'rcc']);
