@@ -6,6 +6,7 @@ import Button from '@/components/ui/Button';
 import TiltCard from '@/components/ui/TiltCard';
 import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
+import HeritageTimeline from '@/components/home/HeritageTimeline';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
 import { RegattaEvent, EventCategory } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
@@ -64,6 +65,12 @@ export default function HomePage() {
   const isLight = theme === 'light';
   const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
   const [inchargeName, setInchargeName] = useState<string>('Mr. Satish S. Kumbhar');
+  const [mount3D, setMount3D] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setMount3D(true), 120);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     async function loadDynamicHomeData() {
@@ -133,19 +140,29 @@ export default function HomePage() {
       {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
       <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 sm:pt-24 pb-20">
         {/* 3D River Surface with Embers & Boat Silhouette */}
-        <Suspense
-          fallback={
-            <div
-              className={`absolute inset-0 transition-colors duration-500 ${
-                isLight
-                  ? 'bg-gradient-to-b from-[#faf8f5] via-[#e0f2fe] to-[#0284c7]'
-                  : 'bg-gradient-to-b from-[#060709] via-[#09111c] to-[#ffffff]'
-              } opacity-90`}
-            />
-          }
-        >
-          <MulaRiverCanvas />
-        </Suspense>
+        {mount3D ? (
+          <Suspense
+            fallback={
+              <div
+                className={`absolute inset-0 transition-colors duration-500 ${
+                  isLight
+                    ? 'bg-gradient-to-b from-[#FAF6EE] via-[#e0f2fe] to-[#0284c7]'
+                    : 'bg-gradient-to-b from-[#0B0E14] via-[#111622] to-[#1a2233]'
+                } opacity-90`}
+              />
+            }
+          >
+            <MulaRiverCanvas />
+          </Suspense>
+        ) : (
+          <div
+            className={`absolute inset-0 ${
+              isLight
+                ? 'bg-gradient-to-b from-[#FAF6EE] via-[#e0f2fe] to-[#0284c7]'
+                : 'bg-gradient-to-b from-[#0B0E14] via-[#111622] to-[#1a2233]'
+            } opacity-90`}
+          />
+        )}
 
         {/* Cinematic Vignette adapted to preserve dynamic water level visibility */}
         <div
@@ -435,6 +452,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== HORIZONTAL 1928–2027 HERITAGE ARCHIVE REEL ===== */}
+      <HeritageTimeline />
 
       {/* ===== ALUMNI & FACULTY CHRONICLES: VOICES OF THE MULA ===== */}
       <section className="relative border-t border-river-mist bg-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">

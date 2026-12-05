@@ -371,6 +371,28 @@ export default function GalleryPage() {
   // Modal navigation indices
   const currentModalIndex = activeItem ? filteredItems.findIndex((it) => it.id === activeItem.id) : -1;
 
+  useEffect(() => {
+    if (!activeItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveItem(null);
+      else if (e.key === 'ArrowRight') {
+        if (currentModalIndex >= 0 && currentModalIndex < filteredItems.length - 1) {
+          setActiveItem(filteredItems[currentModalIndex + 1]);
+        } else if (filteredItems.length > 0) {
+          setActiveItem(filteredItems[0]);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (currentModalIndex > 0) {
+          setActiveItem(filteredItems[currentModalIndex - 1]);
+        } else if (filteredItems.length > 0) {
+          setActiveItem(filteredItems[filteredItems.length - 1]);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeItem, currentModalIndex, filteredItems]);
+
   const handleNextPhoto = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (currentModalIndex >= 0 && currentModalIndex < filteredItems.length - 1) {
@@ -442,12 +464,12 @@ export default function GalleryPage() {
           {filteredItems.map((item, i) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              layoutId={`gallery-card-${item.id}`}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.5) }}
-              whileHover={{ y: -6 }}
+              transition={{ duration: 0.35, delay: Math.min(i * 0.025, 0.35), ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setActiveItem(item)}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-molten-gold/20 bg-river-abyss aspect-[4/5] flex flex-col justify-end p-5 shadow-lg transition-all hover:border-molten-gold/60 hover:shadow-[0_4px_25px_rgba(212,175,55,0.2)]"
+              className="group relative cursor-pointer overflow-hidden rounded-xl border border-river-mist bg-river-abyss aspect-[4/5] flex flex-col justify-end p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1"
             >
               {/* Photographic Background */}
               <img
@@ -493,11 +515,10 @@ export default function GalleryPage() {
               className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md"
             >
               <motion.div
-                initial={{ scale: 0.95 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0.95 }}
+                layoutId={`gallery-card-${activeItem.id}`}
+                transition={{ type: 'spring', stiffness: 260, damping: 28 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-w-4xl w-full rounded-3xl border border-molten-gold/50 bg-[#0d1017] p-4 sm:p-6 shadow-2xl overflow-hidden flex flex-col"
+                className="relative max-w-4xl w-full rounded-2xl border border-white/15 bg-[#0d1017] p-4 sm:p-6 shadow-2xl overflow-hidden flex flex-col"
               >
                 {/* Close Button */}
                 <button

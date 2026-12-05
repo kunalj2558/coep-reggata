@@ -6,11 +6,13 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import { BOAT_FLEET } from '@/data/regattaData';
 import { BoatModel } from '@/types';
 
+import type { BoatCameraPreset } from '@/components/boats/InteractiveBoat3D';
 const InteractiveBoat3D = lazy(() => import('@/components/boats/InteractiveBoat3D'));
 
 export default function BoatsPage() {
   const [selectedBoat, setSelectedBoat] = useState<BoatModel>(BOAT_FLEET[0] || {} as BoatModel);
   const [activeComponent, setActiveComponent] = useState<number>(0);
+  const [cameraPreset, setCameraPreset] = useState<BoatCameraPreset>('iso');
 
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
@@ -74,8 +76,33 @@ export default function BoatsPage() {
                     boatId={selectedBoat.id}
                     activeComponent={activeComponent}
                     onSelectComponent={setActiveComponent}
+                    cameraPreset={cameraPreset}
                   />
                 </Suspense>
+
+                {/* Camera Angle Presets */}
+                <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                  {(
+                    [
+                      { id: 'iso', label: '3/4 Angle' },
+                      { id: 'side', label: 'Side Profile' },
+                      { id: 'bow', label: 'Bow View' },
+                      { id: 'top', label: 'Overhead Hull' },
+                    ] as const
+                  ).map((cam) => (
+                    <button
+                      key={cam.id}
+                      onClick={() => setCameraPreset(cam.id)}
+                      className={`rounded px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                        cameraPreset === cam.id
+                          ? 'bg-mashaal-ember text-white font-bold'
+                          : 'border border-white/15 bg-black/40 text-slate-300 hover:border-white/40'
+                      }`}
+                    >
+                      {cam.label}
+                    </button>
+                  ))}
+                </div>
 
                 {/* Component Hotspot Selector Pills */}
                 <div className="mt-4 flex flex-wrap justify-center gap-2">

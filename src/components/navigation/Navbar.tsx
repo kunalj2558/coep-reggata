@@ -18,6 +18,25 @@ const NAV_LINKS = [
   { label: 'Contact', path: '/contact' },
 ] as const;
 
+const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
+  '/legacy': () => import('@/pages/LegacyPage'),
+  '/events': () => import('@/pages/EventsPage'),
+  '/schedule': () => import('@/pages/SchedulePage'),
+  '/rivercourse': () => import('@/pages/RiverCoursePage'),
+  '/boats': () => import('@/pages/BoatsPage'),
+  '/gallery': () => import('@/pages/GalleryPage'),
+  '/team': () => import('@/pages/TeamPage'),
+  '/partners': () => import('@/pages/PartnersPage'),
+  '/contact': () => import('@/pages/ContactPage'),
+};
+
+function prefetchRoute(path: string) {
+  const loader = PREFETCH_MAP[path];
+  if (loader) {
+    loader().catch(() => {});
+  }
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -88,17 +107,19 @@ export default function Navbar() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 ${
+                onMouseEnter={() => prefetchRoute(link.path)}
+                onFocus={() => prefetchRoute(link.path)}
+                className={`relative px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-200 ${
                   isActive
-                    ? 'text-molten-gold'
-                    : 'text-steel hover:text-champagne'
+                    ? 'text-mashaal-ember'
+                    : 'text-steel hover:text-steel-light'
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <motion.div
                     layoutId="nav-indicator"
-                    className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-molten-gold"
+                    className="absolute bottom-0 left-3 right-3 h-[1.5px] bg-mashaal-ember"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}

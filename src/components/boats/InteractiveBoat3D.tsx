@@ -1,12 +1,44 @@
-import React, { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import React, { useRef, useEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+
+export type BoatCameraPreset = 'iso' | 'side' | 'bow' | 'top';
+
+const CAMERA_POSITIONS: Record<BoatCameraPreset, [number, number, number]> = {
+  iso: [0, 2.2, 7.5],
+  side: [0, 0.6, 8.8],
+  bow: [8.5, 1.4, 0.5],
+  top: [0, 8.2, 0.8],
+};
 
 interface InteractiveBoat3DProps {
   boatId: string;
   activeComponent: number;
   onSelectComponent: (idx: number) => void;
+  cameraPreset?: BoatCameraPreset;
+}
+
+function CameraController({ preset }: { preset: BoatCameraPreset }) {
+  const { camera } = useThree();
+  const targetPos = useRef(new THREE.Vector3(...CAMERA_POSITIONS[preset]));
+  const transitioning = useRef(false);
+
+  useEffect(() => {
+    targetPos.current.set(...CAMERA_POSITIONS[preset]);
+    transitioning.current = true;
+  }, [preset]);
+
+  useFrame(() => {
+    if (!transitioning.current) return;
+    camera.position.lerp(targetPos.current, 0.09);
+    camera.lookAt(0, 0, 0);
+    if (camera.position.distanceTo(targetPos.current) < 0.05) {
+      transitioning.current = false;
+    }
+  });
+
+  return null;
 }
 
 function BoatModelMesh({ boatId, activeComponent, onSelectComponent }: InteractiveBoat3DProps) {
@@ -187,13 +219,16 @@ export default function InteractiveBoat3D({
   boatId,
   activeComponent,
   onSelectComponent,
+  cameraPreset = 'iso',
 }: InteractiveBoat3DProps) {
   return (
     <div className="relative w-full h-[320px] sm:h-[400px] cursor-grab active:cursor-grabbing select-none">
       <Canvas
+        dpr={[1, 1.5]}
         camera={{ position: [0, 2.2, 7.5], fov: 46 }}
         gl={{ alpha: true, antialias: true }}
       >
+        <CameraController preset={cameraPreset} />
         {/* Studio Lighting */}
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 8, 5]} intensity={1.5} color="#ffffff" />

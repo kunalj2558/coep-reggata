@@ -4,6 +4,7 @@ import { Heart, MessageSquare, Send, CheckCircle2, History, Sparkles } from 'luc
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
+import PhotoStripStudio from '@/components/memories/PhotoStripStudio';
 
 interface Memory {
   id: string;
@@ -82,8 +83,13 @@ export default function MemoriesPage() {
         <SectionHeader
           kicker="Community Voices"
           title="Regatta Memories Wall"
-          subtitle="Heartfelt stories, vintage reminiscences, and tributes from alumni rowers and spectators spanning 99 editions."
+          subtitle="Stories, reminiscences, and tributes from alumni rowers and spectators spanning 99 editions."
         />
+
+        {/* Interactive Heritage Photo Strip Studio */}
+        <div className="mb-14">
+          <PhotoStripStudio />
+        </div>
 
         {/* Submission Form Card */}
         <div className="mb-16 rounded-3xl border border-molten-gold/30 bg-river-abyss p-8 shadow-xl">
