@@ -79,9 +79,30 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
   );
 }
 
+// Soft circular glow texture for floating embers (eliminates square WebGL point pixels)
+function useCircleGlowTexture() {
+  return useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 240, 190, 1)');
+      grad.addColorStop(0.35, 'rgba(245, 158, 11, 0.85)');
+      grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    return tex;
+  }, []);
+}
+
 // Floating embers / water sparkles rising from the river
-function FloatingEmbers({ count = 80, isLight }: { count?: number; isLight: boolean }) {
+function FloatingEmbers({ count = 60, isLight }: { count?: number; isLight: boolean }) {
   const pointsRef = useRef<THREE.Points>(null);
+  const glowTex = useCircleGlowTexture();
 
   const [positions, speeds] = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -102,9 +123,9 @@ function FloatingEmbers({ count = 80, isLight }: { count?: number; isLight: bool
 
     for (let i = 0; i < count; i++) {
       const spd = speeds[i] ?? 1.0;
-      let y = posAttr.getY(i) + spd * delta * 1.5;
+      let y = posAttr.getY(i) + spd * delta * 1.3;
       if (y > 12) {
-        y = -3;
+        y = -3.5;
         posAttr.setX(i, (Math.random() - 0.5) * 35);
       }
       posAttr.setY(i, y);
@@ -121,79 +142,215 @@ function FloatingEmbers({ count = 80, isLight }: { count?: number; isLight: bool
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.16}
-        color={isLight ? '#d97706' : '#D4AF37'}
+        size={0.22}
+        map={glowTex}
+        color={isLight ? '#d97706' : '#F3E2A3'}
         transparent
-        opacity={0.85}
+        depthWrite={false}
+        opacity={isLight ? 0.65 : 0.85}
         blending={isLight ? THREE.NormalBlending : THREE.AdditiveBlending}
       />
     </points>
   );
 }
 
-// Rowing scull silhouette gliding across the river
+// Articulated Human Rower + Synchronized Oar Stroke
+function ArticulatedRower({
+  xPos,
+  side,
+  phaseOffset = 0,
+  isLight,
+}: {
+  xPos: number;
+  side: 1 | -1;
+  phaseOffset?: number;
+  isLight: boolean;
+}) {
+  const torsoRef = useRef<THREE.Group>(null);
+  const oarRef = useRef<THREE.Group>(null);
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime() * 2.4 + phaseOffset;
+    // Realistic rowing stroke cycle: torso leans back on drive, forward on recovery
+    const stroke = Math.sin(t);
+    const dip = Math.cos(t);
+
+    if (torsoRef.current) {
+      torsoRef.current.rotation.z = stroke * 0.24 - 0.08;
+      torsoRef.current.position.x = -stroke * 0.08;
+    }
+    if (oarRef.current) {
+      // Sweep oar fore-and-aft and dip blade into water on drive
+      oarRef.current.rotation.y = stroke * 0.42 * side;
+      oarRef.current.rotation.x = (0.28 + dip * 0.14) * side;
+    }
+  });
+
+  const jerseyColor = isLight ? '#13293D' : '#1E293B';
+  const skinColor = '#8D5524';
+
+  return (
+    <group position={[xPos, 0.12, 0]}>
+      {/* Sliding seat */}
+      <mesh position={[0, 0.02, 0]}>
+        <boxGeometry args={[0.24, 0.04, 0.24]} />
+        <meshStandardMaterial color="#1f2937" roughness={0.6} />
+      </mesh>
+
+      {/* Outrigger V-bracket */}
+      <mesh position={[0.1, 0.1, side * 0.32]} rotation={[0, side * 0.35, 0]}>
+        <cylinderGeometry args={[0.014, 0.014, 0.56, 6]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.25} />
+      </mesh>
+      <mesh position={[-0.1, 0.1, side * 0.32]} rotation={[0, -side * 0.35, 0]}>
+        <cylinderGeometry args={[0.014, 0.014, 0.56, 6]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.25} />
+      </mesh>
+
+      {/* Articulated Torso, Head & Arms */}
+      <group ref={torsoRef} position={[0, 0.08, 0]}>
+        {/* Torso */}
+        <mesh position={[0, 0.22, 0]}>
+          <capsuleGeometry args={[0.11, 0.24, 6, 12]} />
+          <meshStandardMaterial color={jerseyColor} roughness={0.75} />
+        </mesh>
+        {/* Neck & Head */}
+        <mesh position={[0, 0.48, 0]}>
+          <sphereGeometry args={[0.095, 14, 14]} />
+          <meshStandardMaterial color={skinColor} roughness={0.6} />
+        </mesh>
+        {/* Hair / Cap */}
+        <mesh position={[-0.01, 0.52, 0]}>
+          <sphereGeometry args={[0.098, 12, 12, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
+          <meshStandardMaterial color="#111827" roughness={0.8} />
+        </mesh>
+        {/* Reaching Arms */}
+        <mesh position={[0.14, 0.28, side * 0.1]} rotation={[0, 0, -0.9]}>
+          <capsuleGeometry args={[0.035, 0.26, 4, 8]} />
+          <meshStandardMaterial color={skinColor} roughness={0.65} />
+        </mesh>
+        <mesh position={[0.14, 0.28, -side * 0.06]} rotation={[0, 0, -0.9]}>
+          <capsuleGeometry args={[0.035, 0.26, 4, 8]} />
+          <meshStandardMaterial color={skinColor} roughness={0.65} />
+        </mesh>
+      </group>
+
+      {/* Animated Oar pivoted at Oarlock */}
+      <group ref={oarRef} position={[0, 0.14, side * 0.56]}>
+        {/* Oar Shaft */}
+        <mesh position={[0, 0, side * 0.85]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.02, 0.024, 2.35, 8]} />
+          <meshStandardMaterial color="#6B3A1E" roughness={0.45} metalness={0.15} />
+        </mesh>
+        {/* Painted Rowing Blade */}
+        <mesh position={[0, 0, side * 2.02]} rotation={[0.15, 0, 0]}>
+          <boxGeometry args={[0.018, 0.14, 0.44]} />
+          <meshStandardMaterial color="#8B2630" roughness={0.35} />
+        </mesh>
+        {/* Cream Tip Stripe on Blade */}
+        <mesh position={[0, 0, side * 2.2]} rotation={[0.15, 0, 0]}>
+          <boxGeometry args={[0.02, 0.142, 0.09]} />
+          <meshStandardMaterial color="#FAF6EE" roughness={0.4} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// Sculpted Realistic Racing Scull gliding across the Mula River
 function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
+
+  // Sculpted tapered hull using LatheGeometry
+  const hullGeometry = useMemo(() => {
+    const pts: THREE.Vector2[] = [];
+    const halfLen = 3.6;
+    const segments = 24;
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments; // 0 (stern) -> 1 (bow)
+      const y = (t - 0.5) * 2 * halfLen;
+      // Smooth hydrodynamic teardrop / shell profile
+      const radius = Math.sin(Math.pow(t, 0.92) * Math.PI) * 0.26;
+      pts.push(new THREE.Vector2(Math.max(0.005, radius), y));
+    }
+    return new THREE.LatheGeometry(pts, 20);
+  }, []);
 
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
     const t = clock.getElapsedTime();
-    // Glide from left to right in a loop
-    const x = ((t * 2.2) % 45) - 22;
+    // Glide smoothly from left to right
+    const x = ((t * 1.9) % 42) - 21;
     groupRef.current.position.x = x;
-    // Gentle bobbing on waves
-    groupRef.current.position.y = -3.35 + Math.sin(t * 2.5) * 0.08;
-    groupRef.current.rotation.z = Math.sin(t * 2.5) * 0.02;
+    // Gentle buoyancy bobbing & pitch
+    groupRef.current.position.y = -3.32 + Math.sin(t * 2.4) * 0.06;
+    groupRef.current.rotation.z = Math.sin(t * 2.4) * 0.018;
   });
 
   return (
-    <group ref={groupRef} position={[-15, -3.35, -6]}>
-      {/* Sleek Racing Scull Hull */}
-      <mesh rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.15, 0.22, 5.5, 16]} />
+    <group ref={groupRef} position={[-15, -3.32, -6]} rotation={[0.14, 0, 0]}>
+      {/* Sculpted Tapered Mahogany / Carbon Shell Hull */}
+      <mesh geometry={hullGeometry} rotation={[0, 0, -Math.PI / 2]} scale={[0.72, 1, 1.05]}>
         <meshStandardMaterial
-          color={isLight ? '#0f172a' : '#0a0a0a'}
-          roughness={0.7}
+          color={isLight ? '#4A2511' : '#1E1B18'}
+          roughness={0.28}
+          metalness={0.25}
         />
       </mesh>
 
-      {/* Rowers */}
-      <mesh position={[0.6, 0.45, 0]}>
-        <sphereGeometry args={[0.22, 12, 12]} />
-        <meshStandardMaterial color={isLight ? '#0f172a' : '#050608'} />
-      </mesh>
-      <mesh position={[-0.8, 0.45, 0]}>
-        <sphereGeometry args={[0.22, 12, 12]} />
-        <meshStandardMaterial color={isLight ? '#0f172a' : '#050608'} />
+      {/* Recessed Cockpit Deck Trim */}
+      <mesh position={[0, 0.14, 0]}>
+        <boxGeometry args={[3.2, 0.04, 0.34]} />
+        <meshStandardMaterial color="#78350F" roughness={0.35} metalness={0.15} />
       </mesh>
 
-      {/* Oars */}
-      <mesh position={[0.6, 0.2, 1.2]} rotation={[0.4, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 2.8, 8]} />
-        <meshStandardMaterial
-          color={isLight ? '#b45309' : '#D4AF37'}
-          metalness={0.6}
-        />
+      {/* Brass Waterline Pinstripe */}
+      <mesh position={[0, 0.06, 0]}>
+        <boxGeometry args={[5.4, 0.022, 0.44]} />
+        <meshStandardMaterial color="#C9A050" metalness={0.85} roughness={0.25} />
       </mesh>
-      <mesh position={[0.6, 0.2, -1.2]} rotation={[-0.4, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 2.8, 8]} />
-        <meshStandardMaterial
-          color={isLight ? '#b45309' : '#D4AF37'}
-          metalness={0.6}
+
+      {/* Bow Ball (Safety Tip) */}
+      <mesh position={[3.62, 0.02, 0]}>
+        <sphereGeometry args={[0.055, 10, 10]} />
+        <meshStandardMaterial color="#FAF6EE" roughness={0.3} />
+      </mesh>
+
+      {/* Stern Fin / Skeg */}
+      <mesh position={[-2.9, -0.18, 0]}>
+        <boxGeometry args={[0.35, 0.2, 0.02]} />
+        <meshStandardMaterial color="#C9A050" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* Subtle Water Wake Trail behind Stern */}
+      <mesh position={[-4.5, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.38, 2.2, 4]} />
+        <meshBasicMaterial
+          color="#FAF6EE"
+          transparent
+          opacity={isLight ? 0.25 : 0.15}
         />
       </mesh>
 
-      {/* Stern Mashaal Flame Torch */}
-      <group position={[2.6, 0.35, 0]}>
+      {/* Two Articulated Human Rowers with Synchronized Oars */}
+      <ArticulatedRower xPos={0.75} side={1} phaseOffset={0} isLight={isLight} />
+      <ArticulatedRower xPos={-0.65} side={-1} phaseOffset={0.15} isLight={isLight} />
+
+      {/* Stern Brass Mashaal Torch (Layered Glow instead of flat cone) */}
+      <group position={[-3.0, 0.26, 0]}>
         <mesh position={[0, 0, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 0.5, 8]} />
-          <meshStandardMaterial color="#78350f" metalness={0.2} roughness={0.8} />
+          <cylinderGeometry args={[0.022, 0.028, 0.42, 8]} />
+          <meshStandardMaterial color="#9A6E1C" metalness={0.8} roughness={0.3} />
         </mesh>
-        <mesh position={[0, 0.3, 0]}>
-          <coneGeometry args={[0.09, 0.22, 8]} />
-          <meshBasicMaterial color="#FF4500" />
+        <mesh position={[0, 0.23, 0]}>
+          <sphereGeometry args={[0.055, 10, 10]} />
+          <meshBasicMaterial color="#FF6B35" />
         </mesh>
-        <pointLight position={[0, 0.35, 0]} intensity={1.6} distance={6} color="#FF6B35" />
+        <mesh position={[0, 0.27, 0]}>
+          <sphereGeometry args={[0.032, 8, 8]} />
+          <meshBasicMaterial color="#FEF08A" />
+        </mesh>
+        <pointLight position={[0, 0.3, 0]} intensity={1.8} distance={7} color="#FF7849" />
       </group>
     </group>
   );
