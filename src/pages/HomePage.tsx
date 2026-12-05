@@ -6,12 +6,13 @@ import Button from '@/components/ui/Button';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
 import { RegattaEvent, EventCategory } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
+import { useSiteConfig } from '@/context/SiteConfigContext';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 // Lazy load 3D Canvas to guarantee that 3D rendering never blocks initial render
 const MulaRiverCanvas = lazy(() => import('@/components/hero/MulaRiverCanvas'));
 
-const REGATTA_DATE = new Date(REGATTA_METADATA.targetDate);
+const DEFAULT_REGATTA_DATE = new Date(REGATTA_METADATA.targetDate);
 
 function useCountdown(target: Date) {
   const [now, setNow] = useState(() => new Date());
@@ -45,24 +46,40 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 }
 
 export default function HomePage() {
-  const countdown = useCountdown(REGATTA_DATE);
+  const [targetDate, setTargetDate] = useState<Date>(DEFAULT_REGATTA_DATE);
+  const countdown = useCountdown(targetDate);
   const { theme } = useTheme();
+  const { isTabVisible } = useSiteConfig();
   const isLight = theme === 'light';
   const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
 
   useEffect(() => {
-    async function loadDynamicEvents() {
+    async function loadDynamicHomeData() {
       if (!isSupabaseConfigured) return;
       try {
-        const { data } = await supabase
-          .from('events')
-          .select('*')
-          .or('status.eq.published,status.is.null')
-          .order('display_order', { ascending: true })
-          .limit(6);
+        const [{ data: eventData }, { data: settingsData }] = await Promise.all([
+          supabase
+            .from('events')
+            .select('*')
+            .or('status.eq.published,status.is.null')
+            .order('display_order', { ascending: true })
+            .limit(6),
+          supabase
+            .from('settings')
+            .select('value')
+            .eq('key', 'general_metadata')
+            .maybeSingle(),
+        ]);
 
-        if (data && data.length > 0) {
-          const mapped: RegattaEvent[] = data.map((d: any) => ({
+        if (settingsData?.value?.targetDate) {
+          const parsed = new Date(settingsData.value.targetDate);
+          if (!isNaN(parsed.getTime())) {
+            setTargetDate(parsed);
+          }
+        }
+
+        if (eventData && eventData.length > 0) {
+          const mapped: RegattaEvent[] = eventData.map((d: any) => ({
             id: d.id,
             title: d.title,
             category: (d.category as EventCategory) || 'Olympic Racing',
@@ -87,7 +104,7 @@ export default function HomePage() {
         // fallback
       }
     }
-    loadDynamicEvents();
+    loadDynamicHomeData();
   }, []);
 
   return (
@@ -210,30 +227,36 @@ export default function HomePage() {
             <CountdownUnit value={countdown.seconds} label="Seconds" />
           </motion.div>
 
-          {/* Call to Actions (Full touch-targets on Mobile) */}
+          {/* Call to Actions (Full touch-targets on Mobile, respecting Admin Tab Visibility) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.3, duration: 0.7 }}
             className="mt-6 sm:mt-9 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
           >
-            <Link to="/legacy" className="w-full sm:w-auto">
-              <Button variant="primary" size="lg" className="w-full flex items-center justify-center gap-2">
-                <span>Explore the Legacy</span>
-                <ArrowRight size={16} />
-              </Button>
-            </Link>
-            <Link to="/events" className="w-full sm:w-auto">
-              <Button variant="secondary" size="lg" className="w-full justify-center">
-                Discover Events
-              </Button>
-            </Link>
-            <Link to="/passes" className="w-full sm:w-auto">
-              <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
-                <Flame size={16} />
-                <span>Claim Spectator Pass</span>
-              </Button>
-            </Link>
+            {isTabVisible('/legacy') && (
+              <Link to="/legacy" className="w-full sm:w-auto">
+                <Button variant="primary" size="lg" className="w-full flex items-center justify-center gap-2">
+                  <span>Explore the Legacy</span>
+                  <ArrowRight size={16} />
+                </Button>
+              </Link>
+            )}
+            {isTabVisible('/events') && (
+              <Link to="/events" className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" className="w-full justify-center">
+                  Discover Events
+                </Button>
+              </Link>
+            )}
+            {isTabVisible('/passes') && (
+              <Link to="/passes" className="w-full sm:w-auto">
+                <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
+                  <Flame size={16} />
+                  <span>Claim Spectator Pass</span>
+                </Button>
+              </Link>
+            )}
           </motion.div>
         </div>
 
@@ -388,13 +411,15 @@ export default function HomePage() {
 
                 <div className="mt-5 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
                   <span className="text-steel-dim font-mono text-[11px]">COEP Boat Club</span>
-                  <Link
-                    to="/events"
-                    className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
-                  >
-                    <span>Inspect</span>
-                    <ArrowRight size={13} />
-                  </Link>
+                  {isTabVisible('/events') && (
+                    <Link
+                      to="/events"
+                      className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
+                    >
+                      <span>Inspect</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  )}
                 </div>
               </motion.div>
             ))}

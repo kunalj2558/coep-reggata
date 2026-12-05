@@ -6,7 +6,7 @@ export const REGATTA_METADATA = {
   theme: 'FORGED IN LEGACY',
   tagline: '99 Years of Tradition, Passion & Perseverance',
   establishedYear: 1928,
-  targetDate: '2027-02-15T17:00:00+05:30',
+  targetDate: '2027-03-21T17:00:00+05:30',
   venue: 'COEP Boat Club, Mula River, Shivajinagar, Pune 411005',
   attendance: '12,000+ Spectators',
   record: "Recognized in the Limca Book of Records as India's Oldest College Festival",
