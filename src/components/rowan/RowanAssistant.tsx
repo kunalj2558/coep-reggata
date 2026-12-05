@@ -300,7 +300,7 @@ function generateRowanReply(query: string): Message {
     text = `Founded in 1928, COEP Regatta is entered in the Limca Book of Records as India's Oldest College Festival. For 99 uninterrupted years, over 12,000 spectators have gathered on the Mula riverbanks to witness collegiate athletic history.`;
     links.push({ label: 'Explore Logbook', url: '/legacy' });
   } else if (q.includes('team') || q.includes('secretary') || q.includes('coordinator') || q.includes('incharge')) {
-    text = `The 99th Regatta Core is led by Regatta Incharge Dr. S.M. Navghare, Secretary Yuvraj Fulsoundar, and Chief Coordinator Mangesh Patil, supported by 16 student verticals spanning Safety, Races, VFX, and Design.`;
+    text = `The 99th Regatta Core is led by Regatta Incharge Mr. Satish S. Kumbhar, Secretary Sanket Khedkar, and Chief Coordinator Utkarsh More, supported by 12 student verticals spanning Safety, Races, VFX, and Design.`;
     links.push({ label: 'Meet Committee', url: '/team' });
   } else if (q.includes('quiz') || q.includes('spin') || q.includes('compass') || q.includes('game')) {
     text = `Try the Coxswain's Compass & Regatta Quiz! Spin our nautical brass helm to test your river knowledge and win digital collector badges.`;

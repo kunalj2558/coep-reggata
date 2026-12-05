@@ -52,12 +52,13 @@ export default function HomePage() {
   const { isTabVisible } = useSiteConfig();
   const isLight = theme === 'light';
   const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
+  const [inchargeName, setInchargeName] = useState<string>('Mr. Satish S. Kumbhar');
 
   useEffect(() => {
     async function loadDynamicHomeData() {
       if (!isSupabaseConfigured) return;
       try {
-        const [{ data: eventData }, { data: settingsData }] = await Promise.all([
+        const [{ data: eventData }, { data: settingsData }, { data: inchargeData }] = await Promise.all([
           supabase
             .from('events')
             .select('*')
@@ -69,7 +70,16 @@ export default function HomePage() {
             .select('value')
             .eq('key', 'general_metadata')
             .maybeSingle(),
+          supabase
+            .from('team_members')
+            .select('name')
+            .eq('id', 'ri')
+            .maybeSingle(),
         ]);
+
+        if (inchargeData?.name) {
+          setInchargeName(inchargeData.name);
+        }
 
         if (settingsData?.value?.targetDate) {
           const parsed = new Date(settingsData.value.targetDate);
@@ -446,9 +456,9 @@ export default function HomePage() {
             {[
               {
                 quote: "For 99 unbroken years, the Boat Club has forged engineers into leaders. The discipline learned at 5:00 AM in the chilly Mula mist remains etched in a rower's character for life.",
-                author: "Dr. S.M. Navghare",
+                author: inchargeName,
                 title: "Regatta Incharge & Faculty Leader",
-                batch: "COEP Applied Mechanics",
+                batch: "COEP Technological University",
               },
               {
                 quote: "Standing on the punt in pitch-black darkness, holding the roaring fire torch during the Mashaal Dance, is an emotion that no corporate success can ever match. It is pure brotherhood.",
