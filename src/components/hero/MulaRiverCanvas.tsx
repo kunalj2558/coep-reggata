@@ -636,7 +636,7 @@ function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
         />
       </mesh>
 
-      {/* Two Articulated Human Scullers — each gripping TWO oars */}
+      {/* Two Articulated Human Scullers - each gripping TWO oars */}
       <ArticulatedRower xPos={0.85} phaseOffset={0} isLight={isLight} />
       <ArticulatedRower xPos={-0.75} phaseOffset={0.08} isLight={isLight} />
 

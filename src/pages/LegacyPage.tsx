@@ -34,7 +34,7 @@ export default function LegacyPage() {
         />
 
         {/* Chapter Index Selector (Starting from 2027 and Journeying Backward) */}
-        <div className="mb-10 flex flex-wrap justify-center gap-2">
+        <div className="mb-8 sm:mb-10 flex flex-wrap justify-center gap-2">
           {LOGBOOK_CHAPTERS.map((ch, idx) => {
             const shortTitle =
               ch.year === '2027' ? 'Forged in Legacy' :
@@ -42,41 +42,43 @@ export default function LegacyPage() {
               ch.year === '1976' ? 'Golden Fleet' :
               ch.year === '1944' ? 'Mashaal Spark' :
               'Genesis';
+            const isActive = currentChapterIdx === idx;
             return (
               <button
                 key={ch.id}
                 onClick={() => setCurrentChapterIdx(idx)}
-                className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-all ${
-                  currentChapterIdx === idx
-                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)] scale-105'
-                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne bg-river-surface/30'
+                className={`rounded-lg px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider transition-all ${
+                  isActive
+                    ? 'btn-heritage-primary shadow-sm'
+                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
                 }`}
               >
-                <span className="text-molten-gold font-bold">{ch.year}</span>
-                <span className="mx-1.5 text-molten-gold/40">•</span>
+                <span className={isActive ? 'opacity-80 font-bold' : 'text-molten-gold font-bold'}>
+                  {ch.year}
+                </span>
+                <span className="mx-1.5 opacity-40">-</span>
                 <span>{shortTitle}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Realistic Skeuomorphic Antique Logbook Container */}
-        <div className="relative overflow-hidden rounded-2xl border-4 border-[#3a2e1d] bg-[#120e0a] p-2 sm:p-5 shadow-[0_20px_70px_rgba(0,0,0,0.95)]">
-          {/* Brass Corner Brackets */}
-          <div className="absolute top-2 left-2 h-8 w-8 border-t-2 border-l-2 border-molten-gold" />
-          <div className="absolute top-2 right-2 h-8 w-8 border-t-2 border-r-2 border-molten-gold" />
-          <div className="absolute bottom-2 left-2 h-8 w-8 border-b-2 border-l-2 border-molten-gold" />
-          <div className="absolute bottom-2 right-2 h-8 w-8 border-b-2 border-r-2 border-molten-gold" />
+        {/* Archival Logbook Container */}
+        <div className="relative overflow-hidden rounded-2xl border border-river-mist bg-[#120e0a] p-2 sm:p-4 shadow-[0_18px_45px_-16px_rgba(19,41,61,0.22)]">
+          {/* Subtle Brass Corner Brackets */}
+          <div className="absolute top-2.5 left-2.5 h-6 w-6 border-t-2 border-l-2 border-molten-gold/60" />
+          <div className="absolute top-2.5 right-2.5 h-6 w-6 border-t-2 border-r-2 border-molten-gold/60" />
+          <div className="absolute bottom-2.5 left-2.5 h-6 w-6 border-b-2 border-l-2 border-molten-gold/60" />
+          <div className="absolute bottom-2.5 right-2.5 h-6 w-6 border-b-2 border-r-2 border-molten-gold/60" />
 
           {/* Parchment Inner Book Sheet */}
-          <div className="relative rounded-2xl bg-[#1c1813] border border-amber-900/30 p-4 xs:p-6 sm:p-14 text-stone-200 min-h-[440px] sm:min-h-[480px] flex flex-col justify-between">
-            {/* Archival Gold Foil Embossed Seal */}
-            <div className="hidden sm:flex absolute top-6 right-6 h-16 w-16 rounded-full border-2 border-amber-500/30 bg-gradient-to-br from-amber-700/20 via-molten-gold/15 to-transparent items-center justify-center p-1 text-center shadow-inner pointer-events-none">
-              <div className="flex flex-col items-center leading-none">
-                <Award size={16} className="text-molten-gold mb-0.5" />
-                <span className="font-cinzel text-[7px] font-bold text-molten-gold tracking-tight uppercase">COEP 1928</span>
-                <span className="font-mono text-[6px] text-amber-300/70 tracking-widest uppercase">PUNE</span>
-              </div>
+          <div className="relative rounded-xl bg-[#1c1813] border border-river-mist/60 p-5 xs:p-7 sm:p-12 text-stone-200 min-h-[400px] sm:min-h-[440px] flex flex-col justify-between">
+            {/* Archival Seal Stamp */}
+            <div className="hidden sm:inline-flex items-center gap-2 absolute top-7 right-8 rounded-lg border border-molten-gold/30 bg-river-abyss/60 px-3 py-1.5 pointer-events-none">
+              <Award size={14} className="text-molten-gold" />
+              <span className="font-mono text-[10px] font-bold text-steel-light tracking-widest uppercase">
+                COEP 1928 - Pune
+              </span>
             </div>
 
             <AnimatePresence mode="wait">
@@ -90,37 +92,37 @@ export default function LegacyPage() {
                 className="space-y-4 sm:space-y-6"
               >
                 {/* Chapter Meta */}
-                <div className="flex flex-wrap items-center justify-between border-b border-amber-700/30 pb-3 sm:pb-4 gap-2 pr-0 sm:pr-20">
-                  <div className="flex items-center gap-2 text-molten-gold">
+                <div className="flex flex-wrap items-center justify-between border-b border-river-mist/60 pb-3 sm:pb-4 gap-2 pr-0 sm:pr-40">
+                  <div className="flex items-center gap-2 text-mashaal-ember">
                     <History size={15} />
                     <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest font-bold">
                       {currentChapter.subtitle}
                     </span>
                   </div>
                   <span className="font-cinzel text-lg sm:text-2xl font-bold text-champagne tabular-nums">
-                    YEAR {currentChapter.year}
+                    Year {currentChapter.year}
                   </span>
                 </div>
 
                 {/* Chapter Heading */}
-                <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl font-bold text-gold-foil">
+                <h2 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl font-semibold text-steel-light leading-tight">
                   {currentChapter.title}
                 </h2>
 
-                {/* Narrative Text */}
-                <p className="font-playfair text-sm xs:text-base sm:text-lg leading-relaxed text-amber-100/90 font-light italic">
-                  &ldquo;{currentChapter.text}&rdquo;
+                {/* Narrative Text (Clean readable editorial body instead of wall-of-italics) */}
+                <p className="border-l-2 border-mashaal-ember/45 pl-4 sm:pl-5 text-sm xs:text-[15px] sm:text-base leading-[1.75] text-steel-light/90 font-normal">
+                  {currentChapter.text}
                 </p>
 
                 {/* Chapter Highlights */}
-                <div className="mt-4 sm:mt-8 rounded-xl border border-amber-800/25 bg-[#14100b] p-3.5 sm:p-5 space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold block">
+                <div className="mt-4 sm:mt-6 rounded-xl border border-river-mist/60 bg-[#14100b] p-4 sm:p-5 space-y-2.5">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-mashaal-ember block">
                     Verified Historical Milestones
                   </span>
-                  <ul className="space-y-1.5 text-xs text-amber-200/80">
+                  <ul className="space-y-1.5 text-xs sm:text-[13px] text-steel">
                     {currentChapter.highlights.map((h, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <span className="text-molten-gold font-mono">•</span>
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-molten-gold font-mono mt-0.5">-</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -128,9 +130,9 @@ export default function LegacyPage() {
                 </div>
 
                 {/* Logbook Author Attribution */}
-                <div className="pt-2 text-right">
-                  <span className="text-xs font-mono text-amber-400/60 italic">
-                    — {currentChapter.author}
+                <div className="pt-1 text-right">
+                  <span className="text-xs font-mono text-steel-dim">
+                    - {currentChapter.author}
                   </span>
                 </div>
               </motion.div>

@@ -37,7 +37,7 @@ const INITIAL_MEMORIES: Memory[] = [
     author: 'Rajendra Joshi',
     role: 'Mashaal Fire Bearer (Batch of 1996)',
     year: '1995',
-    story: 'Holding a blazing torch while standing balanced on a floating wooden punt requires absolute trust in your crew. The heat on your face and the cold water below your feet — that is the spirit of COEP Regatta.',
+    story: 'Holding a blazing torch while standing balanced on a floating wooden punt requires absolute trust in your crew. The heat on your face and the cold water below your feet - that is the spirit of COEP Regatta.',
     likes: 56,
   },
 ];

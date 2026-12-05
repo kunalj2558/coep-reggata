@@ -220,7 +220,7 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          {/* Core Message — Refined Frosted Parchment Card */}
+          {/* Core Message - Refined Frosted Parchment Card */}
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -380,7 +380,7 @@ export default function HomePage() {
               Signature Performances
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
-              From early-morning sprint heats to the Mashaal Dance after dark — 99 years of life on the river.
+              From early-morning sprint heats to the Mashaal Dance after dark - 99 years of life on the river.
             </p>
           </div>
 

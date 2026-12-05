@@ -105,7 +105,7 @@ export default function PassesPage() {
 
     ctx.fillStyle = '#F0D98A';
     ctx.font = 'italic 15px serif';
-    ctx.fillText('FORGED IN LEGACY — 99TH EDITION', 35, 75);
+    ctx.fillText('FORGED IN LEGACY - 99TH EDITION', 35, 75);
 
     ctx.fillStyle = '#94A3B8';
     ctx.font = '12px monospace';

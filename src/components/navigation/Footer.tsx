@@ -61,7 +61,7 @@ export default function Footer() {
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-steel">
               The flow of tradition continues. Witness the 99th edition of
-              India&apos;s most prestigious boating heritage — forged through
+              India&apos;s most prestigious boating heritage - forged through
               generations on the banks of the Mula River.
             </p>
             <div className="mt-8 inline-block rounded-lg border border-molten-gold/20 bg-river-surface/50 px-5 py-3">

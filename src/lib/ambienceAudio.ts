@@ -1,5 +1,5 @@
 // =======================================================================
-// 99TH COEP BOAT CLUB REGATTA — SOOTHING RIVER & NAUTICAL HARMONIC SOUNDSCAPE
+// 99TH COEP BOAT CLUB REGATTA - SOOTHING RIVER & NAUTICAL HARMONIC SOUNDSCAPE
 // Soft, relaxing procedural audio: gentle river water flow + soothing acoustic chimes
 // Zero harsh static, zero electronic buzz; warm, organic, and peaceful
 // =======================================================================

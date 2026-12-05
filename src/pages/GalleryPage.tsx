@@ -417,7 +417,7 @@ export default function GalleryPage() {
         <SectionHeader
           kicker="Official Visual Archive (Est. 1928)"
           title="Media Hub & Gallery"
-          subtitle="All 35 official photographs from the Mula River Boat Club archives — featuring Mashaal Dance, Kayak Ballet, Shell Heats, Punt Pyramids, and Arrow Formations."
+          subtitle="All 35 official photographs from the Mula River Boat Club archives - featuring Mashaal Dance, Kayak Ballet, Shell Heats, Punt Pyramids, and Arrow Formations."
         />
 
         {/* Toolbar: Category Filters & Sorter */}

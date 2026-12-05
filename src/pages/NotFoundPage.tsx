@@ -10,7 +10,7 @@ export default function NotFoundPage() {
         Lost at Sea
       </h1>
       <p className="mt-4 max-w-md text-center text-sm text-steel">
-        The page you&apos;re looking for doesn&apos;t exist — or has drifted
+        The page you&apos;re looking for doesn&apos;t exist - or has drifted
         beyond the finish line.
       </p>
       <Link to="/" className="mt-8">

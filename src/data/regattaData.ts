@@ -152,7 +152,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '26 strokes/min synchronized',
     },
     image: '/gallery/5.jpg',
-    historyNote: 'Symbolizes the forward momentum of COEP — direct, powerful, and forged by generations of rowers heading towards the Centenary.',
+    historyNote: 'Symbolizes the forward momentum of COEP - direct, powerful, and forged by generations of rowers heading towards the Centenary.',
   },
 ];
 
@@ -436,7 +436,7 @@ export const LOGBOOK_CHAPTERS: LogbookChapter[] = [
   {
     id: 5,
     year: '2027',
-    title: 'Forged in Legacy — Gateway to 100',
+    title: 'Forged in Legacy - Gateway to 100',
     subtitle: 'Chapter V: The 99th Milestone',
     text: 'Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.',
     author: '99th Regatta Core Committee (2026-27)',
@@ -465,7 +465,7 @@ export const LOGBOOK_CHAPTERS: LogbookChapter[] = [
     year: '1944',
     title: 'The Spark of the Mashaal',
     subtitle: 'Chapter II: Night Dances upon the River',
-    text: 'As the world weathered turbulent decades, COEP rowers conceived an extraordinary night spectacle to honour their graduating seniors. Kerosene torches were mounted onto punts, and under total blackout conditions, rowers held the flames while executing synchronized water movements. The Mashaal Dance was born — capturing the imagination of Pune and transforming Regatta from a sports meet into an immortal cultural institution.',
+    text: 'As the world weathered turbulent decades, COEP rowers conceived an extraordinary night spectacle to honour their graduating seniors. Kerosene torches were mounted onto punts, and under total blackout conditions, rowers held the flames while executing synchronized water movements. The Mashaal Dance was born - capturing the imagination of Pune and transforming Regatta from a sports meet into an immortal cultural institution.',
     author: 'Archival Records of the 16th Regatta Committee',
     highlights: ['Birth of the iconic Mashaal Dance.', 'First night performance on Indian river waters.', 'Pyramids erected on floating punts.'],
   },
@@ -474,7 +474,7 @@ export const LOGBOOK_CHAPTERS: LogbookChapter[] = [
     year: '1928',
     title: 'Genesis on the Mula',
     subtitle: 'Chapter I: The First Oar Breaks the Water',
-    text: 'On a cool February morning in 1928, faculty and young engineering students of the College of Engineering, Pune gathered at the Sangam on Wellesley Road. With a handful of wooden punts and cedar sculls imported from England, the COEP Boat Club was christened. That very season, the first annual Regatta took place — a spirited gathering of collegiate rowers testing their mettle against the river currents.',
+    text: 'On a cool February morning in 1928, faculty and young engineering students of the College of Engineering, Pune gathered at the Sangam on Wellesley Road. With a handful of wooden punts and cedar sculls imported from England, the COEP Boat Club was christened. That very season, the first annual Regatta took place - a spirited gathering of collegiate rowers testing their mettle against the river currents.',
     author: 'From the 1928 Boat Club Logbook Minutes',
     highlights: ['First fleet of 6 wooden punts commissioned.', 'Founding Regatta held with 40 rowers.', 'Tradition established on the third weekend of February.'],
   },

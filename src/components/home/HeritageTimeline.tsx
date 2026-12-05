@@ -34,7 +34,7 @@ export default function HeritageTimeline() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.35em] text-mashaal-ember">
-            1928 — 2027 Archive Reel
+            1928 - 2027 Archive Reel
           </span>
           <h2 className="mt-2 font-cinzel text-3xl sm:text-5xl font-semibold text-steel-light">
             Ninety-Nine Years on the Water
