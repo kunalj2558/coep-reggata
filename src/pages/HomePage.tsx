@@ -39,10 +39,10 @@ function useCountdown(target: Date) {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="font-mono text-2xl xs:text-3xl font-bold tabular-nums !text-[#FAF6EE] sm:text-4xl md:text-5xl">
+      <span className="font-mono text-xl xs:text-2xl font-bold tabular-nums tracking-tight !text-[#FAF6EE] sm:text-3xl md:text-4xl">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1 text-[8px] xs:text-[9px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] !text-[#CBD5E1]">
+      <span className="mt-0.5 text-[8px] xs:text-[9px] font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] !text-[#D4AF37]/90">
         {label}
       </span>
     </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
-      <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 sm:pt-24 pb-20">
+      <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-16 sm:pt-20 pb-14">
         {/* 3D River Surface with Embers & Boat Silhouette */}
         {mount3D ? (
           <Suspense
@@ -146,8 +146,8 @@ export default function HomePage() {
               <div
                 className={`absolute inset-0 transition-colors duration-500 ${
                   isLight
-                    ? 'bg-gradient-to-b from-[#FAF6EE] via-[#e0f2fe] to-[#0284c7]'
-                    : 'bg-gradient-to-b from-[#0B0E14] via-[#111622] to-[#1a2233]'
+                    ? 'bg-gradient-to-b from-[#FAF6EE] via-[#dce5e8] to-[#244752]'
+                    : 'bg-gradient-to-b from-[#0B0E14] via-[#111b26] to-[#162c36]'
                 } opacity-90`}
               />
             }
@@ -158,8 +158,8 @@ export default function HomePage() {
           <div
             className={`absolute inset-0 ${
               isLight
-                ? 'bg-gradient-to-b from-[#FAF6EE] via-[#e0f2fe] to-[#0284c7]'
-                : 'bg-gradient-to-b from-[#0B0E14] via-[#111622] to-[#1a2233]'
+                ? 'bg-gradient-to-b from-[#FAF6EE] via-[#dce5e8] to-[#244752]'
+                : 'bg-gradient-to-b from-[#0B0E14] via-[#111b26] to-[#162c36]'
             } opacity-90`}
           />
         )}
@@ -186,13 +186,13 @@ export default function HomePage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.6 }}
-            className="mb-5 sm:mb-7 inline-flex items-center gap-2.5 border-b border-molten-gold/40 pb-2"
+            className="mb-3 sm:mb-4 inline-flex items-center gap-2.5 border-b border-molten-gold/45 pb-1.5"
           >
             <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] uppercase text-mashaal-ember">
               99th Edition
             </span>
             <span className="text-steel-dim">•</span>
-            <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] uppercase text-steel">
+            <span className="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-steel">
               Est. 1928 • COEP Boat Club
             </span>
           </motion.div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="font-cinzel text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-[7.25rem] font-semibold leading-[0.92] tracking-tight px-2 text-steel-light"
+            className="font-cinzel text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] font-semibold leading-[0.94] tracking-tight px-2 text-steel-light"
           >
             <span>FORGED IN </span>
             <span className="italic font-normal text-mashaal-ember">Legacy</span>
@@ -213,50 +213,56 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.65 }}
-            className="mt-4 sm:mt-5"
+            className="mt-2.5 sm:mt-3"
           >
-            <p className="font-playfair text-lg italic sm:text-2xl md:text-3xl text-champagne">
+            <p className="font-playfair text-base italic sm:text-xl md:text-2xl text-champagne">
               99 Years of Tradition, Passion &amp; Perseverance
             </p>
           </motion.div>
 
-          {/* Core Message */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.7 }}
-            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed px-4 py-2 rounded-xl ${
-              isLight
-                ? '!text-[#1C1917] bg-[#FAF6EE]/75 font-normal'
-                : '!text-slate-200 font-normal'
-            }`}
-          >
-            Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
-          </motion.p>
-
-          {/* Sculpted Chronometer Countdown */}
+          {/* Core Message — Refined Frosted Parchment Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.65 }}
-            className={`mt-7 sm:mt-10 grid grid-cols-4 divide-x divide-river-mist/40 rounded-lg border px-2 py-3.5 sm:px-8 sm:py-5 w-full max-w-sm sm:max-w-xl ${
+            transition={{ delay: 0.65, duration: 0.65 }}
+            className={`mt-4 sm:mt-5 max-w-xl rounded-2xl border px-5 py-3.5 sm:px-7 sm:py-4 backdrop-blur-md transition-colors duration-300 ${
               isLight
-                ? 'border-champagne/25 bg-[#13293D] text-white shadow-[0_14px_34px_-12px_rgba(19,41,61,0.45)]'
-                : 'border-white/15 bg-[#0B0E14]/95 text-white shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
+                ? 'border-[#13293D]/12 bg-[#FAF6EE]/82 shadow-[0_10px_30px_-10px_rgba(19,41,61,0.14)]'
+                : 'border-white/12 bg-[#0B0E14]/68 shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
             }`}
           >
-            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.days} label="Days" /></div>
-            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.hours} label="Hours" /></div>
-            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.minutes} label="Minutes" /></div>
-            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.seconds} label="Seconds" /></div>
+            <p
+              className={`text-xs sm:text-[13.5px] md:text-[14.5px] leading-[1.65] font-normal ${
+                isLight ? '!text-[#1E293B]' : '!text-slate-200'
+              }`}
+            >
+              Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
+            </p>
           </motion.div>
 
-          {/* Call to Actions (Full touch-targets on Mobile, respecting Admin Tab Visibility) */}
+          {/* Sculpted Brass & Navy Regatta Chronometer */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.3, duration: 0.7 }}
-            className="mt-6 sm:mt-9 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
+            transition={{ delay: 0.85, duration: 0.65 }}
+            className={`mt-4 sm:mt-6 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-2xl border px-2 py-3 sm:px-7 sm:py-4 w-full max-w-sm sm:max-w-lg backdrop-blur-md ${
+              isLight
+                ? 'border-[#C9A050]/35 bg-[#13293D]/95 text-white shadow-[0_16px_36px_-12px_rgba(19,41,61,0.5)]'
+                : 'border-[#C9A050]/25 bg-[#0B0E14]/90 text-white shadow-[0_16px_40px_rgba(0,0,0,0.65)]'
+            }`}
+          >
+            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.days} label="Days" /></div>
+            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.hours} label="Hours" /></div>
+            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.minutes} label="Minutes" /></div>
+            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.seconds} label="Seconds" /></div>
+          </motion.div>
+
+          {/* Call to Actions (Above-the-fold fit on Desktop & Mobile) */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.05, duration: 0.65 }}
+            className="mt-4 sm:mt-6 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
           >
             {isTabVisible('/legacy') && (
               <Link to="/legacy" className="w-full sm:w-auto">
