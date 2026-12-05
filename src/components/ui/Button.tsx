@@ -13,13 +13,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-champagne text-obsidian font-semibold shadow-[0_6px_18px_-6px_rgba(19,41,61,0.38)] hover:opacity-92 hover:-translate-y-0.5 active:translate-y-0 border border-champagne/80 transition-transform duration-200 ease-out',
+    'bg-[#13293D] !text-[#FAF6EE] font-semibold shadow-[0_8px_22px_-6px_rgba(19,41,61,0.45)] hover:bg-[#1B3A57] hover:-translate-y-0.5 active:translate-y-0 border border-[#13293D] transition-transform duration-200 ease-out',
   secondary:
-    'border border-river-mist text-steel-light bg-river-surface hover:border-champagne hover:text-champagne hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200 ease-out shadow-sm',
+    'border border-river-mist text-[#1C1917] bg-[#FFFDF9] hover:border-[#13293D] hover:text-[#13293D] hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-200 ease-out shadow-sm',
   ghost:
     'text-steel hover:text-steel-light hover:bg-river-abyss transition-colors duration-200',
   ember:
-    'bg-mashaal-ember !text-white hover:brightness-110 font-semibold shadow-[0_6px_18px_-6px_rgba(139,38,48,0.45)] hover:-translate-y-0.5 active:translate-y-0 border border-mashaal-ember/80 transition-transform duration-200 ease-out',
+    'bg-[#8B2630] !text-white hover:bg-[#7A1C24] font-semibold shadow-[0_8px_22px_-6px_rgba(139,38,48,0.45)] hover:-translate-y-0.5 active:translate-y-0 border border-[#8B2630] transition-transform duration-200 ease-out',
 };
 
 const sizeStyles: Record<Size, string> = {

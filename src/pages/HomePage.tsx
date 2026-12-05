@@ -39,10 +39,10 @@ function useCountdown(target: Date) {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <span className="font-mono text-2xl xs:text-3xl font-bold tabular-nums text-champagne sm:text-4xl md:text-5xl">
+      <span className="font-mono text-2xl xs:text-3xl font-bold tabular-nums !text-[#FAF6EE] sm:text-4xl md:text-5xl">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1 text-[8px] xs:text-[9px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-steel-dim">
+      <span className="mt-1 text-[8px] xs:text-[9px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] !text-[#CBD5E1]">
         {label}
       </span>
     </div>
@@ -225,8 +225,10 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.7 }}
-            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed px-3 ${
-              isLight ? 'text-steel font-normal' : 'text-slate-200 font-normal'
+            className={`mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed px-4 py-2 rounded-xl ${
+              isLight
+                ? '!text-[#1C1917] bg-[#FAF6EE]/75 font-normal'
+                : '!text-slate-200 font-normal'
             }`}
           >
             Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.

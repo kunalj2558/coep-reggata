@@ -35,8 +35,8 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     <mesh
       ref={meshRef}
       geometry={geometry}
-      rotation={[-Math.PI / 2.32, 0, 0]}
-      position={[0, -3.2, -4]}
+      rotation={[-Math.PI / 2.35, 0, 0]}
+      position={[0, -4.3, -4]}
     >
       <meshStandardMaterial
         color={isLight ? '#0284c7' : '#cbd5e1'}
@@ -306,9 +306,9 @@ export default function MulaRiverCanvas() {
     <div ref={containerRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Underlying water base gradient ensuring full coverage across all mobile/desktop aspect ratios */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-[36%] transition-colors duration-500 pointer-events-none ${
+        className={`absolute bottom-0 left-0 right-0 h-[24%] transition-colors duration-500 pointer-events-none ${
           isLight
-            ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/70 to-transparent'
+            ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/65 to-transparent'
             : 'bg-gradient-to-t from-[#cbd5e1]/80 via-[#cbd5e1]/40 to-transparent'
         }`}
       />

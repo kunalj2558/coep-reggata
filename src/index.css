@@ -114,8 +114,10 @@ html.light {
 }
 
 /* Base text contrast for light theme */
-html.light p,
-html.light span:not([class*="bg-"]):not([class*="text-"]):not([class*="badge"]),
+html.light p {
+  color: #1e293b;
+}
+
 html.light label {
   color: #1e293b;
 }
