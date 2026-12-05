@@ -3,23 +3,32 @@ import { motion } from 'framer-motion';
 export default function LoadingScreen() {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-obsidian">
-      {/* Pulsing gold ring */}
-      <motion.div
-        className="h-16 w-16 rounded-full border-2 border-molten-gold/30"
-        animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.4, 0.8, 0.4],
-          borderColor: [
-            'rgba(212,175,55,0.3)',
-            'rgba(212,175,55,0.7)',
-            'rgba(212,175,55,0.3)',
-          ],
-        }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <p className="mt-6 font-cinzel text-xs tracking-[0.4em] text-molten-gold/60">
+      <div className="relative flex items-center justify-center">
+        {/* Expanding water ring */}
+        <motion.div
+          className="absolute h-24 w-24 rounded-full border border-water-cyan/35"
+          animate={{ scale: [0.9, 1.55, 0.9], opacity: [0.6, 0, 0.6] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        {/* Rotating heritage brass ring */}
+        <motion.div
+          className="h-20 w-20 rounded-full border-2 border-molten-gold/40 border-t-molten-gold"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'linear' }}
+        />
+        {/* 99 Crest */}
+        <span className="absolute font-cinzel text-lg font-black tracking-wider text-champagne">
+          99
+        </span>
+      </div>
+      <motion.p
+        initial={{ opacity: 0, letterSpacing: '0.2em' }}
+        animate={{ opacity: 1, letterSpacing: '0.4em' }}
+        transition={{ duration: 0.8 }}
+        className="mt-6 font-cinzel text-xs font-bold text-molten-gold"
+      >
         FORGED IN LEGACY
-      </p>
+      </motion.p>
     </div>
   );
 }

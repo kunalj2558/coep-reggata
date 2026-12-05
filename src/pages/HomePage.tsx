@@ -1,8 +1,11 @@
-import { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, ArrowRight, ShieldCheck, Flame, Anchor, Award } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import TiltCard from '@/components/ui/TiltCard';
+import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
+import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
 import { RegattaEvent, EventCategory } from '@/types';
 import { useTheme } from '@/context/ThemeContext';
@@ -46,6 +49,14 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
 }
 
 export default function HomePage() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroContentY = useTransform(heroScroll, [0, 1], ['0%', '18%']);
+  const heroOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.15]);
+
   const [targetDate, setTargetDate] = useState<Date>(DEFAULT_REGATTA_DATE);
   const countdown = useCountdown(targetDate);
   const { theme } = useTheme();
@@ -120,7 +131,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
+      <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-20 sm:pt-24 pb-20">
         {/* 3D River Surface with Embers & Boat Silhouette */}
         <Suspense
           fallback={
@@ -148,8 +159,11 @@ export default function HomePage() {
         {/* Ambient Gold & Ember Flares */}
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-[320px] sm:h-[500px] w-[340px] sm:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-molten-gold/[0.04] blur-[100px] sm:blur-[140px]" />
 
-        {/* Hero Content */}
-        <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full">
+        {/* Hero Content with Smooth Scroll Parallax */}
+        <motion.div
+          style={{ y: heroContentY, opacity: heroOpacity }}
+          className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full"
+        >
           {/* Royal Centenary Insignia Badge */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
@@ -217,24 +231,21 @@ export default function HomePage() {
             Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
           </motion.p>
 
-          {/* Live Countdown Card (Responsive & Wrap-safe on all screens) */}
+          {/* Sculpted Brass Chronometer Countdown */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.1, duration: 0.7 }}
-            className={`mt-6 sm:mt-9 flex items-center justify-center gap-2 xs:gap-3 sm:gap-6 rounded-2xl border border-molten-gold/40 px-3 py-3 sm:px-8 sm:py-5 backdrop-blur-xl transition-all duration-300 w-full max-w-xs xs:max-w-sm sm:max-w-none ${
+            className={`mt-7 sm:mt-10 grid grid-cols-4 divide-x divide-molten-gold/25 rounded-2xl border border-molten-gold/40 px-2 py-3.5 sm:px-8 sm:py-5 backdrop-blur-2xl transition-all duration-300 w-full max-w-sm sm:max-w-xl ${
               isLight
-                ? 'bg-slate-900/85 text-white shadow-[0_10px_35px_rgba(2,132,199,0.35)]'
-                : 'bg-black/90 text-white shadow-[0_10px_40px_rgba(0,0,0,0.7)]'
+                ? 'bg-slate-950/85 text-white shadow-[0_18px_45px_-12px_rgba(2,132,199,0.35),inset_0_1px_0_rgba(243,226,163,0.2)]'
+                : 'bg-black/85 text-white shadow-[0_18px_50px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(243,226,163,0.15)]'
             }`}
           >
-            <CountdownUnit value={countdown.days} label="Days" />
-            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
-            <CountdownUnit value={countdown.hours} label="Hours" />
-            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
-            <CountdownUnit value={countdown.minutes} label="Minutes" />
-            <span className="text-base xs:text-xl sm:text-2xl text-molten-gold/40 pb-2">:</span>
-            <CountdownUnit value={countdown.seconds} label="Seconds" />
+            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.days} label="Days" /></div>
+            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.hours} label="Hours" /></div>
+            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.minutes} label="Minutes" /></div>
+            <div className="px-2 sm:px-5"><CountdownUnit value={countdown.seconds} label="Seconds" /></div>
           </motion.div>
 
           {/* Call to Actions (Full touch-targets on Mobile, respecting Admin Tab Visibility) */}
@@ -268,49 +279,61 @@ export default function HomePage() {
               </Link>
             )}
           </motion.div>
-        </div>
+        </motion.div>
+
+        {/* Seamless Bottom Fade into Marquee & Content */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-river-abyss"
+        />
 
         {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.8, duration: 0.6 }}
-          className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2"
+          className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-10"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-molten-gold/40" />
+            <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-molten-gold/60" />
           </motion.div>
         </motion.div>
       </section>
 
-      {/* ===== HISTORICAL STATS STRIP ===== */}
-      <section className="relative border-y border-molten-gold/20 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
+      {/* ===== KINETIC HERITAGE MARQUEE RIBBON ===== */}
+      <MarqueeRibbon />
+
+      {/* ===== ARCHITECTURAL STATS LEDGER ===== */}
+      <section className="relative border-b border-molten-gold/20 bg-river-abyss px-4 sm:px-6 py-12 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {[
               {
-                value: '1928',
+                num: 1928,
+                suffix: '',
                 label: 'Year Established',
                 desc: 'Founded on the Mula riverbanks at Pune',
                 icon: <Anchor className="text-molten-gold" size={22} />,
               },
               {
-                value: '99TH',
+                num: 99,
+                suffix: 'TH',
                 label: 'Edition Milestone',
                 desc: 'Uninterrupted heritage towards the 2028 Centenary',
                 icon: <Flame className="text-mashaal-ember" size={22} />,
               },
               {
-                value: '12,000+',
+                num: 12000,
+                suffix: '+',
                 label: 'Spectators Annually',
-                desc: 'Crowding the riverbanks and Sangam Bridge every February',
-                icon: <ShieldCheck className="text-champagne" size={22} />,
+                desc: 'Crowding the riverbanks and Sangam Bridge every season',
+                icon: <ShieldCheck className="text-water-cyan" size={22} />,
               },
               {
-                value: 'LIMCA',
+                textValue: 'LIMCA',
                 label: 'National Record',
                 desc: "Certified in the Limca Book of Records as India's Oldest College Festival",
                 icon: <Award className="text-molten-gold" size={22} />,
@@ -322,21 +345,26 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="card-prestige rounded-2xl p-6 relative overflow-hidden group"
               >
-                <div className="absolute top-0 right-0 h-16 w-16 bg-molten-gold/5 rounded-bl-full pointer-events-none transition-all group-hover:scale-125" />
-                <div className="flex items-center justify-between">
-                  <span className="font-cinzel text-3xl sm:text-4xl font-black text-gold-foil">
-                    {stat.value}
-                  </span>
-                  <div className="p-2 rounded-xl bg-molten-gold/10 border border-molten-gold/20">
-                    {stat.icon}
+                <TiltCard maxTilt={5} className="card-prestige rounded-2xl p-6 h-full overflow-hidden group">
+                  <div className="absolute top-0 right-0 h-16 w-16 bg-molten-gold/5 rounded-bl-full pointer-events-none transition-all group-hover:scale-125" />
+                  <div className="flex items-center justify-between">
+                    <span className="font-cinzel text-3xl sm:text-4xl font-black text-gold-foil">
+                      {stat.textValue ? (
+                        stat.textValue
+                      ) : (
+                        <AnimatedCounter target={stat.num!} suffix={stat.suffix} />
+                      )}
+                    </span>
+                    <div className="p-2.5 rounded-xl bg-molten-gold/10 border border-molten-gold/25">
+                      {stat.icon}
+                    </div>
                   </div>
-                </div>
-                <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-molten-gold">
-                  {stat.label}
-                </p>
-                <p className="mt-1 text-xs text-steel leading-relaxed">{stat.desc}</p>
+                  <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-molten-gold">
+                    {stat.label}
+                  </p>
+                  <p className="mt-1.5 text-xs text-steel leading-relaxed">{stat.desc}</p>
+                </TiltCard>
               </motion.div>
             ))}
           </div>
@@ -359,86 +387,96 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {events.map((event, i) => (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08 * i }}
-                viewport={{ once: true }}
-                className={`card-prestige group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-500 hover:-translate-y-1.5 ${
-                  event.id.includes('mashaal')
-                    ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.25)]'
-                    : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.2)]'
-                }`}
-              >
-                <div>
-                  {/* Authentic Regatta Photo Showcase */}
-                  <div className="relative h-48 sm:h-52 w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner">
-                    <img
-                      src={event.image || '/gallery/1.jpg'}
-                      alt={event.title}
-                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
-                      loading="lazy"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        target.onerror = null;
-                        target.src = '/gallery/1.jpg';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
-
-                    {/* Category Badge & Timing Pills on Image */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                      <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest backdrop-blur-md shadow-sm ${
-                        event.id.includes('mashaal')
-                          ? 'bg-mashaal-ember/30 text-amber-200 border border-mashaal-ember/50'
-                          : 'bg-black/60 text-champagne border border-molten-gold/40'
+            {events.map((event, i) => {
+              const isHeroFeature = i === 0;
+              return (
+                <motion.div
+                  key={event.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.07 * i }}
+                  viewport={{ once: true }}
+                  className={isHeroFeature ? 'md:col-span-2 lg:col-span-2' : ''}
+                >
+                  <TiltCard
+                    maxTilt={4.5}
+                    className={`card-prestige group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6 transition-all duration-500 ${
+                      event.id.includes('mashaal')
+                        ? 'hover:border-mashaal-ember/60 hover:shadow-[0_0_35px_rgba(255,69,0,0.22)]'
+                        : 'hover:border-molten-gold/50 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]'
+                    }`}
+                  >
+                    <div>
+                      {/* Authentic Regatta Photo Showcase */}
+                      <div className={`relative w-full overflow-hidden rounded-xl mb-4 bg-river-abyss/80 border border-river-mist/30 shadow-inner ${
+                        isHeroFeature ? 'h-56 sm:h-64' : 'h-48 sm:h-52'
                       }`}>
-                        {event.category}
-                      </span>
-                      <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-champagne/90 border border-white/15 shadow-sm">
-                        {event.timing}
-                      </span>
+                        <img
+                          src={event.image || '/gallery/1.jpg'}
+                          alt={event.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                          loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            target.onerror = null;
+                            target.src = '/gallery/1.jpg';
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-black/30 pointer-events-none" />
+
+                        {/* Category Badge & Timing Pills on Image */}
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                          <span className={`rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest backdrop-blur-md shadow-sm ${
+                            event.id.includes('mashaal')
+                              ? 'bg-mashaal-ember/30 text-amber-200 border border-mashaal-ember/50'
+                              : 'bg-black/60 text-amber-100 border border-molten-gold/40'
+                          }`}>
+                            {event.category}
+                          </span>
+                          <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-amber-100 border border-white/15 shadow-sm">
+                            {event.timing}
+                          </span>
+                        </div>
+
+                        {/* Period tag at bottom right of image */}
+                        <div className="absolute bottom-2.5 right-3 z-10">
+                          <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-slate-200 border border-white/10">
+                            {event.period} Regatta
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Title & Description */}
+                      <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
+                        {event.title}
+                      </h3>
+                      <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel font-light">
+                        {event.shortDesc}
+                      </p>
                     </div>
 
-                    {/* Period tag at bottom right of image */}
-                    <div className="absolute bottom-2.5 right-3 z-10">
-                      <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-steel-dim border border-white/10">
-                        {event.period} Regatta
-                      </span>
+                    <div className="mt-5 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
+                      <span className="text-steel-dim font-mono text-[11px]">COEP Boat Club</span>
+                      {isTabVisible('/events') && (
+                        <Link
+                          to="/events"
+                          className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
+                        >
+                          <span>Inspect</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      )}
                     </div>
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-champagne transition-colors group-hover:text-molten-gold">
-                    {event.title}
-                  </h3>
-                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel font-light">
-                    {event.shortDesc}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
-                  <span className="text-steel-dim font-mono text-[11px]">COEP Boat Club</span>
-                  {isTabVisible('/events') && (
-                    <Link
-                      to="/events"
-                      className="font-bold text-molten-gold uppercase tracking-wider flex items-center gap-1.5 group-hover:translate-x-1.5 transition-transform"
-                    >
-                      <span>Inspect</span>
-                      <ArrowRight size={13} />
-                    </Link>
-                  )}
-                </div>
-              </motion.div>
-            ))}
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ===== ALUMNI & FACULTY CHRONICLES: VOICES OF THE MULA ===== */}
-      <section className="relative border-t border-molten-gold/20 bg-gradient-to-b from-river-abyss via-[#0b0e14] to-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">
+      <section className="relative border-t border-molten-gold/20 bg-gradient-to-b from-river-abyss via-river-deep/45 to-river-abyss px-4 sm:px-6 py-20 sm:py-28 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="text-center mb-16">
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] text-molten-gold">
@@ -482,8 +520,10 @@ export default function HomePage() {
                 className="card-prestige rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-playfair text-4xl sm:text-5xl text-molten-gold/30 block mb-2 leading-none">“</span>
-                  <p className="font-playfair text-sm sm:text-base italic text-amber-100/90 leading-relaxed font-light">
+                  <span className="font-playfair text-4xl sm:text-5xl text-molten-gold/40 block mb-2 leading-none">“</span>
+                  <p className={`font-playfair text-sm sm:text-base italic leading-relaxed font-light ${
+                    isLight ? 'text-slate-800' : 'text-amber-100/90'
+                  }`}>
                     {t.quote}
                   </p>
                 </div>
@@ -508,22 +548,28 @@ export default function HomePage() {
               Every alumnus, faculty mentor, and student who ever stroked an oar or held a Mashaal torch is invited to inscribe their story in the permanent records.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/legacy" className="w-full sm:w-auto">
-                <Button variant="primary" size="lg" className="w-full">
-                  Explore Logbook of Legends
-                </Button>
-              </Link>
-              <Link to="/memories" className="w-full sm:w-auto">
-                <Button variant="secondary" size="lg" className="w-full">
-                  Submit Alumni Story
-                </Button>
-              </Link>
-              <Link to="/passes" className="w-full sm:w-auto">
-                <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
-                  <Flame size={15} />
-                  <span>Get VIP / Spectator Pass</span>
-                </Button>
-              </Link>
+              {isTabVisible('/legacy') && (
+                <Link to="/legacy" className="w-full sm:w-auto">
+                  <Button variant="primary" size="lg" className="w-full">
+                    Explore Logbook of Legends
+                  </Button>
+                </Link>
+              )}
+              {isTabVisible('/memories') && (
+                <Link to="/memories" className="w-full sm:w-auto">
+                  <Button variant="secondary" size="lg" className="w-full">
+                    Submit Alumni Story
+                  </Button>
+                </Link>
+              )}
+              {isTabVisible('/passes') && (
+                <Link to="/passes" className="w-full sm:w-auto">
+                  <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
+                    <Flame size={15} />
+                    <span>Get VIP / Spectator Pass</span>
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
         </div>

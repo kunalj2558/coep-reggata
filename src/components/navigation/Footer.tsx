@@ -41,9 +41,17 @@ export default function Footer() {
   const { isTabVisible } = useSiteConfig();
 
   return (
-    <footer className="border-t border-river-mist/50 bg-river-abyss">
+    <footer className="relative overflow-hidden border-t border-molten-gold/20 bg-river-abyss">
+      {/* Subtle oversized editorial watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-cinzel text-[90px] sm:text-[150px] lg:text-[210px] font-black tracking-[0.08em] text-molten-gold/[0.04] leading-none"
+      >
+        REGATTA 99
+      </div>
+
       {/* Upper section */}
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-8">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-5">

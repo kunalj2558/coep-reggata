@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Shield, Mail, Instagram, Linkedin, Search, Users, ExternalLink, Award, Code2 } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
+import TiltCard from '@/components/ui/TiltCard';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { COMMITTEE_MEMBERS } from '@/data/regattaData';
 
@@ -509,9 +510,11 @@ export default function TeamPage() {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: (i % 6) * 0.04 }}
-                whileHover={{ y: -6 }}
-                className="card-prestige group relative flex flex-col justify-between rounded-3xl border border-molten-gold/25 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-6 shadow-xl transition-all hover:border-molten-gold/60 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
               >
+                <TiltCard
+                  maxTilt={4.5}
+                  className="card-prestige group relative flex h-full flex-col justify-between rounded-3xl border border-molten-gold/25 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-6 shadow-xl transition-all hover:border-molten-gold/60 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
+                >
                 <div>
                   {/* Big Impressive Portrait Frame */}
                   <div className="relative h-72 sm:h-80 w-full overflow-hidden rounded-2xl mb-5 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
@@ -622,6 +625,7 @@ export default function TeamPage() {
                     <span className="text-[10px] font-mono text-steel-dim">Committee Head</span>
                   )}
                 </div>
+                </TiltCard>
               </motion.div>
             );
           })}

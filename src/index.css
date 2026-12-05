@@ -5,49 +5,49 @@
    ========================================= */
 
 :root, html.dark {
-  --bg-obsidian: #060709;
-  --bg-river-abyss: #0D0E12;
-  --bg-river-deep: #111318;
-  --bg-river-surface: #1A1C23;
-  --bg-river-mist: #252830;
+  --bg-obsidian: #07090E;
+  --bg-river-abyss: #0D131F;
+  --bg-river-deep: #111927;
+  --bg-river-surface: #162032;
+  --bg-river-mist: #24324A;
 
   --color-molten-gold: #D4AF37;
-  --color-champagne: #F0D98A;
-  --color-gold-dim: #A38B2A;
-  --color-mashaal-ember: #FF4500;
+  --color-champagne: #F3E2A3;
+  --color-gold-dim: #A68623;
+  --color-mashaal-ember: #FF5722;
   --color-deep-crimson: #DC2626;
-  --color-ember-glow: #FF6B35;
+  --color-ember-glow: #FF7849;
 
   --text-steel: #94A3B8;
-  --text-steel-light: #CBD5E1;
+  --text-steel-light: #F1F5F9;
   --text-steel-dim: #64748B;
-  --text-body-color: #e2e8f0;
+  --text-body-color: #E2E8F0;
 
   --color-water-cyan: #38BDF8;
-  --color-water-deep: #0EA5E9;
+  --color-water-deep: #0284C7;
 }
 
 html.light {
-  --bg-obsidian: #faf8f5;
-  --bg-river-abyss: #f2ece0;
-  --bg-river-deep: #e8dfce;
-  --bg-river-surface: #ffffff;
-  --bg-river-mist: #d0c5b0;
+  --bg-obsidian: #FAF7F0;
+  --bg-river-abyss: #F1EAE0;
+  --bg-river-deep: #E7DEC9;
+  --bg-river-surface: #FFFFFF;
+  --bg-river-mist: #D5C8B0;
 
-  --color-molten-gold: #b38118;
-  --color-champagne: #7d5706;
-  --color-gold-dim: #664604;
-  --color-mashaal-ember: #e63900;
-  --color-deep-crimson: #b91c1c;
-  --color-ember-glow: #d94e18;
+  --color-molten-gold: #A67512;
+  --color-champagne: #6E4B07;
+  --color-gold-dim: #573B05;
+  --color-mashaal-ember: #D9480F;
+  --color-deep-crimson: #B91C1C;
+  --color-ember-glow: #EA580C;
 
-  --text-steel: #475569;
-  --text-steel-light: #0f172a;
-  --text-steel-dim: #64748b;
-  --text-body-color: #1e293b;
+  --text-steel: #334155;
+  --text-steel-light: #0B132B;
+  --text-steel-dim: #64748B;
+  --text-body-color: #1E293B;
 
-  --color-water-cyan: #0284c7;
-  --color-water-deep: #0369a1;
+  --color-water-cyan: #0284C7;
+  --color-water-deep: #0369A1;
 }
 
 @theme {
@@ -185,27 +185,56 @@ html.light .bg-\[\#0d1624\] {
    ========================================= */
 
 .card-prestige {
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  background: linear-gradient(135deg, rgba(13, 14, 18, 0.85) 0%, rgba(26, 28, 35, 0.65) 100%);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 217, 138, 0.15);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78) 0%, rgba(13, 19, 31, 0.68) 100%);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 226, 163, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .card-prestige:hover {
-  border-color: rgba(212, 175, 55, 0.5);
-  box-shadow: 0 16px 40px -10px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(240, 217, 138, 0.3);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 20px 45px -12px rgba(212, 175, 55, 0.16), inset 0 1px 0 rgba(243, 226, 163, 0.28);
 }
 
 html.light .card-prestige {
-  border: 1px solid rgba(179, 129, 24, 0.28);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 240, 230, 0.88) 100%);
-  box-shadow: 0 10px 30px -10px rgba(179, 129, 24, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(166, 117, 18, 0.22);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 242, 232, 0.86) 100%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px -12px rgba(11, 19, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 html.light .card-prestige:hover {
-  border-color: rgba(179, 129, 24, 0.6);
-  box-shadow: 0 16px 40px -10px rgba(179, 129, 24, 0.2);
+  border-color: rgba(166, 117, 18, 0.5);
+  box-shadow: 0 20px 44px -12px rgba(166, 117, 18, 0.16), 0 8px 20px -8px rgba(2, 132, 199, 0.08);
+}
+
+/* =========================================
+   EDITORIAL GRAIN & KINETIC MARQUEE
+   ========================================= */
+
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 .text-gold-foil {

@@ -50,13 +50,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? 'bg-river-abyss/95 backdrop-blur-md shadow-[0_1px_0_rgba(212,175,55,0.15)] py-2.5'
-          : 'bg-transparent py-3 sm:py-5'
+      className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 ${
+        scrolled ? 'px-3 sm:px-6 pt-2.5' : 'py-3 sm:py-5'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <nav
+        className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+          scrolled
+            ? 'max-w-6xl rounded-2xl border border-molten-gold/25 bg-river-surface/85 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_12px_36px_-10px_rgba(11,19,43,0.18)]'
+            : 'max-w-7xl px-4 sm:px-6 lg:px-8'
+        }`}
+      >
         {/* Heritage Crest & Logo */}
         <Link
           to="/"

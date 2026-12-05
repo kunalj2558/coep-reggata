@@ -82,10 +82,11 @@ export default function LegacyPage() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentChapter.id}
-                initial={{ opacity: 0, x: 25 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -25 }}
-                transition={{ duration: 0.35 }}
+                style={{ perspective: 1200, transformOrigin: 'left center' }}
+                initial={{ opacity: 0, rotateY: -12, x: 30 }}
+                animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                exit={{ opacity: 0, rotateY: 12, x: -30 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-4 sm:space-y-6"
               >
                 {/* Chapter Meta */}
