@@ -8,24 +8,49 @@ import { useTheme } from '@/context/ThemeContext';
 // Dark theme: Luminous moonlit silver-white (#ffffff)
 function WaterSurface({ isLight }: { isLight: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const [waterTex, setWaterTex] = useState<THREE.Texture | null>(null);
+
+  useEffect(() => {
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      '/textures/mula-water.avif',
+      (tex) => {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(6, 4);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        setWaterTex(tex);
+      },
+      undefined,
+      () => {
+        // Fallback to procedural material if texture fails
+      }
+    );
+  }, []);
 
   // Create geometry with subdivisions for dynamic wave distortion
   const geometry = useMemo(() => new THREE.PlaneGeometry(60, 40, 64, 48), []);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     if (!meshRef.current) return;
     const t = clock.getElapsedTime() * 0.85;
     const position = geometry.attributes.position;
     if (!position) return;
 
+    // Real-time flowing river ripple texture
+    if (waterTex) {
+      waterTex.offset.x = (waterTex.offset.x + delta * 0.045) % 1;
+      waterTex.offset.y = Math.sin(t * 0.3) * 0.04;
+    }
+
     for (let i = 0; i < position.count; i++) {
       const u = position.getX(i);
       const v = position.getY(i);
-      // Sinusoidal river ripples creating the natural undulating water level
+      // Sinusoidal river ripples creating natural undulating water waves
       const z =
-        Math.sin(u * 0.32 + t) * 0.28 +
-        Math.cos(v * 0.42 + t * 0.72) * 0.22 +
-        Math.sin((u + v) * 0.2 + t * 0.5) * 0.14;
+        Math.sin(u * 0.32 + t) * 0.24 +
+        Math.cos(v * 0.42 + t * 0.72) * 0.18 +
+        Math.sin((u + v) * 0.2 + t * 0.5) * 0.12;
       position.setZ(i, z);
     }
     position.needsUpdate = true;
@@ -39,11 +64,15 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
       position={[0, -4.3, -4]}
     >
       <meshStandardMaterial
-        color={isLight ? '#0284c7' : '#cbd5e1'}
-        emissive={isLight ? '#0369a1' : '#94a3b8'}
-        emissiveIntensity={isLight ? 0.35 : 0.22}
-        roughness={isLight ? 0.2 : 0.25}
-        metalness={isLight ? 0.6 : 0.05}
+        key={waterTex ? 'textured' : 'plain'}
+        map={waterTex || undefined}
+        bumpMap={waterTex || undefined}
+        bumpScale={waterTex ? 0.09 : 0}
+        color={waterTex ? (isLight ? '#e0f2fe' : '#64748b') : isLight ? '#0284c7' : '#cbd5e1'}
+        emissive={isLight ? '#0369a1' : '#1e293b'}
+        emissiveIntensity={waterTex ? (isLight ? 0.15 : 0.2) : isLight ? 0.35 : 0.22}
+        roughness={isLight ? 0.18 : 0.24}
+        metalness={isLight ? 0.45 : 0.25}
         flatShading={false}
       />
     </mesh>
@@ -113,12 +142,12 @@ function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
     const x = ((t * 2.2) % 45) - 22;
     groupRef.current.position.x = x;
     // Gentle bobbing on waves
-    groupRef.current.position.y = -2.65 + Math.sin(t * 2.5) * 0.08;
+    groupRef.current.position.y = -3.35 + Math.sin(t * 2.5) * 0.08;
     groupRef.current.rotation.z = Math.sin(t * 2.5) * 0.02;
   });
 
   return (
-    <group ref={groupRef} position={[-15, -2.65, -6]}>
+    <group ref={groupRef} position={[-15, -3.35, -6]}>
       {/* Sleek Racing Scull Hull */}
       <mesh rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.15, 0.22, 5.5, 16]} />
@@ -190,7 +219,7 @@ function FloatingRiverDiyas({ isLight }: { isLight: boolean }) {
       const d = diyas[i];
       if (d) {
         child.position.x = ((d.baseX + t * d.speed + 22) % 44) - 22;
-        child.position.y = -2.75 + Math.sin(t * 2 + d.phase) * 0.05;
+        child.position.y = -3.45 + Math.sin(t * 2 + d.phase) * 0.05;
       }
     });
   });
@@ -198,7 +227,7 @@ function FloatingRiverDiyas({ isLight }: { isLight: boolean }) {
   return (
     <group ref={groupRef}>
       {diyas.map((d, i) => (
-        <group key={i} position={[d.baseX, -2.75, d.baseZ]}>
+        <group key={i} position={[d.baseX, -3.45, d.baseZ]}>
           {/* Clay Diya Base */}
           <mesh>
             <cylinderGeometry args={[0.1, 0.05, 0.05, 8]} />
