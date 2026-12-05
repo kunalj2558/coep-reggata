@@ -199,13 +199,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     () => ({
       uTime: { value: 0 },
       uIsLight: { value: isLight ? 1.0 : 0.0 },
-      uDeepColor: { value: new THREE.Color(isLight ? '#075985' : '#071426') },
-      uMidColor: { value: new THREE.Color(isLight ? '#0284c7' : '#0f3460') },
-      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#38bdf8' : '#2563eb') },
-      uReflectColor: { value: new THREE.Color(isLight ? '#bae6fd' : '#38bdf8') },
+      uDeepColor: { value: new THREE.Color(isLight ? '#162c36' : '#081018') },
+      uMidColor: { value: new THREE.Color(isLight ? '#244752' : '#112230') },
+      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#3f7078' : '#1f3b4d') },
+      uReflectColor: { value: new THREE.Color(isLight ? '#cbd5e1' : '#475569') },
       uSkyColor: { value: new THREE.Color(isLight ? '#FAF6EE' : '#0B0E14') },
-      uSunColor: { value: new THREE.Color(isLight ? '#fff7e6' : '#e2e8f0') },
-      uFoamColor: { value: new THREE.Color(isLight ? '#f0f9ff' : '#cbd5e1') },
+      uSunColor: { value: new THREE.Color(isLight ? '#fff8eb' : '#e2e8f0') },
+      uFoamColor: { value: new THREE.Color(isLight ? '#f1f5f9' : '#94a3b8') },
       uSunDir: { value: new THREE.Vector3(0.22, 0.48, -0.85).normalize() },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -216,13 +216,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     const mat = materialRef.current;
     if (!mat) return;
     mat.uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
-    mat.uniforms.uDeepColor.value.set(isLight ? '#075985' : '#071426');
-    mat.uniforms.uMidColor.value.set(isLight ? '#0284c7' : '#0f3460');
-    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#38bdf8' : '#2563eb');
-    mat.uniforms.uReflectColor.value.set(isLight ? '#bae6fd' : '#38bdf8');
+    mat.uniforms.uDeepColor.value.set(isLight ? '#162c36' : '#081018');
+    mat.uniforms.uMidColor.value.set(isLight ? '#244752' : '#112230');
+    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#3f7078' : '#1f3b4d');
+    mat.uniforms.uReflectColor.value.set(isLight ? '#cbd5e1' : '#475569');
     mat.uniforms.uSkyColor.value.set(isLight ? '#FAF6EE' : '#0B0E14');
-    mat.uniforms.uSunColor.value.set(isLight ? '#fff7e6' : '#e2e8f0');
-    mat.uniforms.uFoamColor.value.set(isLight ? '#f0f9ff' : '#cbd5e1');
+    mat.uniforms.uSunColor.value.set(isLight ? '#fff8eb' : '#e2e8f0');
+    mat.uniforms.uFoamColor.value.set(isLight ? '#f1f5f9' : '#94a3b8');
   }, [isLight]);
 
   useFrame(({ clock }) => {
@@ -324,27 +324,64 @@ function FloatingEmbers({ count = 60, isLight }: { count?: number; isLight: bool
   );
 }
 
-// Crisp COEP Boat Club hull nameplate texture
+// High-contrast COEP hull nameplate texture
 function useCoepHullTagTexture() {
   return useMemo(() => {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
+    canvas.width = 1024;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      // Rich heritage oxblood & brass hull plaque
+      ctx.fillStyle = '#6E1D26';
+      ctx.fillRect(0, 0, 1024, 256);
+      ctx.strokeStyle = '#D4AF37';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 1004, 236);
+
+      // Bold COEP lettering + Boat Club subtitle
+      ctx.fillStyle = '#FAF6EE';
+      ctx.font = 'bold 126px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('COEP', 512, 108);
+
+      ctx.fillStyle = '#F3E2A3';
+      ctx.font = 'bold 38px Georgia, serif';
+      ctx.fillText('BOAT CLUB • 99TH REGATTA', 512, 198);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+}
+
+// Soft feathered water wake texture (replaces solid white polygon cone)
+function useWakeTrailTexture() {
+  return useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
     canvas.height = 128;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      // Deep oxblood / heritage plaque background with brass border
-      ctx.fillStyle = '#6E1D26';
-      ctx.fillRect(0, 0, 512, 128);
-      ctx.strokeStyle = '#C9A050';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(6, 6, 500, 116);
+      ctx.clearRect(0, 0, 256, 128);
+      // Soft V-shaped rippling wake fading smoothly to transparent
+      const grad = ctx.createLinearGradient(256, 64, 0, 64);
+      grad.addColorStop(0, 'rgba(241, 245, 249, 0.45)');
+      grad.addColorStop(0.45, 'rgba(226, 232, 240, 0.18)');
+      grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
+      ctx.fillStyle = grad;
 
-      // COEP BOAT CLUB typography
-      ctx.fillStyle = '#FAF6EE';
-      ctx.font = 'bold 54px Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('COEP • 99', 256, 66);
+      ctx.beginPath();
+      ctx.moveTo(256, 60);
+      ctx.lineTo(0, 14);
+      ctx.lineTo(0, 32);
+      ctx.lineTo(256, 64);
+      ctx.lineTo(0, 96);
+      ctx.lineTo(0, 114);
+      ctx.lineTo(256, 68);
+      ctx.closePath();
+      ctx.fill();
     }
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -502,98 +539,100 @@ function ArticulatedRower({
 function RowingBoatSilhouette({ isLight }: { isLight: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const coepTagTex = useCoepHullTagTexture();
+  const wakeTex = useWakeTrailTexture();
 
   // Sculpted tapered racing shell hull using LatheGeometry
   const hullGeometry = useMemo(() => {
     const pts: THREE.Vector2[] = [];
-    const halfLen = 4.1;
-    const segments = 28;
+    const halfLen = 4.25;
+    const segments = 32;
     for (let i = 0; i <= segments; i++) {
       const t = i / segments; // 0 (stern) -> 1 (bow)
       const y = (t - 0.5) * 2 * halfLen;
-      const radius = Math.sin(Math.pow(t, 0.9) * Math.PI) * 0.25;
+      const radius = Math.sin(Math.pow(t, 0.9) * Math.PI) * 0.27;
       pts.push(new THREE.Vector2(Math.max(0.005, radius), y));
     }
-    return new THREE.LatheGeometry(pts, 22);
+    return new THREE.LatheGeometry(pts, 24);
   }, []);
 
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
     const t = clock.getElapsedTime();
-    // Smooth, realistic racing pace aligned with wave direction (+x)
-    const x = ((t * 0.95) % 36) - 18;
+    // Calm, steady rowing pace aligned with wave direction (+x)
+    const x = ((t * 0.9) % 34) - 17;
     groupRef.current.position.x = x;
 
-    // Sample primary Gerstner wave height & slope at boat position so boat rides the waves
+    // Sample primary Gerstner wave height & slope at boat position so hull sits in the water
     const wavePhase = (6.28318 / 9.5) * x - 1.35 * (t * 0.42);
-    const waveY = Math.sin(wavePhase) * 0.11 + Math.sin(wavePhase * 1.7 + 1.1) * 0.05;
-    const wavePitch = Math.cos(wavePhase) * 0.032;
+    const waveY = Math.sin(wavePhase) * 0.09 + Math.sin(wavePhase * 1.7 + 1.1) * 0.04;
+    const wavePitch = Math.cos(wavePhase) * 0.028;
 
-    groupRef.current.position.y = -3.35 + waveY;
+    groupRef.current.position.y = -4.02 + waveY;
     groupRef.current.rotation.z = wavePitch;
-    groupRef.current.rotation.x = 0.15 + Math.sin(t * 0.8) * 0.015;
+    groupRef.current.rotation.x = 0.16 + Math.sin(t * 0.8) * 0.012;
   });
 
   return (
-    <group ref={groupRef} position={[-14, -3.35, -5.6]} rotation={[0.15, 0, 0]} scale={[0.92, 0.92, 0.92]}>
+    <group ref={groupRef} position={[-13, -4.02, -4.6]} rotation={[0.16, 0, 0]} scale={[1.18, 1.18, 1.18]}>
       {/* Sculpted Tapered Mahogany / Carbon Racing Shell Hull */}
-      <mesh geometry={hullGeometry} rotation={[0, 0, -Math.PI / 2]} scale={[0.68, 1, 1.08]}>
+      <mesh geometry={hullGeometry} rotation={[0, 0, -Math.PI / 2]} scale={[0.72, 1, 1.12]}>
         <meshStandardMaterial
-          color={isLight ? '#4A2511' : '#1E1B18'}
-          roughness={0.28}
+          color={isLight ? '#4A2210' : '#1E1B18'}
+          roughness={0.26}
           metalness={0.22}
         />
       </mesh>
 
       {/* Open Cockpit Well & Teak Gunwale Rails */}
-      <mesh position={[0, 0.145, 0]}>
-        <boxGeometry args={[3.5, 0.035, 0.28]} />
-        <meshStandardMaterial color="#111827" roughness={0.8} />
+      <mesh position={[0, 0.155, 0]}>
+        <boxGeometry args={[3.6, 0.035, 0.3]} />
+        <meshStandardMaterial color="#111827" roughness={0.85} />
       </mesh>
-      <mesh position={[0, 0.16, 0.15]}>
-        <boxGeometry args={[3.55, 0.03, 0.03]} />
+      <mesh position={[0, 0.175, 0.16]}>
+        <boxGeometry args={[3.65, 0.032, 0.032]} />
         <meshStandardMaterial color="#92400E" roughness={0.35} />
       </mesh>
-      <mesh position={[0, 0.16, -0.15]}>
-        <boxGeometry args={[3.55, 0.03, 0.03]} />
+      <mesh position={[0, 0.175, -0.16]}>
+        <boxGeometry args={[3.65, 0.032, 0.032]} />
         <meshStandardMaterial color="#92400E" roughness={0.35} />
       </mesh>
 
-      {/* Brass Waterline Pinstripe */}
-      <mesh position={[0, 0.05, 0]}>
-        <boxGeometry args={[6.2, 0.022, 0.44]} />
-        <meshStandardMaterial color="#C9A050" metalness={0.85} roughness={0.25} />
+      {/* Cream & Brass Waterline Pinstripe */}
+      <mesh position={[0, 0.075, 0]}>
+        <boxGeometry args={[6.8, 0.026, 0.48]} />
+        <meshStandardMaterial color="#D4AF37" metalness={0.8} roughness={0.25} />
       </mesh>
 
-      {/* COEP • 99 Hull Nameplate Tags (Port & Starboard Bow) */}
-      <mesh position={[1.45, 0.06, 0.245]}>
-        <planeGeometry args={[1.05, 0.24]} />
-        <meshStandardMaterial map={coepTagTex} roughness={0.35} />
+      {/* Large Prominent COEP • BOAT CLUB Hull Tags (Port & Starboard) */}
+      <mesh position={[1.55, 0.08, 0.27]}>
+        <planeGeometry args={[2.15, 0.42]} />
+        <meshStandardMaterial map={coepTagTex} roughness={0.32} />
       </mesh>
-      <mesh position={[1.45, 0.06, -0.245]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[1.05, 0.24]} />
-        <meshStandardMaterial map={coepTagTex} roughness={0.35} />
+      <mesh position={[1.55, 0.08, -0.27]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[2.15, 0.42]} />
+        <meshStandardMaterial map={coepTagTex} roughness={0.32} />
       </mesh>
 
-      {/* Bow Ball (Safety Tip) */}
-      <mesh position={[4.12, 0.02, 0]}>
-        <sphereGeometry args={[0.055, 10, 10]} />
+      {/* Bow Ball (White Safety Tip) */}
+      <mesh position={[4.28, 0.02, 0]}>
+        <sphereGeometry args={[0.06, 10, 10]} />
         <meshStandardMaterial color="#FAF6EE" roughness={0.3} />
       </mesh>
 
       {/* Stern Fin / Skeg */}
-      <mesh position={[-3.3, -0.17, 0]}>
-        <boxGeometry args={[0.38, 0.2, 0.02]} />
+      <mesh position={[-3.45, -0.18, 0]}>
+        <boxGeometry args={[0.4, 0.22, 0.02]} />
         <meshStandardMaterial color="#C9A050" metalness={0.7} roughness={0.3} />
       </mesh>
 
-      {/* Subtle Water Wake Trail behind Stern */}
-      <mesh position={[-5.1, -0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <coneGeometry args={[0.36, 2.4, 4]} />
+      {/* Feathered Semi-Transparent Water Wake Trail behind Stern */}
+      <mesh position={[-5.45, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[3.1, 1.1]} />
         <meshBasicMaterial
-          color="#FAF6EE"
+          map={wakeTex}
           transparent
-          opacity={isLight ? 0.22 : 0.14}
+          depthWrite={false}
+          opacity={isLight ? 0.65 : 0.42}
         />
       </mesh>
 
@@ -689,7 +728,7 @@ function InteractiveTorchReflection({ isLight }: { isLight: boolean }) {
       position={[0, -2.5, 3]}
       intensity={isLight ? 2.8 : 3.4}
       distance={18}
-      color={isLight ? '#38bdf8' : '#F0D98A'}
+      color={isLight ? '#fef3c7' : '#F0D98A'}
     />
   );
 }
@@ -759,8 +798,8 @@ export default function MulaRiverCanvas() {
       <div
         className={`absolute bottom-0 left-0 right-0 h-[24%] transition-colors duration-500 pointer-events-none ${
           isLight
-            ? 'bg-gradient-to-t from-[#0284c7] via-[#0284c7]/65 to-transparent'
-            : 'bg-gradient-to-t from-[#cbd5e1]/80 via-[#cbd5e1]/40 to-transparent'
+            ? 'bg-gradient-to-t from-[#162c36] via-[#244752]/65 to-transparent'
+            : 'bg-gradient-to-t from-[#081018]/90 via-[#112230]/45 to-transparent'
         }`}
       />
 
@@ -786,9 +825,9 @@ export default function MulaRiverCanvas() {
         />
         <pointLight
           position={[0, -1, 0]}
-          intensity={isLight ? 2.2 : 1.6}
+          intensity={isLight ? 2.0 : 1.6}
           distance={15}
-          color={isLight ? '#38bdf8' : '#ffffff'}
+          color={isLight ? '#f8fafc' : '#ffffff'}
         />
         <fog
           attach="fog"
