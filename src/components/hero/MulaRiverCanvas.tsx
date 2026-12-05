@@ -3,77 +3,244 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useTheme } from '@/context/ThemeContext';
 
-// Procedural animated river surface
-// Light theme: Rich deep river blue (#0284c7 / #0369a1)
-// Dark theme: Luminous moonlit silver-white (#ffffff)
+// Physically-inspired Gerstner + per-pixel capillary ripple water shader
+const WATER_VERTEX_SHADER = /* glsl */ `
+  uniform float uTime;
+
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying float vWaveHeight;
+  varying vec2 vUv;
+
+  vec3 gerstnerWave(
+    vec2 pos,
+    vec2 dir,
+    float steepness,
+    float wavelength,
+    float speedMul,
+    float time,
+    inout vec3 tangent,
+    inout vec3 binormal
+  ) {
+    float k = 6.28318530718 / wavelength;
+    float c = sqrt(9.81 / k) * speedMul;
+    vec2 d = normalize(dir);
+    float f = k * (dot(d, pos) - c * time);
+    float a = steepness / k;
+
+    float cosF = cos(f);
+    float sinF = sin(f);
+
+    tangent += vec3(
+      -d.x * d.x * (steepness * sinF),
+      -d.x * d.y * (steepness * sinF),
+      d.x * (steepness * cosF)
+    );
+    binormal += vec3(
+      -d.x * d.y * (steepness * sinF),
+      -d.y * d.y * (steepness * sinF),
+      d.y * (steepness * cosF)
+    );
+
+    return vec3(
+      d.x * (a * cosF),
+      d.y * (a * cosF),
+      a * sinF
+    );
+  }
+
+  void main() {
+    vUv = uv;
+    vec3 p = position;
+    vec2 xy = p.xy;
+
+    vec3 tangent = vec3(1.0, 0.0, 0.0);
+    vec3 binormal = vec3(0.0, 1.0, 0.0);
+    vec3 disp = vec3(0.0);
+
+    // 5 multi-directional Gerstner wave trains for realistic trochoidal crests & troughs
+    disp += gerstnerWave(xy, vec2(0.92, 0.38),  0.20, 12.5, 0.65, uTime, tangent, binormal);
+    disp += gerstnerWave(xy, vec2(0.75, -0.66), 0.17,  7.4, 0.72, uTime, tangent, binormal);
+    disp += gerstnerWave(xy, vec2(0.35, 0.93),  0.14,  4.6, 0.80, uTime, tangent, binormal);
+    disp += gerstnerWave(xy, vec2(-0.58, 0.81), 0.11,  2.7, 0.88, uTime, tangent, binormal);
+    disp += gerstnerWave(xy, vec2(0.98, -0.18), 0.08,  1.5, 0.95, uTime, tangent, binormal);
+
+    p += disp;
+    vWaveHeight = disp.z;
+
+    vec3 localNormal = normalize(cross(tangent, binormal));
+    vec4 worldPosition = modelMatrix * vec4(p, 1.0);
+    vWorldPos = worldPosition.xyz;
+    vWorldNormal = normalize(mat3(modelMatrix) * localNormal);
+
+    gl_Position = projectionMatrix * viewMatrix * worldPosition;
+  }
+`;
+
+const WATER_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uTime;
+  uniform float uIsLight;
+  uniform vec3 uDeepColor;
+  uniform vec3 uMidColor;
+  uniform vec3 uSubsurfaceColor;
+  uniform vec3 uSkyColor;
+  uniform vec3 uSunColor;
+  uniform vec3 uFoamColor;
+  uniform vec3 uSunDir;
+
+  varying vec3 vWorldPos;
+  varying vec3 vWorldNormal;
+  varying float vWaveHeight;
+  varying vec2 vUv;
+
+  // Fast 2D hash & smooth value noise for organic per-pixel capillary ripples
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float vnoise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0));
+    float d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  // Multi-octave directional capillary wave height evaluated per pixel
+  float capillaryHeight(vec2 p, float t) {
+    float h = 0.0;
+    // Rotated octaves moving at different wind speeds to eliminate repetition
+    mat2 rot1 = mat2(0.80, 0.60, -0.60, 0.80);
+    mat2 rot2 = mat2(0.45, -0.89, 0.89, 0.45);
+
+    vec2 p1 = p * 0.85 + vec2(t * 0.42, t * 0.18);
+    h += vnoise(p1) * 0.50;
+
+    vec2 p2 = (rot1 * p) * 1.95 + vec2(-t * 0.58, t * 0.34);
+    h += vnoise(p2) * 0.28;
+
+    vec2 p3 = (rot2 * p) * 4.30 + vec2(t * 0.85, -t * 0.48);
+    h += vnoise(p3) * 0.14;
+
+    vec2 p4 = (rot1 * p) * 9.20 + vec2(-t * 1.15, t * 0.72);
+    h += vnoise(p4) * 0.08;
+
+    return h;
+  }
+
+  void main() {
+    vec2 xz = vWorldPos.xz;
+    float eps = 0.045;
+
+    // Finite-difference per-pixel micro-normal from capillary wave field
+    float hC = capillaryHeight(xz, uTime);
+    float hX = capillaryHeight(xz + vec2(eps, 0.0), uTime);
+    float hZ = capillaryHeight(xz + vec2(0.0, eps), uTime);
+    vec2 grad = vec2(hX - hC, hZ - hC) / eps;
+
+    // Distance-attenuated ripple strength to avoid horizon aliasing
+    float dist = length(cameraPosition - vWorldPos);
+    float rippleStrength = mix(0.24, 0.07, clamp(dist / 28.0, 0.0, 1.0));
+
+    vec3 N = normalize(vWorldNormal + vec3(-grad.x * rippleStrength, 0.0, -grad.y * rippleStrength));
+    vec3 V = normalize(cameraPosition - vWorldPos);
+    vec3 L = normalize(uSunDir);
+
+    // Schlick Fresnel reflectance
+    float NdotV = max(dot(N, V), 0.0);
+    float fresnel = 0.03 + 0.97 * pow(1.0 - NdotV, 4.5);
+
+    // Wave trough-to-crest base color + subsurface light scattering through wave peaks
+    float crestFactor = smoothstep(-0.32, 0.48, vWaveHeight + (hC - 0.5) * 0.25);
+    vec3 waterBody = mix(uDeepColor, uMidColor, crestFactor);
+
+    float sss = pow(clamp(dot(V, -L) * 0.5 + 0.5, 0.0, 1.0), 2.5) * smoothstep(-0.05, 0.55, vWaveHeight);
+    waterBody = mix(waterBody, uSubsurfaceColor, clamp(sss * 0.65, 0.0, 0.72));
+
+    // Sky / horizon reflection blended by Fresnel
+    vec3 col = mix(waterBody, uSkyColor, fresnel * (uIsLight > 0.5 ? 0.82 : 0.68));
+
+    // Dual-lobe specular highlights (sharp sun/moon glints + broad surface sheen)
+    vec3 H = normalize(L + V);
+    float NdotH = max(dot(N, H), 0.0);
+    float specSharp = pow(NdotH, 210.0) * (uIsLight > 0.5 ? 1.35 : 1.15);
+    float specBroad = pow(NdotH, 26.0) * (uIsLight > 0.5 ? 0.24 : 0.20);
+    col += uSunColor * (specSharp + specBroad);
+
+    // Subtle organic whitecap / crest foam on steepest peaks
+    float foamNoise = vnoise(xz * 3.8 + vec2(uTime * 0.5, -uTime * 0.35));
+    float foamMask = smoothstep(0.32, 0.68, vWaveHeight + (hC - 0.5) * 0.35) * smoothstep(0.48, 0.82, foamNoise);
+    col = mix(col, uFoamColor, foamMask * (uIsLight > 0.5 ? 0.36 : 0.28));
+
+    // Atmospheric distance fog + smooth horizon edge fade
+    float fogFactor = smoothstep(11.0, 32.0, dist);
+    col = mix(col, uSkyColor, fogFactor * 0.88);
+
+    float edgeAlpha = smoothstep(0.99, 0.72, vUv.y);
+    gl_FragColor = vec4(col, edgeAlpha);
+  }
+`;
+
+// Procedural animated river surface using Gerstner + per-pixel capillary wave shaders
+// Light theme: Rich Mula River cerulean & sunlit subsurface teal
+// Dark theme: Moonlit midnight indigo & silver-blue specular glints
 function WaterSurface({ isLight }: { isLight: boolean }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const [waterTex, setWaterTex] = useState<THREE.Texture | null>(null);
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
+
+  const geometry = useMemo(() => new THREE.PlaneGeometry(72, 52, 180, 130), []);
+
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uIsLight: { value: isLight ? 1.0 : 0.0 },
+      uDeepColor: { value: new THREE.Color(isLight ? '#083354' : '#060c18') },
+      uMidColor: { value: new THREE.Color(isLight ? '#0c5b8a' : '#132945') },
+      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#1888ad' : '#2a567d') },
+      uSkyColor: { value: new THREE.Color(isLight ? '#FAF6EE' : '#0B0E14') },
+      uSunColor: { value: new THREE.Color(isLight ? '#fff7e6' : '#e2e8f0') },
+      uFoamColor: { value: new THREE.Color(isLight ? '#f0f9ff' : '#cbd5e1') },
+      uSunDir: { value: new THREE.Vector3(0.22, 0.48, -0.85).normalize() },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   useEffect(() => {
-    const loader = new THREE.TextureLoader();
-    loader.load(
-      '/textures/mula-water.avif',
-      (tex) => {
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(6, 4);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        setWaterTex(tex);
-      },
-      undefined,
-      () => {
-        // Fallback to procedural material if texture fails
-      }
-    );
-  }, []);
+    const mat = materialRef.current;
+    if (!mat) return;
+    mat.uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
+    mat.uniforms.uDeepColor.value.set(isLight ? '#083354' : '#060c18');
+    mat.uniforms.uMidColor.value.set(isLight ? '#0c5b8a' : '#132945');
+    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#1888ad' : '#2a567d');
+    mat.uniforms.uSkyColor.value.set(isLight ? '#FAF6EE' : '#0B0E14');
+    mat.uniforms.uSunColor.value.set(isLight ? '#fff7e6' : '#e2e8f0');
+    mat.uniforms.uFoamColor.value.set(isLight ? '#f0f9ff' : '#cbd5e1');
+  }, [isLight]);
 
-  // Create geometry with subdivisions for dynamic wave distortion
-  const geometry = useMemo(() => new THREE.PlaneGeometry(60, 40, 64, 48), []);
-
-  useFrame(({ clock }, delta) => {
-    if (!meshRef.current) return;
-    const t = clock.getElapsedTime() * 0.85;
-    const position = geometry.attributes.position;
-    if (!position) return;
-
-    // Real-time flowing river ripple texture
-    if (waterTex) {
-      waterTex.offset.x = (waterTex.offset.x + delta * 0.045) % 1;
-      waterTex.offset.y = Math.sin(t * 0.3) * 0.04;
+  useFrame(({ clock }) => {
+    if (materialRef.current) {
+      materialRef.current.uniforms.uTime.value = clock.getElapsedTime() * 0.9;
     }
-
-    for (let i = 0; i < position.count; i++) {
-      const u = position.getX(i);
-      const v = position.getY(i);
-      // Sinusoidal river ripples creating natural undulating water waves
-      const z =
-        Math.sin(u * 0.32 + t) * 0.24 +
-        Math.cos(v * 0.42 + t * 0.72) * 0.18 +
-        Math.sin((u + v) * 0.2 + t * 0.5) * 0.12;
-      position.setZ(i, z);
-    }
-    position.needsUpdate = true;
   });
 
   return (
     <mesh
-      ref={meshRef}
       geometry={geometry}
       rotation={[-Math.PI / 2.35, 0, 0]}
       position={[0, -4.3, -4]}
     >
-      <meshStandardMaterial
-        key={waterTex ? 'textured' : 'plain'}
-        map={waterTex || undefined}
-        bumpMap={waterTex || undefined}
-        bumpScale={waterTex ? 0.09 : 0}
-        color={waterTex ? (isLight ? '#e0f2fe' : '#64748b') : isLight ? '#0284c7' : '#cbd5e1'}
-        emissive={isLight ? '#0369a1' : '#1e293b'}
-        emissiveIntensity={waterTex ? (isLight ? 0.15 : 0.2) : isLight ? 0.35 : 0.22}
-        roughness={isLight ? 0.18 : 0.24}
-        metalness={isLight ? 0.45 : 0.25}
-        flatShading={false}
+      <shaderMaterial
+        ref={materialRef}
+        vertexShader={WATER_VERTEX_SHADER}
+        fragmentShader={WATER_FRAGMENT_SHADER}
+        uniforms={uniforms}
+        transparent
+        depthWrite
       />
     </mesh>
   );
