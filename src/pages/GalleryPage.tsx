@@ -18,82 +18,82 @@ interface GalleryItem {
 const GALLERY_DATA: GalleryItem[] = [
   {
     id: 1,
-    title: 'The Sacred Mashaal Flame',
-    category: 'Mashaal Dance',
+    title: 'Kayak Ballet Tricolour Salute',
+    category: 'Kayak Ballet',
     edition: '98th Regatta',
-    caption: 'Synchronized fire torches carried by rowers standing on punts in pitch-black river silence.',
+    caption: 'Synchronized student kayakers raising the Indian flag amidst vibrant smoke flares on the Mula River.',
     imageUrl: '/gallery/1.jpg',
   },
   {
     id: 2,
-    title: 'Kayak Ballet Luminescence',
-    category: 'Kayak Ballet',
+    title: 'Riverfront Pyrotechnic Fountain',
+    category: 'Atmosphere & Heritage',
     edition: '98th Regatta',
-    caption: 'Neon illuminated kayaks weaving interlocking spiral choreographies across the Mula waters.',
+    caption: 'Brilliant golden spark fountains erupting from the river craft during the night regatta finale.',
     imageUrl: '/gallery/2.jpg',
   },
   {
     id: 3,
-    title: 'Racing Sculls at Dawn Mist',
-    category: 'Shell Races',
+    title: 'Nocturnal Kayak & Flare Parade',
+    category: 'Kayak Ballet',
     edition: '97th Regatta',
-    caption: 'Singles and doubles shells cutting cleanly through the early morning calm of the 500m straight track.',
+    caption: 'Illuminated boats gliding across the dark river amidst violet and amber smoke flares.',
     imageUrl: '/gallery/3.jpg',
   },
   {
     id: 4,
-    title: 'Traditional Punt Formations',
-    category: 'Punt Formations',
+    title: 'Twilight Fleet & Spark Trails',
+    category: 'Arrow Formation',
     edition: '98th Regatta',
-    caption: 'Three-tiered acrobatic human pyramid balanced on wooden river punts locked gunwale-to-gunwale.',
+    caption: 'LED-lit boats slicing across the Mula waters with blazing spark trails and glowing reflections.',
     imageUrl: '/gallery/4.jpg',
   },
   {
     id: 5,
-    title: 'Arrow Formation Spectacle',
-    category: 'Arrow Formation',
+    title: 'Blazing Mashaal Fire Crown',
+    category: 'Mashaal Dance',
     edition: '98th Regatta',
-    caption: 'Sleek rowing craft forming the iconic illuminated arrowhead piercing through the dusk river.',
+    caption: 'A towering geometric fire structure burning brightly over the dark river waters.',
     imageUrl: '/gallery/5.jpg',
   },
   {
     id: 6,
-    title: 'Mula Riverbank Spectators',
-    category: 'Atmosphere & Heritage',
+    title: 'Multi-Oar Racing Sprint Heats',
+    category: 'Shell Races',
     edition: '98th Regatta',
-    caption: 'Over 12,000 spectators and alumni packing the riverbanks and Sangam Bridge under festive illumination.',
+    caption: 'Competitive fours and doubles shells racing down the Mula River 500m course.',
     imageUrl: '/gallery/6.jpg',
   },
   {
     id: 7,
-    title: 'Mashaal Geometry in the Dark',
-    category: 'Mashaal Dance',
+    title: 'Illuminated Night Punt Formation',
+    category: 'Punt Formations',
     edition: '97th Regatta',
-    caption: 'Blazing circular fire patterns spun in absolute rhythm by disciplined stroke rowers.',
+    caption: 'Flat-bottomed punts linked in glowing geometric lines across the calm night basin.',
     imageUrl: '/gallery/7.jpg',
   },
   {
     id: 8,
-    title: 'Precision Blade Feathering',
-    category: 'Shell Races',
+    title: 'COEP Illuminated Torch Crest',
+    category: 'Atmosphere & Heritage',
     edition: '98th Regatta',
-    caption: 'Coxed Four oars slicing through the water with millisecond stroke synchronicity.',
+    caption: 'Glowing COEP lettering reflecting across the still Mula River during the evening showcase.',
     imageUrl: '/gallery/8.jpg',
   },
   {
     id: 9,
-    title: 'Kayak Slalom Pyrotechnics',
-    category: 'Kayak Ballet',
+    title: 'Sangam Bridge River Sprints',
+    category: 'Shell Races',
     edition: '98th Regatta',
-    caption: 'Colorful LED-rigged kayaks carving sharp reverse turns against rising water sprays.',
+    caption: 'Rowing shells and kayaks gliding beneath the historic Sangam Bridge piers at dusk.',
     imageUrl: '/gallery/9.jpg',
   },
   {
     id: 10,
-    title: 'Tower of Courage Punt Stunt',
+    title: 'Mula Basin Fleet Formation',
     category: 'Punt Formations',
     edition: '97th Regatta',
-    caption: 'High-risk standing formations executed atop moving wooden punts propelled by bamboo poles.',
+    caption: 'Full river basin formation of single, tandem, and four-person craft in synchronized alignment.',
     imageUrl: '/gallery/10.jpg',
   },
   {
@@ -428,15 +428,15 @@ export default function GalleryPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCat(cat)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                className={`rounded-lg px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
                   selectedCat === cat
-                    ? 'bg-molten-gold text-obsidian shadow-[0_0_15px_rgba(212,175,55,0.3)]'
-                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne bg-river-surface/40'
+                    ? 'btn-heritage-primary shadow-sm'
+                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
                 }`}
               >
                 <span>{cat}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  selectedCat === cat ? 'bg-black/25 text-obsidian' : 'bg-molten-gold/15 text-molten-gold'
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-md ${
+                  selectedCat === cat ? 'bg-black/20 !text-current' : 'bg-river-abyss text-steel-dim'
                 }`}>
                   {categoryCounts[cat] || 0}
                 </span>
@@ -478,20 +478,21 @@ export default function GalleryPage() {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none" />
+              {/* Strong Bottom Scrim for Guaranteed Legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-[#0B0E14]/55 to-transparent pointer-events-none" />
 
-              {/* Information Overlay */}
-              <div className="relative z-10 space-y-1">
+              {/* High-Contrast Information Overlay */}
+              <div className="relative z-10 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-molten-gold/30 px-2 py-0.5 text-[9px] font-mono font-bold uppercase text-champagne backdrop-blur-sm border border-molten-gold/30">
+                  <span className="rounded-md bg-[#0B0E14]/85 px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider !text-[#FAF6EE] backdrop-blur-sm border border-[#D4AF37]/45">
                     {item.category}
                   </span>
-                  <span className="font-mono text-[9px] text-amber-200/80">#{item.id}</span>
+                  <span className="font-mono text-[10px] font-semibold !text-[#F3E2A3]">#{item.id}</span>
                 </div>
-                <h4 className="font-cinzel text-sm sm:text-base font-bold text-white group-hover:text-molten-gold transition-colors line-clamp-1">
+                <h4 className="font-cinzel text-sm sm:text-base font-bold !text-[#FAF6EE] group-hover:!text-[#F3E2A3] transition-colors line-clamp-1">
                   {item.title}
                 </h4>
-                <p className="text-[11px] text-slate-200 line-clamp-2 font-light">
+                <p className="text-[11px] !text-[#E2E8F0] leading-snug line-clamp-2 font-normal">
                   {item.caption}
                 </p>
               </div>
@@ -556,20 +557,20 @@ export default function GalleryPage() {
                 </div>
 
                 {/* Image Details */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-molten-gold/15">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-white/15">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-molten-gold block">
-                      {activeItem.edition} • {activeItem.category} • Photo #{activeItem.id} of 35
+                    <span className="text-[10px] font-mono uppercase tracking-widest !text-[#D4AF37] block">
+                      {activeItem.edition} • {activeItem.category} • Photo #{activeItem.id}
                     </span>
-                    <h3 className="font-cinzel text-lg sm:text-2xl font-bold text-champagne">
+                    <h3 className="font-cinzel text-lg sm:text-2xl font-bold !text-[#FAF6EE]">
                       {activeItem.title}
                     </h3>
-                    <p className="text-xs text-steel-light leading-relaxed max-w-2xl font-light">
+                    <p className="text-xs sm:text-sm !text-[#E2E8F0] leading-relaxed max-w-2xl font-normal">
                       {activeItem.caption}
                     </p>
                   </div>
 
-                  <span className="text-[11px] font-mono text-steel-dim shrink-0">
+                  <span className="text-[11px] font-mono !text-[#94A3B8] shrink-0">
                     {currentModalIndex + 1} / {filteredItems.length}
                   </span>
                 </div>
