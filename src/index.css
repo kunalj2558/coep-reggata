@@ -281,6 +281,14 @@ html.light .badge-heritage {
   font-family: var(--font-crest);
 }
 
+.font-manuscript {
+  font-family: 'IM Fell English', Georgia, serif;
+}
+
+.font-quill {
+  font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+}
+
 /* =========================================
    EDITORIAL INK & ACCENT UTILITIES
    ========================================= */

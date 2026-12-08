@@ -8,6 +8,36 @@ import { useTheme } from '@/context/ThemeContext';
 
 type BookState = 'closed' | 'opening' | 'open';
 
+// Vintage Sepia Sun & Nautical Compass Rose (from antique manuscript template)
+function VintageSunCompassInk({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 96 96"
+      fill="none"
+      className={`pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      {/* Rays */}
+      <path
+        d="M48 4L52 24L48 20L44 24ZM48 92L52 72L48 76L44 72ZM4 48L24 44L20 48L24 52ZM92 48L72 44L76 48L72 52Z"
+        fill="currentColor"
+        fillOpacity="0.55"
+      />
+      <path
+        d="M16 16L32 28L28 32ZM80 16L64 28L68 32ZM16 80L32 68L28 64ZM80 80L64 68L68 64Z"
+        fill="currentColor"
+        fillOpacity="0.35"
+      />
+      <circle cx="48" cy="48" r="18" stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.08" />
+      <circle cx="48" cy="48" r="13" stroke="currentColor" strokeWidth="0.9" strokeDasharray="2 2" />
+      <text x="48" y="13" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="serif" fontWeight="bold">N</text>
+      <text x="48" y="90" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="serif" fontWeight="bold">S</text>
+      <text x="86" y="51" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="serif" fontWeight="bold">E</text>
+      <text x="10" y="51" textAnchor="middle" fill="currentColor" fontSize="8" fontFamily="serif" fontWeight="bold">W</text>
+    </svg>
+  );
+}
+
 // Vintage Sepia Ink Etching: Rope-Twined Admiralty Anchor
 function VintageAnchorInk({ className = '' }: { className?: string }) {
   return (
@@ -505,14 +535,14 @@ export default function LegacyPage() {
                       }}
                     />
 
-                    {/* Subtle Antique Paper Aging Vignette */}
+                    {/* Burnt / Weathered Parchment Aging Vignette */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-10"
                       style={{
                         boxShadow: isLight
-                          ? 'inset 0 0 65px rgba(105, 70, 28, 0.28)'
-                          : 'inset 0 0 75px rgba(0, 0, 0, 0.65)',
+                          ? 'inset 0 0 85px rgba(92, 52, 18, 0.44), inset 0 0 22px rgba(48, 24, 6, 0.32)'
+                          : 'inset 0 0 85px rgba(0, 0, 0, 0.72)',
                       }}
                     />
 
@@ -556,11 +586,11 @@ export default function LegacyPage() {
                           <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
 
                           <div className="relative z-10 pt-2 space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7B5A2E]/30 pb-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7B5A2E]/35 pb-3">
                               <div className="flex items-center gap-2">
                                 <History size={14} className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'} />
                                 <span
-                                  className={`font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest ${
+                                  className={`font-manuscript text-xs sm:text-sm italic tracking-wide ${
                                     isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'
                                   }`}
                                 >
@@ -568,16 +598,16 @@ export default function LegacyPage() {
                                 </span>
                               </div>
                               <span
-                                className={`font-cinzel text-lg sm:text-xl font-bold tabular-nums ${
+                                className={`font-manuscript text-lg sm:text-xl font-normal italic tabular-nums ${
                                   isLight ? '!text-[#2A1C12]' : '!text-[#F3E2A3]'
                                 }`}
                               >
-                                Year {currentChapter.year}
+                                Anno {currentChapter.year}
                               </span>
                             </div>
 
                             <h2
-                              className={`font-cinzel text-2xl sm:text-3xl font-bold leading-tight ${
+                              className={`font-manuscript text-2xl sm:text-[2.1rem] italic font-normal leading-snug ${
                                 isLight ? '!text-[#1D120B]' : '!text-[#FAF6EE]'
                               }`}
                             >
@@ -590,16 +620,16 @@ export default function LegacyPage() {
                               <div className="h-px flex-1 bg-[#7B5A2E]/50" />
                             </div>
 
-                            {/* Illuminated Drop-Cap Paragraph */}
+                            {/* Illuminated Drop-Cap Manuscript Paragraph */}
                             <div
-                              className={`text-sm sm:text-[15.5px] leading-[1.82] font-normal clearfix ${
-                                isLight ? '!text-[#2C1E14]' : '!text-[#E7E5E4]'
+                              className={`font-manuscript italic text-base sm:text-[18.5px] leading-[1.8] clearfix ${
+                                isLight ? '!text-[#2A1A10]' : '!text-[#EDE3D2]'
                               }`}
                             >
                               <span
-                                className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-cinzel text-4xl sm:text-5xl font-bold shadow-inner ${
+                                className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-cinzel not-italic text-4xl sm:text-5xl font-bold shadow-inner ${
                                   isLight
-                                    ? 'border-[#5D331B] bg-[#E3CCA1] !text-[#3A1C0D]'
+                                    ? 'border-[#5D331B] bg-[#DFC597] !text-[#3A1C0D]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
                                 }`}
                               >
@@ -611,8 +641,8 @@ export default function LegacyPage() {
 
                           <div className="relative z-10 pt-6 flex items-end justify-between">
                             <div
-                              className={`flex items-center gap-4 text-[10px] font-mono uppercase tracking-widest ${
-                                isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
+                              className={`flex items-center gap-3 font-manuscript text-xs uppercase tracking-[0.2em] ${
+                                isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
                               }`}
                             >
                               <span>COEP Boat Club Chronicle</span>
@@ -621,92 +651,99 @@ export default function LegacyPage() {
                             </div>
                             <VintageAnchorInk
                               className={`w-10 h-12 sm:w-12 sm:h-14 ${
-                                isLight ? 'text-[#6E4D1F]/35' : 'text-[#C9A050]/30'
+                                isLight ? 'text-[#5C3A18]/45' : 'text-[#C9A050]/35'
                               }`}
                             />
                           </div>
                         </div>
 
-                        {/* RIGHT PAGE: Typeset Milestones, Wax Stamp & Author */}
+                        {/* RIGHT PAGE: Compass Sun Rose, Milestones, Dotted Route & Tall Ship */}
                         <div className="relative p-7 sm:p-11 lg:p-14 flex flex-col justify-between">
                           <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
 
-                          <div className="relative z-10 pt-2 space-y-6">
-                            <div className="flex items-center justify-between border-b border-[#7B5A2E]/30 pb-3">
-                              <span
-                                className={`font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest ${
-                                  isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
-                                }`}
-                              >
-                                Log Entry #{currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
-                              </span>
-                              <div
-                                className={`inline-flex items-center gap-1.5 border-b border-dashed pb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
-                                  isLight
-                                    ? 'border-[#8B2630]/50 !text-[#8B2630]'
-                                    : 'border-[#C9A050]/50 !text-[#F3E2A3]'
-                                }`}
-                              >
-                                <Award size={12} />
-                                <span>COEP 1928 - Pune</span>
+                          <div className="relative z-10 pt-2 space-y-5">
+                            {/* Top Entry Line + Sun Compass Rose */}
+                            <div className="flex items-start justify-between border-b border-[#7B5A2E]/35 pb-3">
+                              <div>
+                                <span
+                                  className={`font-manuscript text-xs sm:text-sm italic block ${
+                                    isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
+                                  }`}
+                                >
+                                  Log Entry #{currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
+                                </span>
+                                <span
+                                  className={`inline-flex items-center gap-1.5 font-manuscript text-xs uppercase tracking-widest mt-1 ${
+                                    isLight ? '!text-[#8B2630]' : '!text-[#F3E2A3]'
+                                  }`}
+                                >
+                                  <Award size={12} />
+                                  <span>COEP 1928 - Pune</span>
+                                </span>
                               </div>
+                              <VintageSunCompassInk
+                                className={`w-14 h-14 sm:w-16 sm:h-16 -mt-2 ${
+                                  isLight ? 'text-[#5C3A18]/75' : 'text-[#D4AF37]/70'
+                                }`}
+                              />
                             </div>
 
-                            {/* Typeset Historical Milestones (no modern box borders — authentic ink rule styling) */}
-                            <div className="py-2 space-y-3.5">
+                            {/* Historical Milestones in Antique Manuscript Script */}
+                            <div className="py-1 space-y-3">
                               <span
-                                className={`text-[10px] font-mono font-bold uppercase tracking-[0.25em] block ${
+                                className={`font-manuscript text-xs sm:text-sm uppercase tracking-[0.22em] block ${
                                   isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'
                                 }`}
                               >
-                                Verified Historical Milestones
+                                Chronicle Notes
                               </span>
-                              <ul className="space-y-3 text-sm leading-relaxed border-l-2 border-[#7B5A2E]/35 pl-4">
+                              <ul className="space-y-2.5 font-manuscript italic text-[15px] sm:text-[17px] leading-relaxed border-l border-dashed border-[#7B5A2E]/45 pl-4">
                                 {currentChapter.highlights.map((h, i) => (
                                   <li
                                     key={i}
                                     className={`flex items-start gap-2.5 ${
-                                      isLight ? '!text-[#2C1E14]' : '!text-[#E7E5E4]'
+                                      isLight ? '!text-[#2A1A10]' : '!text-[#EDE3D2]'
                                     }`}
                                   >
-                                    <span className="font-mono font-bold text-[#9A6E1C] mt-0.5">-</span>
+                                    <span className="font-bold text-[#8B2630] not-italic mt-0.5">✦</span>
                                     <span>{h}</span>
                                   </li>
                                 ))}
                               </ul>
                             </div>
 
-                            {/* Vintage Ship Ink Etching + Wax Seal & Author Attribution */}
-                            <div className="pt-2 flex flex-col items-center text-center space-y-2.5">
+                            {/* Dotted Nautical Map Trail + Tall Ship Etching + Author Signature */}
+                            <div className="pt-1 flex flex-col items-center text-center space-y-2">
+                              <div
+                                className={`flex items-center gap-2 font-manuscript text-[11px] tracking-[0.25em] opacity-65 ${
+                                  isLight ? '!text-[#5C3A18]' : '!text-[#C9A050]'
+                                }`}
+                              >
+                                <span>- - - - -</span>
+                                <span className="font-bold">✕</span>
+                                <span>- - - - -</span>
+                              </div>
                               <VintageTallShipEtching
                                 className={`w-48 sm:w-56 h-auto ${
-                                  isLight ? 'text-[#4A321F]/80' : 'text-[#D4AF37]/70'
+                                  isLight ? 'text-[#4A321F]/85' : 'text-[#D4AF37]/75'
                                 }`}
                               />
-                              <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#8B2630]/60 bg-[#8B2630]/15 shadow-inner">
-                                  <Compass
-                                    size={18}
-                                    className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'}
-                                  />
-                                </div>
-                                <p
-                                  className={`font-cinzel text-sm tracking-wide ${
-                                    isLight ? '!text-[#4A321F]' : '!text-[#C9A050]'
-                                  }`}
-                                >
-                                  - {currentChapter.author}
-                                </p>
-                              </div>
+                              <p
+                                className={`font-quill text-2xl sm:text-[1.7rem] leading-none pt-1 ${
+                                  isLight ? '!text-[#4A2511]' : '!text-[#F3E2A3]'
+                                }`}
+                              >
+                                {currentChapter.author}
+                              </p>
                             </div>
                           </div>
 
                           <div
-                            className={`relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest ${
-                              isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
+                            className={`relative z-10 pt-6 flex items-center justify-between font-manuscript text-xs uppercase tracking-[0.2em] ${
+                              isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
                             }`}
                           >
                             <span>Mula River Archives</span>
