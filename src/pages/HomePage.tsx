@@ -477,62 +477,47 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    {/* Right: Clean Editorial Information Panel */}
-                    <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-river-surface">
+                    {/* Right: Clean, Concise Humanized Information Panel */}
+                    <div className="lg:col-span-5 p-6 sm:p-9 lg:p-11 flex flex-col justify-between bg-river-surface">
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={`panel-${activeEvent.id}`}
-                          initial={{ opacity: 0, y: 16 }}
+                          initial={{ opacity: 0, y: 14 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -12 }}
-                          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                           className="space-y-4"
                         >
-                          <div className="flex items-center justify-between border-b border-river-mist pb-3">
-                            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-mashaal-ember">
-                              Event {String(activePerfIdx + 1).padStart(2, '0')}
-                            </span>
-                            <span className="font-mono text-xs font-semibold text-steel-light">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-river-mist pb-3">
+                            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mashaal-ember">
                               {activeEvent.timing}
+                            </span>
+                            <span className="font-mono text-[11px] text-steel-dim">
+                              {activeEvent.venue}
                             </span>
                           </div>
 
-                          <h3 className="font-cinzel text-3xl sm:text-4xl font-bold text-steel-light leading-tight">
+                          <h3 className="font-playfair text-3xl sm:text-[2.35rem] font-semibold text-steel-light leading-[1.15] tracking-tight">
                             {activeEvent.title}
                           </h3>
 
-                          <p className="text-xs sm:text-sm text-steel leading-relaxed">
+                          <p className="text-sm sm:text-[15.5px] text-steel leading-[1.7] font-normal">
                             {activeEvent.shortDesc}
                           </p>
-
-                          {/* Accurate Factual Specs */}
-                          <div className="pt-2 space-y-2 border-t border-river-mist/70 text-xs">
-                            <div className="flex justify-between gap-2">
-                              <span className="font-mono text-steel-dim">Venue</span>
-                              <span className="font-medium text-steel-light text-right">{activeEvent.venue}</span>
-                            </div>
-                            <div className="flex justify-between gap-2">
-                              <span className="font-mono text-steel-dim">Craft Length</span>
-                              <span className="font-medium text-steel-light text-right">{activeEvent.specs.length}</span>
-                            </div>
-                            <div className="flex justify-between gap-2">
-                              <span className="font-mono text-steel-dim">Crew</span>
-                              <span className="font-medium text-steel-light text-right">{activeEvent.specs.crew}</span>
-                            </div>
-                          </div>
                         </motion.div>
                       </AnimatePresence>
 
-                      <div className="mt-6 pt-4 border-t border-river-mist flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-steel-dim">
-                          COEP Boat Club
+                      <div className="mt-8 pt-4 border-t border-river-mist flex items-center justify-between">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-steel-dim">
+                          {activeEvent.period} Session
                         </span>
                         {isTabVisible('/events') && (
-                          <Link to="/events">
-                            <Button variant="primary" size="sm" className="flex items-center gap-1.5">
-                              <span>Full Specs</span>
-                              <ArrowRight size={13} />
-                            </Button>
+                          <Link
+                            to="/events"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-mashaal-ember hover:text-steel-light transition-colors"
+                          >
+                            <span>Explore Event</span>
+                            <ArrowRight size={14} />
                           </Link>
                         )}
                       </div>
