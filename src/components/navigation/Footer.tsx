@@ -56,7 +56,7 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-5">
             <img
-              src="/regatta-99-logo.jpg"
+              src="/regatta-99-logo.png"
               alt="99th Regatta - Legacy in Motion"
               className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain -ml-2"
             />

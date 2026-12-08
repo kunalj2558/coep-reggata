@@ -293,15 +293,13 @@ html.light .badge-heritage {
   font-family: 'Petit Formal Script', 'IM Fell English', Georgia, serif;
 }
 
-/* Adaptive Official 99th Regatta Logo (transparent in both Light & Dark themes) */
+/* Adaptive Official 99th Regatta Logo (transparent PNG in both Light & Dark themes) */
 .regatta-logo-adaptive {
   filter: invert(1);
-  mix-blend-mode: screen;
 }
 
 html.light .regatta-logo-adaptive {
   filter: none;
-  mix-blend-mode: multiply;
 }
 
 /* =========================================

@@ -93,9 +93,9 @@ export default function Navbar() {
           aria-label="99th Regatta Home"
         >
           <img
-            src="/regatta-99-logo.jpg"
+            src="/regatta-99-logo.png"
             alt="99th Regatta - Legacy in Motion"
-            className="regatta-logo-adaptive h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            className="regatta-logo-adaptive h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
 

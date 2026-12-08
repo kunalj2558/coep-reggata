@@ -34,7 +34,7 @@ export default function RouteTransition() {
             className="flex flex-col items-center gap-4 text-center px-6"
           >
             <img
-              src="/regatta-99-logo.jpg"
+              src="/regatta-99-logo.png"
               alt="99th Regatta - Legacy in Motion"
               className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain"
             />
