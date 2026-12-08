@@ -303,11 +303,11 @@ export default function LegacyPage() {
 
                   {/* Gold-Foil Cover Typography & Official COEP Boat Club Crest */}
                   <div className="relative z-10 pl-8 sm:pl-10 flex flex-col items-center text-center pt-3">
-                    <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#FAF6EE] p-2.5 shadow-[0_0_28px_rgba(212,175,55,0.35)]">
+                    <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#F5EBD6] p-3 overflow-hidden shadow-[0_0_28px_rgba(212,175,55,0.35)]">
                       <img
                         src="/coep-boat-club-logo.png"
                         alt="COEP Tech Boat Club - Row to Win"
-                        className="h-full w-full object-contain"
+                        className="h-full w-full object-contain mix-blend-multiply scale-110"
                       />
                     </div>
                     <span className="mt-4 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] uppercase !text-[#D4AF37]">
