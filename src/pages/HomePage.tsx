@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ArrowRight, ArrowUpRight, Flame } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight, Flame } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
@@ -378,14 +378,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== SIGNATURE PERFORMANCES PREVIEW (INTERACTIVE VINTAGE EXHIBITION) ===== */}
+      {/* ===== SIGNATURE PERFORMANCES: CINEMATIC WIDESCREEN STAGE + FILMSTRIP DOCK ===== */}
       <section
         className="bg-obsidian px-4 sm:px-6 py-16 sm:py-24 lg:px-8 relative overflow-hidden"
         onMouseEnter={() => setPerfPaused(true)}
         onMouseLeave={() => setPerfPaused(false)}
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-river-mist pb-6">
+          <div className="mb-8 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.32em] text-mashaal-ember">
                 On the Mula River - Est. 1928
@@ -394,17 +394,149 @@ export default function HomePage() {
                 Signature <span className="italic font-normal text-mashaal-ember">Performances</span>
               </h2>
             </div>
-            <p className="max-w-md text-xs sm:text-sm text-steel leading-relaxed">
-              Six historic water spectacles and sprint events - select any chronicle below to inspect.
-            </p>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs text-steel-dim">
+                {String(activePerfIdx + 1).padStart(2, '0')} / {String(events.length).padStart(2, '0')}
+              </span>
+              {isTabVisible('/events') && (
+                <Link
+                  to="/events"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-river-mist bg-river-surface px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-steel-light hover:border-molten-gold transition-colors"
+                >
+                  <span>All Events</span>
+                  <ArrowRight size={13} />
+                </Link>
+              )}
+            </div>
           </div>
 
           {(() => {
             const activeEvent = events[activePerfIdx] || events[0];
+            if (!activeEvent) return null;
             return (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left: Interactive Archival Index */}
-                <div className="lg:col-span-6 divide-y divide-river-mist border-y border-river-mist">
+              <div className="space-y-4 sm:space-y-5">
+                {/* 1. Full-Width Widescreen River Stage */}
+                <div className="relative h-[380px] xs:h-[430px] sm:h-[500px] lg:h-[540px] w-full overflow-hidden rounded-2xl border border-river-mist bg-[#0B0E14] shadow-[0_24px_65px_-16px_rgba(11,19,43,0.45)]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeEvent.id}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0"
+                    >
+                      <motion.img
+                        src={activeEvent.image || '/events/kayak.jpg'}
+                        alt={activeEvent.title}
+                        initial={{ scale: 1.06 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 4.8, ease: 'easeOut' }}
+                        className="h-full w-full object-cover object-center"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          target.onerror = null;
+                          target.src = '/events/kayak.jpg';
+                        }}
+                      />
+                      {/* Cinematic Scrim for Crisp Typography */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-[#0B0E14]/45 to-[#0B0E14]/25 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#0B0E14]/85 via-[#0B0E14]/25 to-transparent pointer-events-none" />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Top Controls: Live Category Pill & Prev/Next Arrows */}
+                  <div className="relative z-20 flex items-center justify-between p-4 sm:p-7">
+                    <div className="inline-flex items-center gap-2 rounded-lg bg-[#0B0E14]/75 backdrop-blur-md border border-white/15 px-3 py-1.5">
+                      <span className="h-2 w-2 rounded-full bg-[#D4AF37]" />
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] !text-[#FAF6EE]">
+                        {activeEvent.category} • {activeEvent.period}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActivePerfIdx((prev) => (prev - 1 + events.length) % events.length)
+                        }
+                        aria-label="Previous event"
+                        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#0B0E14]/75 backdrop-blur-md border border-white/20 !text-[#FAF6EE] hover:border-[#D4AF37] hover:!text-[#D4AF37] transition-colors"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActivePerfIdx((prev) => (prev + 1) % events.length)}
+                        aria-label="Next event"
+                        className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#0B0E14]/75 backdrop-blur-md border border-white/20 !text-[#FAF6EE] hover:border-[#D4AF37] hover:!text-[#D4AF37] transition-colors"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Bottom Lower-Third Editorial Info */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`info-${activeEvent.id}`}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-2xl space-y-2.5"
+                      >
+                        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] !text-[#D4AF37]">
+                          <span>{activeEvent.timing}</span>
+                          <span className="opacity-45">•</span>
+                          <span>{activeEvent.venue}</span>
+                        </div>
+                        <h3 className="font-cinzel text-3xl sm:text-5xl font-bold !text-[#FAF6EE] leading-none">
+                          {activeEvent.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm !text-[#E2E8F0] leading-relaxed max-w-xl">
+                          {activeEvent.shortDesc}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    {/* Accurate Compact Specs + CTA */}
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
+                      <div className="rounded-xl bg-[#0B0E14]/75 backdrop-blur-md border border-white/15 px-4 py-2.5 text-left">
+                        <span className="block font-mono text-[9px] uppercase tracking-widest !text-[#94A3B8]">
+                          Craft &amp; Crew
+                        </span>
+                        <span className="font-mono text-xs font-semibold !text-[#FAF6EE]">
+                          {activeEvent.specs.length} • {activeEvent.specs.crew}
+                        </span>
+                      </div>
+                      {isTabVisible('/events') && (
+                        <Link to="/events">
+                          <Button variant="ember" size="md" className="flex items-center gap-2">
+                            <span>View Specs</span>
+                            <ArrowRight size={14} />
+                          </Button>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Subtle Auto-Advance Progress Indicator */}
+                  {!perfPaused && (
+                    <motion.div
+                      key={`progress-${activePerfIdx}`}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 5.2, ease: 'linear' }}
+                      style={{ transformOrigin: 'left center' }}
+                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#D4AF37]/85 z-30"
+                    />
+                  )}
+                </div>
+
+                {/* 2. Interactive 6-Event Filmstrip Selector Dock */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
                   {events.map((event, idx) => {
                     const isActive = idx === activePerfIdx;
                     return (
@@ -412,177 +544,34 @@ export default function HomePage() {
                         key={event.id}
                         type="button"
                         onClick={() => setActivePerfIdx(idx)}
-                        onMouseEnter={() => setActivePerfIdx(idx)}
-                        className="w-full text-left py-4 sm:py-5 px-2 sm:px-3 transition-colors relative group flex items-start justify-between gap-4"
+                        className={`group relative overflow-hidden rounded-xl border p-2 text-left transition-all duration-300 ${
+                          isActive
+                            ? 'border-[#8B2630] bg-river-surface shadow-md -translate-y-0.5'
+                            : 'border-river-mist bg-river-surface/50 hover:border-molten-gold/60 hover:-translate-y-0.5'
+                        }`}
                       >
-                        {isActive && (
-                          <motion.div
-                            layoutId="activePerfHighlight"
-                            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-                            className="absolute inset-0 bg-river-surface/65 border-l-2 border-mashaal-ember pointer-events-none"
-                          />
-                        )}
-
-                        <div className="relative z-10 flex items-baseline gap-4 min-w-0">
-                          <span
-                            className={`font-mono text-xs font-bold tabular-nums transition-colors ${
-                              isActive ? 'text-mashaal-ember' : 'text-steel-dim'
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#0B0E14] mb-2">
+                          <img
+                            src={event.image || '/events/kayak.jpg'}
+                            alt={event.title}
+                            loading="lazy"
+                            className={`h-full w-full object-cover object-center transition-transform duration-500 ${
+                              isActive ? 'scale-105' : 'opacity-75 group-hover:opacity-100 group-hover:scale-105'
                             }`}
-                          >
+                          />
+                          <span className="absolute top-1.5 left-1.5 rounded bg-[#0B0E14]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold !text-[#FAF6EE]">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2.5">
-                              <h3
-                                className={`font-cinzel text-xl sm:text-2xl transition-all duration-300 ${
-                                  isActive
-                                    ? 'italic font-semibold text-steel-light'
-                                    : 'font-normal text-steel group-hover:text-steel-light'
-                                }`}
-                              >
-                                {event.title}
-                              </h3>
-                              <span className="font-mono text-[9px] uppercase tracking-widest text-molten-gold">
-                                {event.timing}
-                              </span>
-                            </div>
-
-                            <AnimatePresence initial={false}>
-                              {isActive && (
-                                <motion.p
-                                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                                  animate={{ opacity: 1, height: 'auto', marginTop: 6 }}
-                                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                                  className="text-xs sm:text-sm text-steel leading-relaxed overflow-hidden line-clamp-2"
-                                >
-                                  {event.shortDesc}
-                                </motion.p>
-                              )}
-                            </AnimatePresence>
-                          </div>
                         </div>
-
-                        <span
-                          className={`relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                            isActive
-                              ? 'bg-mashaal-ember border-mashaal-ember !text-white rotate-0 shadow-md'
-                              : 'border-river-mist text-steel-dim group-hover:border-molten-gold group-hover:text-molten-gold -rotate-12'
-                          }`}
-                        >
-                          <ArrowUpRight size={14} />
-                        </span>
+                        <p className="font-cinzel text-xs sm:text-sm font-semibold text-steel-light truncate">
+                          {event.title}
+                        </p>
+                        <p className="font-mono text-[9px] text-steel-dim truncate mt-0.5">
+                          {event.timing}
+                        </p>
                       </button>
                     );
                   })}
-                </div>
-
-                {/* Right: Vintage Stacked Archival Photo Frame */}
-                <div className="lg:col-span-6 flex justify-center">
-                  <div className="relative w-full max-w-md">
-                    {/* Angled Stacked Backing Cards for Vintage Depth */}
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-xl border ${
-                        isLight
-                          ? 'bg-[#E6D6B8] border-[#B89F74]/60'
-                          : 'bg-[#15120E] border-white/10'
-                      }`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 -translate-x-2 translate-y-2 -rotate-2 rounded-xl border ${
-                        isLight
-                          ? 'bg-[#EFE2C6] border-[#B89F74]/50'
-                          : 'bg-[#1A1510] border-white/10'
-                      }`}
-                    />
-
-                    {/* Active Framed Vintage Photograph */}
-                    <AnimatePresence mode="wait">
-                      {activeEvent && (
-                        <motion.div
-                          key={activeEvent.id}
-                          initial={{ opacity: 0, y: 14, rotate: 1.5, scale: 0.97 }}
-                          animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: -14, rotate: -1.5, scale: 0.97 }}
-                          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                          className={`relative rounded-xl border p-3.5 sm:p-4 shadow-[0_24px_55px_-16px_rgba(0,0,0,0.45)] ${
-                            isLight
-                              ? 'bg-[#F5EBD6] border-[#B89F74]'
-                              : 'bg-[#1D1712] border-[#C9A050]/35'
-                          }`}
-                        >
-                          {/* Brass Corner Tacks */}
-                          <span className="absolute top-2 left-2 h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
-                          <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
-                          <span className="absolute bottom-2 left-2 h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
-                          <span className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full bg-[#C9A050]" />
-
-                          {/* Photo Plate */}
-                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#0B0E14] border border-black/20">
-                            <motion.img
-                              key={activeEvent.image}
-                              src={activeEvent.image || '/events/kayak.jpg'}
-                              alt={activeEvent.title}
-                              initial={{ scale: 1.08 }}
-                              animate={{ scale: 1 }}
-                              transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-                              className="h-full w-full object-cover object-top sepia-[0.12] contrast-[1.03]"
-                              onError={(e) => {
-                                const target = e.currentTarget;
-                                target.onerror = null;
-                                target.src = '/events/kayak.jpg';
-                              }}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E14]/85 via-transparent to-[#0B0E14]/25 pointer-events-none" />
-
-                            {/* Top Archival Plate Stamp */}
-                            <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                              <span className="rounded bg-[#0B0E14]/80 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest !text-[#F3E2A3] border border-[#C9A050]/40">
-                                {String(activePerfIdx + 1).padStart(2, '0')} • {activeEvent.category}
-                              </span>
-                              <span className="rounded bg-[#0B0E14]/80 px-2.5 py-1 font-mono text-[9px] !text-[#FAF6EE] border border-white/15">
-                                {activeEvent.period}
-                              </span>
-                            </div>
-
-                            {/* Bottom Overlay Title */}
-                            <div className="absolute bottom-3 left-3 right-3">
-                              <p className="font-mono text-[9px] uppercase tracking-[0.2em] !text-[#D4AF37]">
-                                {activeEvent.venue}
-                              </p>
-                              <h4 className="font-cinzel text-2xl font-bold !text-[#FAF6EE]">
-                                {activeEvent.title}
-                              </h4>
-                            </div>
-                          </div>
-
-                          {/* Vintage Plate Caption & Link */}
-                          <div className="mt-3 pt-2.5 border-t border-[#8A6D3B]/25 flex items-center justify-between text-xs">
-                            <span
-                              className={`font-mono text-[10px] uppercase tracking-wider ${
-                                isLight ? '!text-[#5C4630]' : '!text-[#A8A29E]'
-                              }`}
-                            >
-                              {activeEvent.specs.crew}
-                            </span>
-                            {isTabVisible('/events') && (
-                              <Link
-                                to="/events"
-                                className={`font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 hover:underline ${
-                                  isLight ? '!text-[#8B2630]' : '!text-[#F3E2A3]'
-                                }`}
-                              >
-                                <span>Full Specs</span>
-                                <ArrowRight size={12} />
-                              </Link>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
                 </div>
               </div>
             );
