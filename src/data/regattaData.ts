@@ -151,7 +151,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Carbon Hybrid & Wood',
       strokeRate: '26 strokes/min synchronized',
     },
-    image: '/gallery/4.jpg',
+    image: '/events/arrow.jpg',
     historyNote: 'Symbolizes the forward momentum of COEP - direct, powerful, and forged by generations of rowers heading towards the Centenary.',
   },
 ];
