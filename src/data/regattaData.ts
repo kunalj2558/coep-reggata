@@ -31,7 +31,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '28 - 36 strokes/min',
       oarLength: '2.15 m Double-Bladed Paddle with LED Core',
     },
-    image: '/gallery/1.jpg',
+    image: '/events/kayak.jpg',
     rules: [
       'Synchronized stroke frequency must adhere to live musical cues.',
       'Illuminated paddle tips provide visual reference lines under river lighting.',
@@ -56,7 +56,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '34 - 42 strokes/min',
       oarLength: '3.75 m Sweep Oars / 2.88 m Sculling Oars',
     },
-    image: '/gallery/6.jpg',
+    image: '/events/shell.jpg',
     rules: [
       'FISA standard 500m sprint regulations apply.',
       'Coxswain controls rudder lines and enforces stroke tempo.',
@@ -81,7 +81,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: 'Punting rhythm: 18 - 22 pole plants/min',
       oarLength: '4.5 m (14.7 ft) Bamboo Punt Pole',
     },
-    image: '/gallery/7.jpg',
+    image: '/events/punt.jpg',
     rules: [
       'Requires precise riverbed bottom-sensing and weight distribution.',
       'Interlocking locks ensure structural integrity during standing human pyramids.',
@@ -104,7 +104,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Reinforced Polyethylene & Fiberglass',
       strokeRate: 'Sprint & Maneuver burst cycles',
     },
-    image: '/gallery/2.jpg',
+    image: '/events/telematches.jpg',
     rules: [
       'Knockout tournament rounds between inter-departmental COEP crews.',
       'Points awarded for obstacle completion time and clean balance technique.',
@@ -127,7 +127,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       material: 'Treated Hardwood / Safety Fire Retardant Decking',
       strokeRate: 'Static & Controlled Drift Formations',
     },
-    image: '/gallery/5.jpg',
+    image: '/events/mashaal.jpg',
     rules: [
       'Rowers undergo 4 months of fire safety drills and underwater rescue training.',
       'Specially treated non-drip kerosene torches with quick-extinguish water safety protocols.',
