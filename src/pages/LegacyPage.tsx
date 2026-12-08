@@ -6,7 +6,12 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import { LOGBOOK_CHAPTERS } from '@/data/regattaData';
 import { useTheme } from '@/context/ThemeContext';
 
-type BookState = 'closed' | 'opening' | 'open';
+type BookState = 'closed' | 'opening' | 'open' | 'closing';
+
+// Chronological order: 1928 (Genesis) -> 1944 -> 1976 -> 2005 -> 2027 (Forged in Legacy)
+const CHRONOLOGICAL_CHAPTERS = [...LOGBOOK_CHAPTERS].sort(
+  (a, b) => Number(a.year) - Number(b.year)
+);
 
 // Vintage Sepia Sun & Nautical Compass Rose (from antique manuscript template)
 function VintageSunCompassInk({ className = '' }: { className?: string }) {
@@ -219,22 +224,28 @@ export default function LegacyPage() {
     };
   }, []);
 
-  const currentChapter = LOGBOOK_CHAPTERS[currentChapterIdx] || LOGBOOK_CHAPTERS[0];
+  const currentChapter = CHRONOLOGICAL_CHAPTERS[currentChapterIdx] || CHRONOLOGICAL_CHAPTERS[0];
   const dropCap = currentChapter.text.charAt(0).toUpperCase();
   const bodyRemainder = currentChapter.text.slice(1);
 
   const handleOpenBook = () => {
     if (bookState !== 'closed') return;
+    if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
     setBookState('opening');
-    // Slow cinematic movie-like reveal: cover swings open (1.4s) + 5 cascading pages flip (~2.6s total)
+    // Slow cinematic movie-like reveal: cover swings open (1.45s) + 5 cascading pages flip (~2.65s total)
     openTimerRef.current = window.setTimeout(() => {
       setBookState('open');
     }, 2650);
   };
 
   const handleCloseBook = () => {
+    if (bookState !== 'open') return;
     if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
-    setBookState('closed');
+    setBookState('closing');
+    // Smooth, precise reverse closing animation: pages tuck in + leather cover swings shut + rope ties
+    openTimerRef.current = window.setTimeout(() => {
+      setBookState('closed');
+    }, 1750);
   };
 
   const handleSelectChapter = (idx: number) => {
@@ -246,7 +257,7 @@ export default function LegacyPage() {
   };
 
   const handleNext = () => {
-    if (currentChapterIdx < LOGBOOK_CHAPTERS.length - 1) {
+    if (currentChapterIdx < CHRONOLOGICAL_CHAPTERS.length - 1) {
       setFlipDirection(1);
       setCurrentChapterIdx(currentChapterIdx + 1);
     }
@@ -280,9 +291,9 @@ export default function LegacyPage() {
           className="mb-6 sm:mb-8"
         />
 
-        {/* Sequence of Years Selector */}
+        {/* Sequence of Years Selector (1928 -> 2027) */}
         <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-center gap-2">
-          {LOGBOOK_CHAPTERS.map((ch, idx) => {
+          {CHRONOLOGICAL_CHAPTERS.map((ch, idx) => {
             const isActive = bookState === 'open' && currentChapterIdx === idx;
             return (
               <button
@@ -302,7 +313,7 @@ export default function LegacyPage() {
               </button>
             );
           })}
-          {bookState !== 'closed' && (
+          {bookState === 'open' && (
             <button
               onClick={handleCloseBook}
               className="inline-flex items-center gap-1.5 rounded-lg border border-river-mist bg-river-surface/60 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-steel hover:border-mashaal-ember hover:text-mashaal-ember transition-colors"
@@ -381,16 +392,27 @@ export default function LegacyPage() {
                   </div>
                 </div>
 
-                {/* CASCADING FLIPPING PARCHMENT PAGES (Slow movie-like multi-page flip on open!) */}
-                {bookState === 'opening' &&
+                {/* CASCADING FLIPPING PARCHMENT PAGES (Open & Reverse Close!) */}
+                {(bookState === 'opening' || bookState === 'closing') &&
                   [0, 1, 2, 3, 4].map((pageIdx) => (
                     <motion.div
-                      key={`cascade-page-${pageIdx}`}
-                      initial={{ rotateY: 0, opacity: 0.96 }}
-                      animate={{ rotateY: -172, opacity: 0.2 }}
+                      key={`cascade-page-${bookState}-${pageIdx}`}
+                      initial={
+                        bookState === 'opening'
+                          ? { rotateY: 0, opacity: 0.96 }
+                          : { rotateY: -172, opacity: 0.25 }
+                      }
+                      animate={
+                        bookState === 'opening'
+                          ? { rotateY: -172, opacity: 0.2 }
+                          : { rotateY: 0, opacity: 0.95 }
+                      }
                       transition={{
-                        duration: 1.05,
-                        delay: 0.65 + pageIdx * 0.26,
+                        duration: bookState === 'opening' ? 1.05 : 0.85,
+                        delay:
+                          bookState === 'opening'
+                            ? 0.65 + pageIdx * 0.26
+                            : pageIdx * 0.14,
                         ease: [0.32, 0.08, 0.24, 1],
                       }}
                       style={{
@@ -415,14 +437,19 @@ export default function LegacyPage() {
                     </motion.div>
                   ))}
 
-                {/* HEAVY WEATHERED LEATHER FRONT COVER (Very slow cinematic swing) */}
+                {/* HEAVY WEATHERED LEATHER FRONT COVER (Smooth slow open & precise close) */}
                 <motion.div
+                  initial={
+                    bookState === 'closing'
+                      ? { rotateY: -168, opacity: 0.15 }
+                      : false
+                  }
                   animate={
                     bookState === 'opening'
                       ? { rotateY: -168, opacity: 0.1 }
                       : { rotateY: 0, opacity: 1 }
                   }
-                  transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
                   style={{
                     transformOrigin: 'left center',
                     transformStyle: 'preserve-3d',
@@ -495,7 +522,11 @@ export default function LegacyPage() {
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A050]/45 bg-[#160803]/85 px-4 py-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] !text-[#EFE0BE] shadow-lg">
                       <BookOpen size={13} />
                       <span>
-                        {bookState === 'opening' ? 'Opening Chronicle...' : 'Click to Open Logbook'}
+                        {bookState === 'opening'
+                          ? 'Opening Chronicle...'
+                          : bookState === 'closing'
+                            ? 'Sealing Chronicle...'
+                            : 'Click to Open Logbook'}
                       </span>
                     </span>
                   </div>
@@ -705,7 +736,7 @@ export default function LegacyPage() {
                                     isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
                                   }`}
                                 >
-                                  Log Entry #{currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
+                                  Log Entry #{currentChapterIdx + 1} of {CHRONOLOGICAL_CHAPTERS.length}
                                 </span>
                                 <span
                                   className={`inline-flex items-center gap-1 font-manuscript text-[10px] uppercase tracking-widest mt-0.5 ${
@@ -801,7 +832,7 @@ export default function LegacyPage() {
                         }`}
                       >
                         <ChevronLeft size={16} />
-                        <span className="hidden xs:inline">Turn Back (2027)</span>
+                        <span className="hidden xs:inline">Earlier (1928)</span>
                         <span className="xs:hidden">Prev</span>
                       </button>
 
@@ -810,17 +841,17 @@ export default function LegacyPage() {
                           isLight ? '!text-[#5C4630]' : '!text-[#C9A050]'
                         }`}
                       >
-                        Year {currentChapter.year} • {currentChapterIdx + 1} / {LOGBOOK_CHAPTERS.length}
+                        Year {currentChapter.year} • {currentChapterIdx + 1} / {CHRONOLOGICAL_CHAPTERS.length}
                       </span>
 
                       <button
                         onClick={handleNext}
-                        disabled={currentChapterIdx === LOGBOOK_CHAPTERS.length - 1}
+                        disabled={currentChapterIdx === CHRONOLOGICAL_CHAPTERS.length - 1}
                         className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-35 ${
                           isLight ? '!text-[#8B2630] hover:!text-[#3A1C0D]' : '!text-[#D4AF37] hover:!text-white'
                         }`}
                       >
-                        <span className="hidden xs:inline">Turn Page (Toward 1928)</span>
+                        <span className="hidden xs:inline">Next Era (2027)</span>
                         <span className="xs:hidden">Next</span>
                         <ChevronRight size={16} />
                       </button>
