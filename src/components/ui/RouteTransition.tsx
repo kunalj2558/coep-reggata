@@ -33,13 +33,11 @@ export default function RouteTransition() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center gap-4 text-center px-6"
           >
-            <div
-              className={`flex h-12 w-12 items-center justify-center rounded-full border ${
-                isLight ? 'border-[#9A6E1C]/40' : 'border-[#C9A050]/45'
-              }`}
-            >
-              <span className="font-crest text-base font-bold tracking-wider">99</span>
-            </div>
+            <img
+              src="/regatta-99-logo.jpg"
+              alt="99th Regatta - Legacy in Motion"
+              className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain"
+            />
 
             <div className="flex flex-col items-center gap-1.5">
               <span

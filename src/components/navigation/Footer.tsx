@@ -55,10 +55,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-5">
-            <h2 className="font-cinzel text-4xl font-bold tracking-tight text-gradient-gold lg:text-5xl">
-              REGATTA
-              <span className="font-playfair italic text-steel-dim">.</span>
-            </h2>
+            <img
+              src="/regatta-99-logo.jpg"
+              alt="99th Regatta - Legacy in Motion"
+              className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain -ml-2"
+            />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-steel">
               The flow of tradition continues. Witness the 99th edition of
               India&apos;s most prestigious boating heritage - forged through

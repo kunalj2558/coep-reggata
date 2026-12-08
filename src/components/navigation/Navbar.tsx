@@ -82,27 +82,21 @@ export default function Navbar() {
             : 'max-w-7xl px-4 sm:px-6 lg:px-8'
         }`}
       >
-        {/* Heritage Crest & Logo */}
+        {/* Official 99th Regatta Logo */}
         <Link
           to="/"
           onClick={(e) => {
             e.preventDefault();
             navigateWithTransition('/');
           }}
-          className="relative z-50 flex items-center gap-2.5 leading-none group"
+          className="relative z-50 flex items-center group"
           aria-label="99th Regatta Home"
         >
-          <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-molten-gold/30 bg-gradient-to-br from-molten-gold/25 via-river-surface to-transparent shadow-sm group-hover:border-molten-gold transition-all flex-shrink-0">
-            <span className="font-cinzel text-xs sm:text-sm font-black text-champagne">99</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.28em] text-molten-gold group-hover:text-champagne transition-colors">
-              COEP REGATTA
-            </span>
-            <span className="mt-0.5 text-[8px] sm:text-[9px] tracking-[0.15em] sm:tracking-[0.2em] text-steel-dim uppercase font-mono">
-              Est. 1928 • Mula River
-            </span>
-          </div>
+          <img
+            src="/regatta-99-logo.jpg"
+            alt="99th Regatta - Legacy in Motion"
+            className="regatta-logo-adaptive h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </Link>
 
         {/* Desktop Navigation & Actions */}
