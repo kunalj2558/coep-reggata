@@ -301,10 +301,14 @@ export default function LegacyPage() {
                     </div>
                   </motion.div>
 
-                  {/* Gold-Foil Cover Typography & Anchor Emblem */}
-                  <div className="relative z-10 pl-8 sm:pl-10 flex flex-col items-center text-center pt-4">
-                    <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border-2 border-[#D4AF37]/70 bg-[#2E1408]/80 shadow-[0_0_25px_rgba(212,175,55,0.28)]">
-                      <Anchor className="h-8 w-8 sm:h-10 sm:w-10 text-[#F3E2A3]" strokeWidth={1.8} />
+                  {/* Gold-Foil Cover Typography & Official COEP Boat Club Crest */}
+                  <div className="relative z-10 pl-8 sm:pl-10 flex flex-col items-center text-center pt-3">
+                    <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#FAF6EE] p-2.5 shadow-[0_0_28px_rgba(212,175,55,0.35)]">
+                      <img
+                        src="/coep-boat-club-logo.png"
+                        alt="COEP Tech Boat Club - Row to Win"
+                        className="h-full w-full object-contain"
+                      />
                     </div>
                     <span className="mt-4 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] uppercase !text-[#D4AF37]">
                       COEP Boat Club • Est. 1928
