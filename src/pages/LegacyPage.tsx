@@ -508,11 +508,11 @@ export default function LegacyPage() {
                ============================================================ */
             <motion.div
               key="open-antique-book"
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               style={{ perspective: 1800 }}
-              className="relative mx-auto max-w-4xl"
+              className="relative mx-auto max-w-3xl"
             >
               {/* 3D Desk-Tilted Leather Hardcover Binding */}
               <div
@@ -590,30 +590,30 @@ export default function LegacyPage() {
                           transformOrigin: 'center center',
                           transformStyle: 'preserve-3d',
                         }}
-                        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[340px] sm:min-h-[385px]"
+                        className="relative z-10 grid grid-cols-1 lg:grid-cols-2"
                       >
                         {/* LEFT PAGE: 3D Curved Arch Lighting + Illuminated Drop Cap */}
                         <div
-                          className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between border-b lg:border-b-0 border-[#8A6D3B]/20"
+                          className="relative p-4 sm:p-5 lg:p-6 flex flex-col justify-between border-b lg:border-b-0 border-[#8A6D3B]/20"
                           style={{
-                            transform: 'rotateY(2.2deg)',
+                            transform: 'rotateY(2.4deg)',
                             transformOrigin: 'right center',
                             background: isLight
                               ? 'linear-gradient(to right, rgba(80,45,15,0.12) 0%, rgba(255,248,230,0.18) 32%, rgba(255,248,230,0.04) 76%, rgba(45,22,6,0.22) 100%)'
                               : 'linear-gradient(to right, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.35) 100%)',
                           }}
                         >
-                          <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-2 left-2 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-2 right-2 rotate-90 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-2 left-2 -rotate-90 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-2 right-2 rotate-180 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
 
-                          <div className="relative z-10 pt-2 space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6E441E]/40 pb-3">
-                              <div className="flex items-center gap-2">
-                                <History size={14} className={isLight ? 'text-[#7A2018]' : 'text-[#D4AF37]'} />
+                          <div className="relative z-10 pt-1 space-y-2.5 sm:space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6E441E]/40 pb-2">
+                              <div className="flex items-center gap-1.5">
+                                <History size={12} className={isLight ? 'text-[#7A2018]' : 'text-[#D4AF37]'} />
                                 <span
-                                  className={`font-copperplate text-xs sm:text-sm tracking-wide ${
+                                  className={`font-copperplate text-[11px] sm:text-xs tracking-wide ${
                                     isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
                                   }`}
                                 >
@@ -621,7 +621,7 @@ export default function LegacyPage() {
                                 </span>
                               </div>
                               <span
-                                className={`font-quill text-2xl sm:text-3xl tabular-nums ${
+                                className={`font-quill text-xl sm:text-2xl tabular-nums ${
                                   isLight ? '!text-[#2B170A]' : '!text-[#F3E2A3]'
                                 }`}
                               >
@@ -630,27 +630,27 @@ export default function LegacyPage() {
                             </div>
 
                             <h2
-                              className={`font-quill text-2xl sm:text-[2.2rem] leading-[1.12] ${
+                              className={`font-quill text-2xl sm:text-[1.85rem] leading-[1.12] ${
                                 isLight ? '!text-[#241206]' : '!text-[#FAF6EE]'
                               }`}
                             >
                               {currentChapter.title}
                             </h2>
 
-                            <div className="flex items-center gap-3 opacity-65">
+                            <div className="flex items-center gap-2.5 opacity-60">
                               <div className="h-px flex-1 bg-[#6E441E]/55" />
-                              <Compass size={13} className={isLight ? 'text-[#5C3515]' : 'text-[#C9A050]'} />
+                              <Compass size={12} className={isLight ? 'text-[#5C3515]' : 'text-[#C9A050]'} />
                               <div className="h-px flex-1 bg-[#6E441E]/55" />
                             </div>
 
                             {/* Illuminated Drop-Cap Hand-Quilled Manuscript Paragraph */}
                             <div
-                              className={`font-copperplate text-[13px] sm:text-[14px] leading-[1.85] clearfix ${
+                              className={`font-copperplate text-[12px] sm:text-[13px] leading-[1.72] clearfix ${
                                 isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
                               }`}
                             >
                               <span
-                                className={`float-left mr-3 mt-1 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center border-2 font-quill text-4xl sm:text-5xl shadow-inner ${
+                                className={`float-left mr-2.5 mt-0.5 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center border-2 font-quill text-3xl sm:text-4xl shadow-inner ${
                                   isLight
                                     ? 'border-[#5D331B] bg-[#D8B47E]/75 !text-[#2A1205]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
@@ -662,18 +662,18 @@ export default function LegacyPage() {
                             </div>
                           </div>
 
-                          <div className="relative z-10 pt-6 flex items-end justify-between">
+                          <div className="relative z-10 pt-4 flex items-end justify-between">
                             <div
-                              className={`flex items-center gap-3 font-manuscript text-xs uppercase tracking-[0.2em] ${
+                              className={`flex items-center gap-2 font-manuscript text-[10px] uppercase tracking-[0.18em] ${
                                 isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
                               }`}
                             >
-                              <span>COEP Boat Club Chronicle</span>
+                              <span>COEP Boat Club</span>
                               <span>•</span>
                               <span>Folio {String(currentChapterIdx * 2 + 1).padStart(2, '0')}</span>
                             </div>
                             <VintageAnchorInk
-                              className={`w-10 h-12 sm:w-12 sm:h-14 ${
+                              className={`w-7 h-9 sm:w-8 sm:h-10 ${
                                 isLight ? 'text-[#5C3A18]/45' : 'text-[#C9A050]/35'
                               }`}
                             />
@@ -682,61 +682,61 @@ export default function LegacyPage() {
 
                         {/* RIGHT PAGE: 3D Curved Arch Lighting + Sun Compass + Tall Ship */}
                         <div
-                          className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between"
+                          className="relative p-4 sm:p-5 lg:p-6 flex flex-col justify-between"
                           style={{
-                            transform: 'rotateY(-2.2deg)',
+                            transform: 'rotateY(-2.4deg)',
                             transformOrigin: 'left center',
                             background: isLight
                               ? 'linear-gradient(to left, rgba(80,45,15,0.12) 0%, rgba(255,248,230,0.18) 32%, rgba(255,248,230,0.04) 76%, rgba(45,22,6,0.22) 100%)'
                               : 'linear-gradient(to left, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.35) 100%)',
                           }}
                         >
-                          <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
-                          <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-2 left-2 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-2 right-2 rotate-90 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-2 left-2 -rotate-90 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-2 right-2 rotate-180 !w-7 !h-7 ${isLight ? 'text-[#6E4D1F]/75' : 'text-[#C9A050]/70'}`} />
 
-                          <div className="relative z-10 pt-2 space-y-5">
+                          <div className="relative z-10 pt-1 space-y-3">
                             {/* Top Entry Line + Sun Compass Rose */}
-                            <div className="flex items-start justify-between border-b border-[#7B5A2E]/35 pb-3">
+                            <div className="flex items-start justify-between border-b border-[#7B5A2E]/35 pb-2">
                               <div>
                                 <span
-                                  className={`font-manuscript text-xs sm:text-sm italic block ${
+                                  className={`font-manuscript text-[11px] sm:text-xs italic block ${
                                     isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
                                   }`}
                                 >
                                   Log Entry #{currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
                                 </span>
                                 <span
-                                  className={`inline-flex items-center gap-1.5 font-manuscript text-xs uppercase tracking-widest mt-1 ${
+                                  className={`inline-flex items-center gap-1 font-manuscript text-[10px] uppercase tracking-widest mt-0.5 ${
                                     isLight ? '!text-[#8B2630]' : '!text-[#F3E2A3]'
                                   }`}
                                 >
-                                  <Award size={12} />
+                                  <Award size={11} />
                                   <span>COEP 1928 - Pune</span>
                                 </span>
                               </div>
                               <VintageSunCompassInk
-                                className={`w-14 h-14 sm:w-16 sm:h-16 -mt-2 ${
+                                className={`w-10 h-10 sm:w-12 sm:h-12 -mt-1 ${
                                   isLight ? 'text-[#5C3A18]/75' : 'text-[#D4AF37]/70'
                                 }`}
                               />
                             </div>
 
                             {/* Historical Milestones in Copperplate Quill Script */}
-                            <div className="py-1 space-y-3">
+                            <div className="space-y-2">
                               <span
-                                className={`font-quill text-2xl sm:text-[1.75rem] block ${
+                                className={`font-quill text-xl sm:text-2xl block ${
                                   isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
                                 }`}
                               >
                                 Chronicle Notes
                               </span>
-                              <ul className="space-y-3 font-copperplate text-[13.5px] sm:text-[14.5px] leading-relaxed border-l border-dashed border-[#6E441E]/55 pl-4">
+                              <ul className="space-y-1.5 font-copperplate text-[11.5px] sm:text-[12.5px] leading-relaxed border-l border-dashed border-[#6E441E]/55 pl-3">
                                 {currentChapter.highlights.map((h, i) => (
                                   <li
                                     key={i}
-                                    className={`flex items-start gap-2.5 ${
+                                    className={`flex items-start gap-2 ${
                                       isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
                                     }`}
                                   >
@@ -748,23 +748,23 @@ export default function LegacyPage() {
                             </div>
 
                             {/* Dotted Nautical Map Trail + Tall Ship Etching + Author Signature */}
-                            <div className="pt-1 flex flex-col items-center text-center space-y-2">
+                            <div className="pt-0.5 flex flex-col items-center text-center space-y-1">
                               <div
-                                className={`flex items-center gap-2 font-manuscript text-[11px] tracking-[0.25em] opacity-65 ${
+                                className={`flex items-center gap-1.5 font-manuscript text-[10px] tracking-[0.22em] opacity-65 ${
                                   isLight ? '!text-[#5C3A18]' : '!text-[#C9A050]'
                                 }`}
                               >
-                                <span>- - - - -</span>
+                                <span>- - -</span>
                                 <span className="font-bold">✕</span>
-                                <span>- - - - -</span>
+                                <span>- - -</span>
                               </div>
                               <VintageTallShipEtching
-                                className={`w-40 sm:w-44 h-auto ${
+                                className={`w-28 sm:w-32 h-auto ${
                                   isLight ? 'text-[#4A321F]/85' : 'text-[#D4AF37]/75'
                                 }`}
                               />
                               <p
-                                className={`font-quill text-2xl sm:text-[1.7rem] leading-none pt-1 ${
+                                className={`font-quill text-xl sm:text-2xl leading-none ${
                                   isLight ? '!text-[#4A2511]' : '!text-[#F3E2A3]'
                                 }`}
                               >
@@ -774,7 +774,7 @@ export default function LegacyPage() {
                           </div>
 
                           <div
-                            className={`relative z-10 pt-6 flex items-center justify-between font-manuscript text-xs uppercase tracking-[0.2em] ${
+                            className={`relative z-10 pt-3 flex items-center justify-between font-manuscript text-[10px] uppercase tracking-[0.18em] ${
                               isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
                             }`}
                           >
