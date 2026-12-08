@@ -299,11 +299,10 @@ export default function LegacyPage() {
               <button
                 key={ch.id}
                 onClick={() => handleSelectChapter(idx)}
-                className={`rounded-lg px-3.5 py-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider transition-all ${
-                  isActive
+                className={`rounded-lg px-3.5 py-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider transition-all ${isActive
                     ? 'btn-heritage-primary shadow-sm'
                     : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
-                }`}
+                  }`}
               >
                 <span className={isActive ? 'opacity-85 font-bold' : 'text-molten-gold font-bold'}>
                   {ch.year}
@@ -336,9 +335,49 @@ export default function LegacyPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 1.02 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center justify-center py-6 sm:py-10"
+              className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 py-4 sm:py-8"
               style={{ perspective: 2200 }}
             >
+              {/* LEFT DESK FLANK: Captain's Chart Coordinates & Era Index */}
+              <div className="hidden lg:flex lg:col-span-3 flex-col items-end text-right space-y-5 pr-2">
+                <VintageSunCompassInk
+                  className={`w-24 h-24 ${
+                    isLight ? 'text-[#5C3A18]/55' : 'text-[#C9A050]/45'
+                  }`}
+                />
+                <div className="space-y-1.5 border-r-2 border-molten-gold/35 pr-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-mashaal-ember block font-bold">
+                    Mula River Chart
+                  </span>
+                  <p className="font-manuscript italic text-sm text-steel-light">
+                    18°31&apos;49&quot;N • 73°51&apos;42&quot;E
+                  </p>
+                  <p className="font-manuscript text-xs text-steel-dim">
+                    Sangam Basin, Pune
+                  </p>
+                </div>
+
+                <div className="space-y-2 border-r-2 border-river-mist pr-4 pt-2">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-steel-dim block">
+                    Five Eras Inside
+                  </span>
+                  <div className="flex flex-col items-end gap-1 font-copperplate text-xs text-steel">
+                    {CHRONOLOGICAL_CHAPTERS.map((ch, idx) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => handleSelectChapter(idx)}
+                        className="hover:text-mashaal-ember transition-colors"
+                      >
+                        {ch.year} - {getShortTitle(ch.year)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* CENTER: 3D LEATHER-BOUND CAPTAIN'S LOGBOOK */}
+              <div className="lg:col-span-6 flex justify-center">
               <motion.div
                 onClick={handleOpenBook}
                 role="button"
@@ -532,6 +571,39 @@ export default function LegacyPage() {
                   </div>
                 </motion.div>
               </motion.div>
+              </div>
+
+              {/* RIGHT DESK FLANK: Tall Ship Sketch, Anchor & Archival Ledger */}
+              <div className="hidden lg:flex lg:col-span-3 flex-col items-start text-left space-y-5 pl-2">
+                <VintageTallShipEtching
+                  className={`w-48 h-auto ${
+                    isLight ? 'text-[#5C3A18]/65' : 'text-[#C9A050]/50'
+                  }`}
+                />
+                <div className="space-y-1.5 border-l-2 border-molten-gold/35 pl-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-mashaal-ember block font-bold">
+                    Archival Ledger
+                  </span>
+                  <p className="font-manuscript italic text-base text-steel-light">
+                    99 Unbroken Editions
+                  </p>
+                  <p className="font-copperplate text-xs text-steel leading-relaxed">
+                    India&apos;s oldest college festival, recorded on the Mula since February 1928.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pl-4 pt-1">
+                  <VintageAnchorInk
+                    className={`w-8 h-10 ${
+                      isLight ? 'text-[#5C3A18]/50' : 'text-[#C9A050]/45'
+                    }`}
+                  />
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-steel-dim">
+                    <span className="block text-steel-light font-bold">Limca Record</span>
+                    <span>1928 - 2027</span>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           ) : (
             /* ============================================================
@@ -644,26 +716,23 @@ export default function LegacyPage() {
                               <div className="flex items-center gap-1.5">
                                 <History size={12} className={isLight ? 'text-[#7A2018]' : 'text-[#D4AF37]'} />
                                 <span
-                                  className={`font-copperplate text-[11px] sm:text-xs tracking-wide ${
-                                    isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
-                                  }`}
+                                  className={`font-copperplate text-[11px] sm:text-xs tracking-wide ${isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
+                                    }`}
                                 >
                                   {currentChapter.subtitle}
                                 </span>
                               </div>
                               <span
-                                className={`font-quill text-xl sm:text-2xl tabular-nums ${
-                                  isLight ? '!text-[#2B170A]' : '!text-[#F3E2A3]'
-                                }`}
+                                className={`font-quill text-xl sm:text-2xl tabular-nums ${isLight ? '!text-[#2B170A]' : '!text-[#F3E2A3]'
+                                  }`}
                               >
                                 Anno {currentChapter.year}
                               </span>
                             </div>
 
                             <h2
-                              className={`font-quill text-2xl sm:text-[1.85rem] leading-[1.12] ${
-                                isLight ? '!text-[#241206]' : '!text-[#FAF6EE]'
-                              }`}
+                              className={`font-quill text-2xl sm:text-[1.85rem] leading-[1.12] ${isLight ? '!text-[#241206]' : '!text-[#FAF6EE]'
+                                }`}
                             >
                               {currentChapter.title}
                             </h2>
@@ -676,16 +745,14 @@ export default function LegacyPage() {
 
                             {/* Illuminated Drop-Cap Hand-Quilled Manuscript Paragraph */}
                             <div
-                              className={`font-copperplate text-[12px] sm:text-[13px] leading-[1.72] clearfix ${
-                                isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
-                              }`}
+                              className={`font-copperplate text-[12px] sm:text-[13px] leading-[1.72] clearfix ${isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
+                                }`}
                             >
                               <span
-                                className={`float-left mr-2.5 mt-0.5 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center border-2 font-quill text-3xl sm:text-4xl shadow-inner ${
-                                  isLight
+                                className={`float-left mr-2.5 mt-0.5 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center border-2 font-quill text-3xl sm:text-4xl shadow-inner ${isLight
                                     ? 'border-[#5D331B] bg-[#D8B47E]/75 !text-[#2A1205]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
-                                }`}
+                                  }`}
                               >
                                 {dropCap}
                               </span>
@@ -695,18 +762,16 @@ export default function LegacyPage() {
 
                           <div className="relative z-10 pt-4 flex items-end justify-between">
                             <div
-                              className={`flex items-center gap-2 font-manuscript text-[10px] uppercase tracking-[0.18em] ${
-                                isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
-                              }`}
+                              className={`flex items-center gap-2 font-manuscript text-[10px] uppercase tracking-[0.18em] ${isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
+                                }`}
                             >
                               <span>COEP Boat Club</span>
                               <span>•</span>
                               <span>Folio {String(currentChapterIdx * 2 + 1).padStart(2, '0')}</span>
                             </div>
                             <VintageAnchorInk
-                              className={`w-7 h-9 sm:w-8 sm:h-10 ${
-                                isLight ? 'text-[#5C3A18]/45' : 'text-[#C9A050]/35'
-                              }`}
+                              className={`w-7 h-9 sm:w-8 sm:h-10 ${isLight ? 'text-[#5C3A18]/45' : 'text-[#C9A050]/35'
+                                }`}
                             />
                           </div>
                         </div>
@@ -732,34 +797,30 @@ export default function LegacyPage() {
                             <div className="flex items-start justify-between border-b border-[#7B5A2E]/35 pb-2">
                               <div>
                                 <span
-                                  className={`font-manuscript text-[11px] sm:text-xs italic block ${
-                                    isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
-                                  }`}
+                                  className={`font-manuscript text-[11px] sm:text-xs italic block ${isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
+                                    }`}
                                 >
                                   Log Entry #{currentChapterIdx + 1} of {CHRONOLOGICAL_CHAPTERS.length}
                                 </span>
                                 <span
-                                  className={`inline-flex items-center gap-1 font-manuscript text-[10px] uppercase tracking-widest mt-0.5 ${
-                                    isLight ? '!text-[#8B2630]' : '!text-[#F3E2A3]'
-                                  }`}
+                                  className={`inline-flex items-center gap-1 font-manuscript text-[10px] uppercase tracking-widest mt-0.5 ${isLight ? '!text-[#8B2630]' : '!text-[#F3E2A3]'
+                                    }`}
                                 >
                                   <Award size={11} />
                                   <span>COEP 1928 - Pune</span>
                                 </span>
                               </div>
                               <VintageSunCompassInk
-                                className={`w-10 h-10 sm:w-12 sm:h-12 -mt-1 ${
-                                  isLight ? 'text-[#5C3A18]/75' : 'text-[#D4AF37]/70'
-                                }`}
+                                className={`w-10 h-10 sm:w-12 sm:h-12 -mt-1 ${isLight ? 'text-[#5C3A18]/75' : 'text-[#D4AF37]/70'
+                                  }`}
                               />
                             </div>
 
                             {/* Historical Milestones in Copperplate Quill Script */}
                             <div className="space-y-2">
                               <span
-                                className={`font-quill text-xl sm:text-2xl block ${
-                                  isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
-                                }`}
+                                className={`font-quill text-xl sm:text-2xl block ${isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
+                                  }`}
                               >
                                 Chronicle Notes
                               </span>
@@ -767,9 +828,8 @@ export default function LegacyPage() {
                                 {currentChapter.highlights.map((h, i) => (
                                   <li
                                     key={i}
-                                    className={`flex items-start gap-2 ${
-                                      isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
-                                    }`}
+                                    className={`flex items-start gap-2 ${isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
+                                      }`}
                                   >
                                     <span className="font-bold text-[#7A2018] mt-0.5">✦</span>
                                     <span>{h}</span>
@@ -781,23 +841,20 @@ export default function LegacyPage() {
                             {/* Dotted Nautical Map Trail + Tall Ship Etching + Author Signature */}
                             <div className="pt-0.5 flex flex-col items-center text-center space-y-1">
                               <div
-                                className={`flex items-center gap-1.5 font-manuscript text-[10px] tracking-[0.22em] opacity-65 ${
-                                  isLight ? '!text-[#5C3A18]' : '!text-[#C9A050]'
-                                }`}
+                                className={`flex items-center gap-1.5 font-manuscript text-[10px] tracking-[0.22em] opacity-65 ${isLight ? '!text-[#5C3A18]' : '!text-[#C9A050]'
+                                  }`}
                               >
                                 <span>- - -</span>
                                 <span className="font-bold">✕</span>
                                 <span>- - -</span>
                               </div>
                               <VintageTallShipEtching
-                                className={`w-28 sm:w-32 h-auto ${
-                                  isLight ? 'text-[#4A321F]/85' : 'text-[#D4AF37]/75'
-                                }`}
+                                className={`w-28 sm:w-32 h-auto ${isLight ? 'text-[#4A321F]/85' : 'text-[#D4AF37]/75'
+                                  }`}
                               />
                               <p
-                                className={`font-quill text-xl sm:text-2xl leading-none ${
-                                  isLight ? '!text-[#4A2511]' : '!text-[#F3E2A3]'
-                                }`}
+                                className={`font-quill text-xl sm:text-2xl leading-none ${isLight ? '!text-[#4A2511]' : '!text-[#F3E2A3]'
+                                  }`}
                               >
                                 {currentChapter.author}
                               </p>
@@ -805,9 +862,8 @@ export default function LegacyPage() {
                           </div>
 
                           <div
-                            className={`relative z-10 pt-3 flex items-center justify-between font-manuscript text-[10px] uppercase tracking-[0.18em] ${
-                              isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
-                            }`}
+                            className={`relative z-10 pt-3 flex items-center justify-between font-manuscript text-[10px] uppercase tracking-[0.18em] ${isLight ? '!text-[#6E4D1F]/80' : '!text-[#A8A29E]/80'
+                              }`}
                           >
                             <span>Mula River Archives</span>
                             <span>Folio {String(currentChapterIdx * 2 + 2).padStart(2, '0')}</span>
@@ -818,18 +874,16 @@ export default function LegacyPage() {
 
                     {/* Antique Book Ribbon Footer Navigation */}
                     <div
-                      className={`relative z-30 flex items-center justify-between border-t px-5 sm:px-10 py-3.5 ${
-                        isLight
+                      className={`relative z-30 flex items-center justify-between border-t px-5 sm:px-10 py-3.5 ${isLight
                           ? 'border-[#7B5A2E]/30 bg-[#E6D2AA]/80'
                           : 'border-[#C9A050]/20 bg-[#140F0A]/90'
-                      }`}
+                        }`}
                     >
                       <button
                         onClick={handlePrev}
                         disabled={currentChapterIdx === 0}
-                        className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider transition-opacity disabled:opacity-35 ${
-                          isLight ? '!text-[#3A1C0D] hover:!text-[#8B2630]' : '!text-[#F3E2A3] hover:!text-white'
-                        }`}
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider transition-opacity disabled:opacity-35 ${isLight ? '!text-[#3A1C0D] hover:!text-[#8B2630]' : '!text-[#F3E2A3] hover:!text-white'
+                          }`}
                       >
                         <ChevronLeft size={16} />
                         <span className="hidden xs:inline">Earlier (1928)</span>
@@ -837,9 +891,8 @@ export default function LegacyPage() {
                       </button>
 
                       <span
-                        className={`font-mono text-[10px] sm:text-xs uppercase tracking-widest ${
-                          isLight ? '!text-[#5C4630]' : '!text-[#C9A050]'
-                        }`}
+                        className={`font-mono text-[10px] sm:text-xs uppercase tracking-widest ${isLight ? '!text-[#5C4630]' : '!text-[#C9A050]'
+                          }`}
                       >
                         Year {currentChapter.year} • {currentChapterIdx + 1} / {CHRONOLOGICAL_CHAPTERS.length}
                       </span>
@@ -847,9 +900,8 @@ export default function LegacyPage() {
                       <button
                         onClick={handleNext}
                         disabled={currentChapterIdx === CHRONOLOGICAL_CHAPTERS.length - 1}
-                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-35 ${
-                          isLight ? '!text-[#8B2630] hover:!text-[#3A1C0D]' : '!text-[#D4AF37] hover:!text-white'
-                        }`}
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-35 ${isLight ? '!text-[#8B2630] hover:!text-[#3A1C0D]' : '!text-[#D4AF37] hover:!text-white'
+                          }`}
                       >
                         <span className="hidden xs:inline">Next Era (2027)</span>
                         <span className="xs:hidden">Next</span>
