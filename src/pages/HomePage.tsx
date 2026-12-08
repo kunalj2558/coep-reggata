@@ -37,11 +37,11 @@ function useCountdown(target: Date) {
 
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
-    <div className="flex flex-col items-center">
-      <span className="font-mono text-xl xs:text-2xl font-bold tabular-nums tracking-tight !text-[#FAF6EE] sm:text-3xl md:text-4xl">
+    <div className="flex flex-col items-center py-0.5">
+      <span className="font-cinzel text-2xl xs:text-[1.7rem] font-semibold tabular-nums tracking-tight !text-[#FAF6EE] sm:text-3xl md:text-[2.2rem] leading-none">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-0.5 text-[8px] xs:text-[9px] font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] !text-[#D4AF37]/90">
+      <span className="mt-1.5 font-mono text-[8px] xs:text-[9px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.28em] !text-[#D4AF37]/90">
         {label}
       </span>
     </div>
@@ -197,69 +197,53 @@ export default function HomePage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.6 }}
-            className="mb-3 sm:mb-4 inline-flex items-center gap-2.5 border-b border-molten-gold/45 pb-1.5"
+            className="mb-4 sm:mb-5 inline-flex items-center gap-3"
           >
-            <span className="font-mono text-[10px] sm:text-xs font-bold tracking-[0.28em] uppercase text-mashaal-ember">
+            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/45" />
+            <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.28em] uppercase text-mashaal-ember">
               99th Edition
             </span>
-            <span className="text-steel-dim">•</span>
-            <span className="font-mono text-[10px] sm:text-xs tracking-[0.24em] uppercase text-steel">
-              Est. 1928 • COEP Boat Club
+            <span className="text-molten-gold text-xs">•</span>
+            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-steel">
+              Est. 1928 • Pune
             </span>
+            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/45" />
           </motion.div>
 
           {/* Editorial Serif Hero Typography */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ delay: 0.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             className="font-cinzel text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] font-semibold leading-[0.94] tracking-tight px-2 text-steel-light"
           >
-            <span>FORGED IN </span>
-            <span className="italic font-normal text-mashaal-ember">Legacy</span>
+            <span>FORGE IN </span>
+            <span className="font-playfair italic font-medium text-mashaal-ember">Legacy</span>
           </motion.h1>
 
-          {/* Subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
+          {/* Minimal Authentic Tagline (No heavy box blocking the 3D river) */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.65 }}
-            className="mt-2.5 sm:mt-3"
-          >
-            <p className="font-playfair text-base italic sm:text-xl md:text-2xl text-champagne">
-              99 Years of Tradition, Passion &amp; Perseverance
-            </p>
-          </motion.div>
-
-          {/* Core Message - Refined Frosted Parchment Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65, duration: 0.65 }}
-            className={`mt-4 sm:mt-5 max-w-xl rounded-2xl border px-5 py-3.5 sm:px-7 sm:py-4 backdrop-blur-md transition-colors duration-300 ${
+            transition={{ delay: 0.42, duration: 0.65 }}
+            className={`mt-4 sm:mt-5 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide px-4 py-1.5 rounded-full backdrop-blur-[2px] ${
               isLight
-                ? 'border-[#13293D]/12 bg-[#FAF6EE]/82 shadow-[0_10px_30px_-10px_rgba(19,41,61,0.14)]'
-                : 'border-white/12 bg-[#0B0E14]/68 shadow-[0_12px_32px_rgba(0,0,0,0.45)]'
+                ? '!text-[#13293D] bg-[#FAF6EE]/45'
+                : '!text-[#FAF6EE]/90 bg-[#0B0E14]/25'
             }`}
           >
-            <p
-              className={`text-xs sm:text-[13.5px] md:text-[14.5px] leading-[1.65] font-normal ${
-                isLight ? '!text-[#1E293B]' : '!text-slate-200'
-              }`}
-            >
-              Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today. Like metal strengthened through fire and pressure, Regatta has grown stronger with every generation, carrying forward the spirit, sacrifices, and achievements of those who came before us. As we approach a historic milestone, we celebrate not just our past, but the responsibility of carrying this extraordinary legacy into the future.
-            </p>
-          </motion.div>
+            99 years of rowing, grit, and river tradition at COEP.
+          </motion.p>
 
           {/* Sculpted Brass & Navy Regatta Chronometer */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.65 }}
-            className={`mt-4 sm:mt-6 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-2xl border px-2 py-3 sm:px-7 sm:py-4 w-full max-w-sm sm:max-w-lg backdrop-blur-md ${
+            transition={{ delay: 0.58, duration: 0.65 }}
+            className={`relative mt-7 sm:mt-9 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-xl border px-2 py-3.5 sm:px-7 sm:py-4.5 w-full max-w-sm sm:max-w-lg backdrop-blur-md ring-1 ring-inset ring-[#D4AF37]/15 ${
               isLight
-                ? 'border-[#C9A050]/35 bg-[#13293D]/95 text-white shadow-[0_16px_36px_-12px_rgba(19,41,61,0.5)]'
-                : 'border-[#C9A050]/25 bg-[#0B0E14]/90 text-white shadow-[0_16px_40px_rgba(0,0,0,0.65)]'
+                ? 'border-[#C9A050]/45 bg-[#0F2336]/92 text-white shadow-[0_18px_40px_-12px_rgba(15,35,54,0.55)]'
+                : 'border-[#C9A050]/30 bg-[#0B0E14]/88 text-white shadow-[0_18px_42px_rgba(0,0,0,0.68)]'
             }`}
           >
             <div className="px-2 sm:px-4"><CountdownUnit value={countdown.days} label="Days" /></div>
@@ -272,8 +256,8 @@ export default function HomePage() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.05, duration: 0.65 }}
-            className="mt-4 sm:mt-6 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
+            transition={{ delay: 0.72, duration: 0.65 }}
+            className="mt-6 sm:mt-7 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
           >
             {isTabVisible('/legacy') && (
               <Link to="/legacy" className="w-full sm:w-auto">
@@ -601,8 +585,8 @@ export default function HomePage() {
             <h2 className="mt-3 font-cinzel text-3xl sm:text-5xl font-semibold text-steel-light">
               Voices of the Mula River
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-xs sm:text-base text-steel leading-relaxed">
-              Reflections from the faculty, alumni rowers, and crews who keep the Boat Club running across generations.
+            <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm text-steel leading-relaxed">
+              Words from the faculty and crews who shaped the Boat Club.
             </p>
           </div>
 
@@ -656,8 +640,8 @@ export default function HomePage() {
             <h3 className="font-cinzel text-2xl sm:text-4xl font-semibold text-steel-light max-w-3xl mx-auto">
               Ninety-Nine Years on the Mula River
             </h3>
-            <p className="mt-4 text-xs sm:text-sm text-steel max-w-2xl mx-auto leading-relaxed">
-              Students, alumni, and faculty who have rowed these waters or carried a Mashaal torch can explore the Boat Club archives or share their own memories.
+            <p className="mt-3 text-xs sm:text-sm text-steel max-w-xl mx-auto leading-relaxed">
+              Browse the 1928–2027 archive or add your own Boat Club memory.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               {isTabVisible('/legacy') && (
