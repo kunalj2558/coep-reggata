@@ -8,6 +8,124 @@ import { useTheme } from '@/context/ThemeContext';
 
 type BookState = 'closed' | 'opening' | 'open';
 
+// Vintage Sepia Ink Etching: Rope-Twined Admiralty Anchor
+function VintageAnchorInk({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 80 96"
+      fill="none"
+      className={`pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      {/* Ring */}
+      <circle cx="40" cy="12" r="7" stroke="currentColor" strokeWidth="2.2" />
+      {/* Stock crossbar */}
+      <path d="M22 25H58" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="20" cy="25" r="2.2" fill="currentColor" />
+      <circle cx="60" cy="25" r="2.2" fill="currentColor" />
+      {/* Shank */}
+      <path d="M40 19V80" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+      {/* Twined Rope */}
+      <path
+        d="M40 19C48 26 32 34 40 42C48 50 32 58 40 66C44 70 46 74 42 78"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeDasharray="3 2"
+        opacity="0.75"
+      />
+      {/* Flukes & Arms */}
+      <path
+        d="M14 58C15 76 28 84 40 84C52 84 65 76 66 58"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path d="M10 62L14 54L20 60Z" fill="currentColor" />
+      <path d="M70 62L66 54L60 60Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+// Vintage Sepia Ink Etching: Classic Sailing Vessel & Oars on River Waves
+function VintageTallShipEtching({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 260 115"
+      fill="none"
+      className={`pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      {/* Subtle Horizon & Sun Arc */}
+      <circle cx="202" cy="40" r="18" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 3" opacity="0.5" />
+      <path d="M22 86H238" stroke="currentColor" strokeWidth="0.8" opacity="0.35" />
+
+      {/* Ship Hull (wood-plank etching lines) */}
+      <path
+        d="M52 72C72 86 172 86 198 67L186 84C152 93 90 93 64 83L52 72Z"
+        fill="currentColor"
+        fillOpacity="0.16"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path d="M68 78C105 84 155 83 185 75" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
+      {/* Bowsprit */}
+      <path d="M196 68L226 56" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+
+      {/* Main & Fore Masts */}
+      <path d="M122 76V14M156 75V24M88 76V32" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+
+      {/* Rigging Lines */}
+      <path
+        d="M122 16L62 72M122 16L194 68M156 26L222 57M88 34L56 72"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        opacity="0.55"
+      />
+
+      {/* Sails with Etched Shading */}
+      <path
+        d="M122 20C140 28 144 46 122 56Z"
+        fill="currentColor"
+        fillOpacity="0.14"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M156 28C173 36 175 52 156 62Z"
+        fill="currentColor"
+        fillOpacity="0.12"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M88 36C104 42 106 56 88 64Z"
+        fill="currentColor"
+        fillOpacity="0.12"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      {/* Pennant Flag */}
+      <path d="M122 14L138 18L122 22Z" fill="currentColor" fillOpacity="0.65" />
+
+      {/* Hand-drawn River Wave Ripples */}
+      <path
+        d="M24 94C46 88 64 98 86 93C108 88 126 98 148 93C170 88 190 98 212 93C224 90 232 92 238 94"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+      <path
+        d="M42 102C64 97 82 105 104 101C126 97 146 105 168 101C186 98 202 103 218 101"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+    </svg>
+  );
+}
+
 // Ornate Antique Corner Filigree SVG
 function CornerFiligree({ className = '' }: { className?: string }) {
   return (
@@ -491,13 +609,21 @@ export default function LegacyPage() {
                             </div>
                           </div>
 
-                          <div
-                            className={`relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest ${
-                              isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
-                            }`}
-                          >
-                            <span>COEP Boat Club Chronicle</span>
-                            <span>Folio {String(currentChapterIdx * 2 + 1).padStart(2, '0')}</span>
+                          <div className="relative z-10 pt-6 flex items-end justify-between">
+                            <div
+                              className={`flex items-center gap-4 text-[10px] font-mono uppercase tracking-widest ${
+                                isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
+                              }`}
+                            >
+                              <span>COEP Boat Club Chronicle</span>
+                              <span>•</span>
+                              <span>Folio {String(currentChapterIdx * 2 + 1).padStart(2, '0')}</span>
+                            </div>
+                            <VintageAnchorInk
+                              className={`w-10 h-12 sm:w-12 sm:h-14 ${
+                                isLight ? 'text-[#6E4D1F]/35' : 'text-[#C9A050]/30'
+                              }`}
+                            />
                           </div>
                         </div>
 
@@ -553,21 +679,28 @@ export default function LegacyPage() {
                               </ul>
                             </div>
 
-                            {/* Wax Seal & Author Attribution */}
-                            <div className="pt-4 flex flex-col items-center text-center space-y-2.5">
-                              <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#8B2630]/60 bg-[#8B2630]/15 shadow-inner">
-                                <Compass
-                                  size={22}
-                                  className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'}
-                                />
-                              </div>
-                              <p
-                                className={`font-cinzel text-sm tracking-wide ${
-                                  isLight ? '!text-[#4A321F]' : '!text-[#C9A050]'
+                            {/* Vintage Ship Ink Etching + Wax Seal & Author Attribution */}
+                            <div className="pt-2 flex flex-col items-center text-center space-y-2.5">
+                              <VintageTallShipEtching
+                                className={`w-48 sm:w-56 h-auto ${
+                                  isLight ? 'text-[#4A321F]/80' : 'text-[#D4AF37]/70'
                                 }`}
-                              >
-                                - {currentChapter.author}
-                              </p>
+                              />
+                              <div className="flex items-center gap-3">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#8B2630]/60 bg-[#8B2630]/15 shadow-inner">
+                                  <Compass
+                                    size={18}
+                                    className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'}
+                                  />
+                                </div>
+                                <p
+                                  className={`font-cinzel text-sm tracking-wide ${
+                                    isLight ? '!text-[#4A321F]' : '!text-[#C9A050]'
+                                  }`}
+                                >
+                                  - {currentChapter.author}
+                                </p>
+                              </div>
                             </div>
                           </div>
 
