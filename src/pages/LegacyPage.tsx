@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, BookOpen, ChevronLeft, ChevronRight, Compass, History, RotateCcw } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
-import SectionHeader from '@/components/ui/SectionHeader';
 import { LOGBOOK_CHAPTERS } from '@/data/regattaData';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -282,29 +281,42 @@ export default function LegacyPage() {
             : 'Genesis';
 
   return (
-    <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-24 sm:pt-28 pb-20 lg:px-8">
+    <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-22 sm:pt-26 pb-20 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          kicker="Established 1928 - Captain's Archive"
-          title="The Logbook of Legends"
-          subtitle="Untie the weathered 1928 chronicle of India's oldest college festival. Click the book to unseal its aged parchment pages."
-          className="mb-6 sm:mb-8"
-        />
+        {/* Archival Page Header */}
+        <div className="text-center mb-5 sm:mb-7">
+          <div className="mb-2.5 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-10 bg-mashaal-ember/45" />
+            <span className="font-manuscript text-xs sm:text-sm italic tracking-[0.22em] uppercase text-mashaal-ember">
+              Est. 1928 - Captain&apos;s Archive
+            </span>
+            <span className="h-[1px] w-10 bg-mashaal-ember/45" />
+          </div>
+          <h1 className="font-cinzel text-3xl sm:text-5xl font-semibold tracking-tight text-steel-light">
+            The Logbook of <span className="italic font-normal text-mashaal-ember">Legends</span>
+          </h1>
+          <p className="mx-auto mt-2 max-w-xl font-manuscript italic text-sm sm:text-base text-steel">
+            Ninety-nine years on the Mula River. Click the 1928 chronicle below to open its pages.
+          </p>
+        </div>
 
-        {/* Sequence of Years Selector (1928 -> 2027) */}
-        <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-center gap-2">
+        {/* Connected Archival Era Timeline Strip (1928 -> 2027) */}
+        <div className="relative mb-6 sm:mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {CHRONOLOGICAL_CHAPTERS.map((ch, idx) => {
             const isActive = bookState === 'open' && currentChapterIdx === idx;
             return (
               <button
                 key={ch.id}
                 onClick={() => handleSelectChapter(idx)}
-                className={`rounded-lg px-3.5 py-2 text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider transition-all ${isActive
-                    ? 'btn-heritage-primary shadow-sm'
-                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
-                  }`}
+                className={`group relative rounded-md px-3.5 py-1.5 text-[11px] sm:text-xs font-manuscript tracking-wider transition-all duration-300 border ${
+                  isActive
+                    ? 'bg-[#13293D] border-[#13293D] !text-[#FAF6EE] shadow-[0_6px_18px_-4px_rgba(19,41,61,0.45)]'
+                    : isLight
+                      ? 'border-[#C6AF88] bg-[#F6ECD7]/75 !text-[#3A2312] hover:border-[#8B2630] hover:bg-[#EFE0BE]'
+                      : 'border-[#C9A050]/30 bg-[#1B1510]/80 !text-[#E7E5E4] hover:border-[#C9A050]'
+                }`}
               >
-                <span className={isActive ? 'opacity-85 font-bold' : 'text-molten-gold font-bold'}>
+                <span className={`font-bold ${isActive ? '!text-[#F3E2A3]' : isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'}`}>
                   {ch.year}
                 </span>
                 <span className="mx-1.5 opacity-40">-</span>
@@ -315,7 +327,11 @@ export default function LegacyPage() {
           {bookState === 'open' && (
             <button
               onClick={handleCloseBook}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-river-mist bg-river-surface/60 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-steel hover:border-mashaal-ember hover:text-mashaal-ember transition-colors"
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[11px] font-manuscript tracking-wider transition-colors ${
+                isLight
+                  ? 'border-[#8B2630]/40 bg-[#F6ECD7]/75 !text-[#8B2630] hover:bg-[#8B2630] hover:!text-white'
+                  : 'border-[#C9A050]/40 bg-[#1B1510] !text-[#F3E2A3] hover:border-mashaal-ember'
+              }`}
               title="Close & re-tie the chronicle"
             >
               <RotateCcw size={12} />
