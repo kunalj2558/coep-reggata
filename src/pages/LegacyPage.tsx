@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Anchor, Award, BookOpen, ChevronLeft, ChevronRight, Compass, History, RotateCcw } from 'lucide-react';
+import { Award, BookOpen, ChevronLeft, ChevronRight, Compass, History, RotateCcw } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
-import Button from '@/components/ui/Button';
 import { LOGBOOK_CHAPTERS } from '@/data/regattaData';
 import { useTheme } from '@/context/ThemeContext';
 
 type BookState = 'closed' | 'opening' | 'open';
 
-// Ornate Baroque / Nautical Corner Filigree SVG
+// Ornate Antique Corner Filigree SVG
 function CornerFiligree({ className = '' }: { className?: string }) {
   return (
     <svg
@@ -21,86 +20,38 @@ function CornerFiligree({ className = '' }: { className?: string }) {
       <path
         d="M4 60V14C4 8.5 8.5 4 14 4H60"
         stroke="currentColor"
-        strokeWidth="1.6"
-        strokeOpacity="0.65"
+        strokeWidth="1.5"
+        strokeOpacity="0.6"
       />
       <path
         d="M11 46V16C11 13.2 13.2 11 16 11H46"
         stroke="currentColor"
         strokeWidth="1"
-        strokeOpacity="0.45"
+        strokeOpacity="0.4"
       />
       <path
         d="M14 22C14 16 18 14 24 14C19 19 19 24 26 24C21 28 15 26 14 22Z"
         fill="currentColor"
-        fillOpacity="0.22"
+        fillOpacity="0.2"
         stroke="currentColor"
         strokeWidth="1"
-        strokeOpacity="0.6"
+        strokeOpacity="0.55"
       />
-      <circle cx="8" cy="8" r="2" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="8" cy="8" r="1.8" fill="currentColor" fillOpacity="0.65" />
     </svg>
   );
 }
 
-// Hand-crafted Nautical Pop-Up Illustration that rises when the logbook opens
-function NauticalPopUpCrest({ isLight }: { isLight: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 320 170"
-      fill="none"
-      className="w-64 sm:w-80 h-auto drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)]"
-      aria-hidden="true"
-    >
-      {/* Rising Sun & Compass Rays */}
-      <circle
-        cx="160"
-        cy="95"
-        r="46"
-        stroke={isLight ? '#9A6E1C' : '#D4AF37'}
-        strokeWidth="1.5"
-        strokeDasharray="4 4"
-        opacity="0.7"
-      />
-      <path
-        d="M160 22V40M115 42L126 56M205 42L194 56M86 82L104 86M234 82L216 86"
-        stroke={isLight ? '#9A6E1C' : '#D4AF37'}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      {/* Stylized Racing Shell / Schooner Silhouette */}
-      <path
-        d="M65 118C95 130 225 130 258 112L236 128C195 140 120 140 82 128L65 118Z"
-        fill={isLight ? '#4A2511' : '#C9A050'}
-        stroke={isLight ? '#2A1409' : '#FAF6EE'}
-        strokeWidth="1.5"
-      />
-      {/* Masts & Sails */}
-      <path
-        d="M160 116V44M160 48L204 108H160M156 58L118 110H156"
-        stroke={isLight ? '#2A1409' : '#FAF6EE'}
-        strokeWidth="1.8"
-        fill={isLight ? '#F6ECD7' : '#1E293B'}
-        fillOpacity="0.9"
-      />
-      {/* Mashaal Pennant */}
-      <path d="M160 44L182 50L160 56Z" fill="#8B2630" />
-      {/* Rolling River Waves */}
-      <path
-        d="M20 136C48 124 72 146 102 136C132 126 156 146 186 136C216 126 242 146 272 136C286 131 296 133 304 136"
-        stroke={isLight ? '#244752' : '#94A3B8'}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M36 148C64 138 90 156 120 148C150 140 176 156 206 148C236 140 260 154 286 148"
-        stroke={isLight ? '#3F7078' : '#64748B'}
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+// Aged Parchment CSS Background (weathered edges, subtle foxing & paper grain)
+const AGED_PARCHMENT_LIGHT = {
+  background:
+    'radial-gradient(ellipse at 50% 45%, #F5E8CA 0%, #EAD6AE 68%, #D3B786 100%)',
+};
+
+const AGED_PARCHMENT_DARK = {
+  background:
+    'radial-gradient(ellipse at 50% 45%, #231B13 0%, #1B140E 70%, #120D09 100%)',
+};
 
 export default function LegacyPage() {
   const { theme } = useTheme();
@@ -108,6 +59,13 @@ export default function LegacyPage() {
   const [bookState, setBookState] = useState<BookState>('closed');
   const [currentChapterIdx, setCurrentChapterIdx] = useState(0);
   const [flipDirection, setFlipDirection] = useState<1 | -1>(1);
+  const openTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+    };
+  }, []);
 
   const currentChapter = LOGBOOK_CHAPTERS[currentChapterIdx] || LOGBOOK_CHAPTERS[0];
   const dropCap = currentChapter.text.charAt(0).toUpperCase();
@@ -116,9 +74,15 @@ export default function LegacyPage() {
   const handleOpenBook = () => {
     if (bookState !== 'closed') return;
     setBookState('opening');
-    setTimeout(() => {
+    // Slow cinematic movie-like reveal: cover swings open (1.4s) + 5 cascading pages flip (~2.6s total)
+    openTimerRef.current = window.setTimeout(() => {
       setBookState('open');
-    }, 820);
+    }, 2650);
+  };
+
+  const handleCloseBook = () => {
+    if (openTimerRef.current) window.clearTimeout(openTimerRef.current);
+    setBookState('closed');
   };
 
   const handleSelectChapter = (idx: number) => {
@@ -160,10 +124,10 @@ export default function LegacyPage() {
         <SectionHeader
           kicker="Established 1928 - Captain's Archive"
           title="The Logbook of Legends"
-          subtitle="Untie the leather-bound chronicle of India's oldest college festival. Verified entries across 99 editions on the Mula River."
+          subtitle="Untie the weathered 1928 chronicle of India's oldest college festival. Click the book to unseal its aged parchment pages."
         />
 
-        {/* Chapter Sequence Bar (Always accessible once opened, or click to jump straight in) */}
+        {/* Sequence of Years Selector */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
           {LOGBOOK_CHAPTERS.map((ch, idx) => {
             const isActive = bookState === 'open' && currentChapterIdx === idx;
@@ -185,11 +149,11 @@ export default function LegacyPage() {
               </button>
             );
           })}
-          {bookState === 'open' && (
+          {bookState !== 'closed' && (
             <button
-              onClick={() => setBookState('closed')}
+              onClick={handleCloseBook}
               className="inline-flex items-center gap-1.5 rounded-lg border border-river-mist bg-river-surface/60 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-steel hover:border-mashaal-ember hover:text-mashaal-ember transition-colors"
-              title="Tie & close the logbook"
+              title="Close & re-tie the chronicle"
             >
               <RotateCcw size={12} />
               <span>Close Book</span>
@@ -198,20 +162,19 @@ export default function LegacyPage() {
         </div>
 
         {/* ============================================================
-            STAGE 1 & 2: CLOSED PIRATE/CAPTAIN'S BOOK -> OPENING POP-UP
+            CINEMATIC STAGE: CLOSED BOOK -> SLOW COVER OPEN + MULTI-PAGE FLIP -> OPEN BOOK
             ============================================================ */}
         <AnimatePresence mode="wait">
           {bookState !== 'open' ? (
             <motion.div
-              key="closed-book-stage"
-              initial={{ opacity: 0, y: 18 }}
+              key="antique-book-opening-stage"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 1.04 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, scale: 1.02 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center justify-center py-6 sm:py-10"
-              style={{ perspective: 1800 }}
+              style={{ perspective: 2200 }}
             >
-              {/* Interactive 3D Leather-Bound Captain's Logbook */}
               <motion.div
                 onClick={handleOpenBook}
                 role="button"
@@ -224,106 +187,163 @@ export default function LegacyPage() {
                     ? { y: -8, rotateY: -6, rotateX: 3, scale: 1.02 }
                     : undefined
                 }
-                whileTap={bookState === 'closed' ? { scale: 0.99 } : undefined}
-                className="relative w-full max-w-[340px] sm:max-w-[410px] aspect-[3/4] cursor-pointer select-none"
+                animate={
+                  bookState === 'opening'
+                    ? { scale: 1.08, y: -4 }
+                    : { scale: 1, y: 0 }
+                }
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full max-w-[340px] sm:max-w-[420px] aspect-[3/4] cursor-pointer select-none"
                 style={{ transformStyle: 'preserve-3d' }}
-                aria-label="Open the 99th Regatta Captain's Logbook"
+                aria-label="Open the 1928 Antique Logbook"
               >
-                {/* Thick Deckled Page Stack (Visible behind Front Cover) */}
+                {/* Aged Thick Deckled Paper Block & Back Cover */}
                 <div
-                  className="absolute inset-y-2 left-3 right-0 rounded-r-2xl bg-gradient-to-r from-[#DFD0B2] via-[#F2E5C9] to-[#D7C39D] border-2 border-[#5D331B] shadow-[0_28px_60px_-14px_rgba(0,0,0,0.55)]"
+                  className="absolute inset-y-2.5 left-3 right-0 rounded-r-xl border-2 border-[#3C2010] shadow-[0_32px_70px_-14px_rgba(0,0,0,0.65)] overflow-hidden"
                   style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(to bottom, rgba(90,52,24,0.08) 0px, rgba(90,52,24,0.08) 1px, transparent 1px, transparent 5px)',
+                    background: 'radial-gradient(ellipse at 40% 50%, #EFE0BE 0%, #D9BE8C 75%, #B99660 100%)',
                   }}
                 >
-                  {/* Pop-up Nautical Illustration emerging as Cover Swings Open */}
-                  <AnimatePresence>
-                    {bookState === 'opening' && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 40, scale: 0.65, rotateX: 35 }}
-                        animate={{ opacity: 1, y: -24, scale: 1, rotateX: 0 }}
-                        exit={{ opacity: 0, y: -40 }}
-                        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center"
-                      >
-                        <NauticalPopUpCrest isLight={isLight} />
-                        <span className="mt-3 font-cinzel text-sm font-bold tracking-[0.25em] uppercase !text-[#4A2511]">
-                          Unsealing 1928 - 2027
-                        </span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Visible Aged Page Ridges along right edge */}
+                  <div
+                    className="absolute inset-y-0 right-0 w-4"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(to right, rgba(90,52,24,0.22) 0px, rgba(90,52,24,0.22) 1px, transparent 1px, transparent 3px)',
+                    }}
+                  />
+
+                  {/* Faint preview of first parchment page underneath */}
+                  <div className="h-full w-full p-7 sm:p-9 flex flex-col justify-between opacity-90">
+                    <CornerFiligree className="text-[#6E4D1F]/70" />
+                    <div className="text-center space-y-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] !text-[#8B2630]">
+                        Unsealing 1928 - 2027
+                      </span>
+                      <p className="font-cinzel text-xl sm:text-2xl font-bold !text-[#2A1C12]">
+                        Turning Through 99 Years...
+                      </p>
+                    </div>
+                    <CornerFiligree className="self-end rotate-180 text-[#6E4D1F]/70" />
+                  </div>
                 </div>
 
-                {/* Front Leather Cover (Swings open in 3D from left spine) */}
+                {/* CASCADING FLIPPING PARCHMENT PAGES (Slow movie-like multi-page flip on open!) */}
+                {bookState === 'opening' &&
+                  [0, 1, 2, 3, 4].map((pageIdx) => (
+                    <motion.div
+                      key={`cascade-page-${pageIdx}`}
+                      initial={{ rotateY: 0, opacity: 0.96 }}
+                      animate={{ rotateY: -172, opacity: 0.2 }}
+                      transition={{
+                        duration: 1.05,
+                        delay: 0.65 + pageIdx * 0.26,
+                        ease: [0.32, 0.08, 0.24, 1],
+                      }}
+                      style={{
+                        transformOrigin: 'left center',
+                        transformStyle: 'preserve-3d',
+                        background:
+                          'linear-gradient(to right, #C9AC7B 0%, #EFE0BE 14%, #F5E8CA 70%, #D9BF8E 100%)',
+                      }}
+                      className="pointer-events-none absolute inset-y-2.5 left-3 right-1 rounded-r-lg border border-[#8A6D3B]/45 shadow-[4px_0_18px_rgba(0,0,0,0.28)] flex items-center justify-center p-8"
+                    >
+                      <div className="w-full h-full border border-[#8A6D3B]/25 flex flex-col justify-between p-4 opacity-50">
+                        <div className="h-2 w-2/3 bg-[#6E4D1F]/20 rounded" />
+                        <div className="space-y-2">
+                          <div className="h-1.5 w-full bg-[#6E4D1F]/15 rounded" />
+                          <div className="h-1.5 w-5/6 bg-[#6E4D1F]/15 rounded" />
+                          <div className="h-1.5 w-4/5 bg-[#6E4D1F]/15 rounded" />
+                        </div>
+                        <span className="font-mono text-[9px] !text-[#5C4630] self-end">
+                          Edition {1928 + pageIdx * 24}
+                        </span>
+                      </div>
+                    </motion.div>
+                  ))}
+
+                {/* HEAVY WEATHERED LEATHER FRONT COVER (Very slow cinematic swing) */}
                 <motion.div
                   animate={
                     bookState === 'opening'
-                      ? { rotateY: -155, opacity: 0.15 }
+                      ? { rotateY: -168, opacity: 0.1 }
                       : { rotateY: 0, opacity: 1 }
                   }
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
                   style={{
                     transformOrigin: 'left center',
                     transformStyle: 'preserve-3d',
                     backfaceVisibility: 'hidden',
+                    background:
+                      'radial-gradient(circle at 60% 35%, #4A2411 0%, #311508 65%, #1D0B03 100%)',
                   }}
-                  className="relative h-full w-full rounded-r-2xl rounded-l-md bg-gradient-to-br from-[#5A2D16] via-[#431F0E] to-[#2B1206] border-2 border-[#784323] shadow-[inset_0_0_40px_rgba(0,0,0,0.55),0_20px_50px_rgba(0,0,0,0.45)] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+                  className="relative h-full w-full rounded-r-xl rounded-l-md border-2 border-[#5D331B] shadow-[inset_0_0_55px_rgba(0,0,0,0.65),0_22px_55px_rgba(0,0,0,0.5)] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
                 >
+                  {/* Worn Leather Scuff & Patina Overlay */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(circle at 20% 25%, rgba(255,220,170,0.35), transparent 45%), radial-gradient(circle at 80% 80%, rgba(0,0,0,0.8), transparent 55%)',
+                    }}
+                  />
+
                   {/* Stitched Leather Spine & Raised Ribs */}
-                  <div className="absolute inset-y-0 left-0 w-9 sm:w-11 bg-gradient-to-r from-[#230E05] via-[#3A190A] to-[#4F2512] border-r border-black/40 flex flex-col justify-evenly py-8 px-1.5">
+                  <div className="absolute inset-y-0 left-0 w-9 sm:w-11 bg-gradient-to-r from-[#140702] via-[#2B1206] to-[#3E1B0B] border-r border-black/50 flex flex-col justify-evenly py-8 px-1.5">
                     {[0, 1, 2, 3].map((rib) => (
                       <div key={rib} className="space-y-1">
-                        <div className="h-1.5 rounded-full bg-[#6E391B]/70 shadow-sm" />
-                        <div className="text-center font-mono text-[8px] text-[#D4AF37]/50">✕</div>
+                        <div className="h-1.5 rounded-full bg-[#5C2D14]/80 shadow-sm" />
+                        <div className="text-center font-mono text-[8px] text-[#C9A050]/45">✕</div>
                       </div>
                     ))}
                   </div>
 
-                  {/* Brass Corner Guards */}
-                  <div className="absolute top-0 right-0 h-10 w-10 border-t-4 border-r-4 border-[#C9A050] rounded-tr-xl" />
-                  <div className="absolute bottom-0 right-0 h-10 w-10 border-b-4 border-r-4 border-[#C9A050] rounded-br-xl" />
+                  {/* Aged Tarnished Brass Corner Guards */}
+                  <div className="absolute top-0 right-0 h-11 w-11 border-t-4 border-r-4 border-[#B0893D]/85 rounded-tr-lg" />
+                  <div className="absolute bottom-0 right-0 h-11 w-11 border-b-4 border-r-4 border-[#B0893D]/85 rounded-br-lg" />
 
-                  {/* Woven Hemp Rope Tie wrapped around the Logbook */}
+                  {/* Woven Hemp Rope Tie */}
                   <motion.div
                     animate={
                       bookState === 'opening'
-                        ? { scaleX: 1.3, opacity: 0 }
+                        ? { scaleX: 1.25, opacity: 0 }
                         : { scaleX: 1, opacity: 1 }
                     }
-                    transition={{ duration: 0.35 }}
+                    transition={{ duration: 0.65 }}
                     className="pointer-events-none absolute inset-x-0 top-[56%] -translate-y-1/2 z-20 flex items-center"
                   >
-                    <div className="w-full h-2.5 bg-gradient-to-r from-[#8B683B] via-[#C8A165] to-[#7A5930] shadow-[0_3px_6px_rgba(0,0,0,0.55)] border-y border-[#4F3518]" />
+                    <div className="w-full h-2.5 bg-gradient-to-r from-[#7B5A31] via-[#BA9258] to-[#6B4D27] shadow-[0_4px_8px_rgba(0,0,0,0.6)] border-y border-[#3E2810]" />
                     <div className="absolute left-[46%] -translate-x-1/2 flex items-center justify-center">
-                      <div className="h-6 w-6 rounded-full bg-[#B68D52] border-2 border-[#593B1A] shadow-md" />
+                      <div className="h-6 w-6 rounded-full bg-[#A88048] border-2 border-[#4A3013] shadow-md" />
                     </div>
                   </motion.div>
 
-                  {/* Gold-Foil Cover Typography & Official COEP Boat Club Crest */}
+                  {/* Official COEP Tech Boat Club Medallion & Gold-Foil Title */}
                   <div className="relative z-10 pl-8 sm:pl-10 flex flex-col items-center text-center pt-3">
-                    <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-[#D4AF37] bg-[#F5EBD6] p-3 overflow-hidden shadow-[0_0_28px_rgba(212,175,55,0.35)]">
+                    <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full border-2 border-[#C9A050] bg-[#EFE0BE] p-3 overflow-hidden shadow-[0_0_28px_rgba(201,160,80,0.3)]">
                       <img
                         src="/coep-boat-club-logo.png"
                         alt="COEP Tech Boat Club - Row to Win"
                         className="h-full w-full object-contain mix-blend-multiply scale-110"
                       />
                     </div>
-                    <span className="mt-4 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] uppercase !text-[#D4AF37]">
+                    <span className="mt-4 font-mono text-[9px] sm:text-[10px] tracking-[0.28em] uppercase !text-[#C9A050]">
                       COEP Boat Club • Est. 1928
                     </span>
-                    <h2 className="mt-2 font-cinzel text-2xl sm:text-3xl font-bold tracking-wide !text-[#FAF6EE] drop-shadow">
+                    <h2 className="mt-1.5 font-cinzel text-2xl sm:text-3xl font-bold tracking-wide !text-[#F5E8CA] drop-shadow">
                       Logbook of Legends
                     </h2>
-                    <div className="mt-2 h-[1px] w-20 bg-[#D4AF37]/50" />
+                    <div className="mt-2 h-[1px] w-20 bg-[#C9A050]/45" />
                   </div>
 
-                  {/* Bottom Interactive Cue */}
+                  {/* Interactive Cue */}
                   <div className="relative z-10 pl-8 sm:pl-10 flex flex-col items-center pb-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#1F0D05]/85 px-4 py-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] !text-[#F3E2A3] shadow-lg animate-pulse">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A050]/45 bg-[#160803]/85 px-4 py-2 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] !text-[#EFE0BE] shadow-lg">
                       <BookOpen size={13} />
-                      <span>Click to Open Logbook</span>
+                      <span>
+                        {bookState === 'opening' ? 'Opening Chronicle...' : 'Click to Open Logbook'}
+                      </span>
                     </span>
                   </div>
                 </motion.div>
@@ -331,38 +351,54 @@ export default function LegacyPage() {
             </motion.div>
           ) : (
             /* ============================================================
-               STAGE 3: OPEN TWO-PAGE ORNATE VINTAGE PARCHMENT SPREAD
+               OPEN ANTIQUE TWO-PAGE BOOK (Physical Paper Edges + Gutter Spine, No Boxy UI Borders)
                ============================================================ */
             <motion.div
-              key="open-book-spread"
+              key="open-antique-book"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              style={{ perspective: 1800 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              style={{ perspective: 2200 }}
+              className="relative mx-auto"
             >
-              {/* Outer Mahogany Leather Cover Binding */}
-              <div className="relative rounded-2xl border-2 border-[#5D331B] bg-gradient-to-b from-[#3A1C0D] via-[#2B1409] to-[#1F0D05] p-2 sm:p-4 shadow-[0_24px_65px_-14px_rgba(0,0,0,0.45)]">
-                {/* Stacked Page Thickness Strips (Left & Right) */}
-                <div className="relative rounded-xl border border-[#B89F74]/50 bg-[#E6D7B9] p-1 sm:p-1.5 shadow-inner">
-                  {/* Open Two-Page Spread */}
+              {/* Physical Leather Hardcover Backing & Layered Page Thickness Edges */}
+              <div className="relative bg-[#261208] p-2 sm:p-3.5 rounded-md shadow-[0_32px_80px_-18px_rgba(0,0,0,0.65)]">
+                {/* Multi-layered Aged Page Stack Ridges (Left & Right) */}
+                <div
+                  className="relative px-1.5 sm:px-3 py-1 rounded-sm shadow-inner"
+                  style={{
+                    background:
+                      'repeating-linear-gradient(to right, #B79868 0px, #DFC79C 2px, #C6A979 3px, #E8D5AF 5px)',
+                  }}
+                >
+                  {/* Open Two-Page Parchment Spread */}
                   <div
-                    className={`relative rounded-lg overflow-hidden ${
-                      isLight
-                        ? 'bg-[#F6ECD7] text-[#2A1C12]'
-                        : 'bg-[#1B1510] text-[#F5EFE6]'
-                    }`}
+                    className="relative overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.35)]"
+                    style={isLight ? AGED_PARCHMENT_LIGHT : AGED_PARCHMENT_DARK}
                   >
-                    {/* Central Book Spine Shadow on Desktop */}
+                    {/* Realistic Deep Curved Spine Shadow down the center */}
                     <div
                       aria-hidden="true"
-                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 bg-gradient-to-r from-black/5 via-black/25 to-black/5 z-20"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-black/25 z-20"
+                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-20 z-20"
+                      style={{
+                        background: isLight
+                          ? 'linear-gradient(to right, rgba(60,34,12,0) 0%, rgba(60,34,12,0.16) 40%, rgba(35,18,5,0.34) 50%, rgba(60,34,12,0.16) 60%, rgba(60,34,12,0) 100%)'
+                          : 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.35) 58%, rgba(0,0,0,0) 100%)',
+                      }}
                     />
 
-                    {/* Smooth 3D Page-Turn Animation across Years */}
+                    {/* Subtle Antique Paper Aging Vignette */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10"
+                      style={{
+                        boxShadow: isLight
+                          ? 'inset 0 0 65px rgba(105, 70, 28, 0.28)'
+                          : 'inset 0 0 75px rgba(0, 0, 0, 0.65)',
+                      }}
+                    />
+
+                    {/* Slow, Realistic 3D Hinged Page Turn between Years */}
                     <AnimatePresence mode="wait" custom={flipDirection}>
                       <motion.div
                         key={currentChapter.id}
@@ -370,38 +406,40 @@ export default function LegacyPage() {
                         variants={{
                           enter: (dir: number) => ({
                             opacity: 0,
-                            rotateY: dir > 0 ? 22 : -22,
-                            x: dir > 0 ? 28 : -28,
+                            rotateY: dir > 0 ? 55 : -55,
+                            scaleX: 0.94,
                           }),
-                          center: { opacity: 1, rotateY: 0, x: 0 },
+                          center: {
+                            opacity: 1,
+                            rotateY: 0,
+                            scaleX: 1,
+                          },
                           exit: (dir: number) => ({
                             opacity: 0,
-                            rotateY: dir > 0 ? -22 : 22,
-                            x: dir > 0 ? -28 : 28,
+                            rotateY: dir > 0 ? -55 : 55,
+                            scaleX: 0.94,
                           }),
                         }}
                         initial="enter"
                         animate="center"
                         exit="exit"
-                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.95, ease: [0.32, 0.08, 0.24, 1] }}
                         style={{
-                          transformOrigin: 'center center',
+                          transformOrigin: flipDirection > 0 ? 'center center' : 'center center',
                           transformStyle: 'preserve-3d',
                         }}
-                        className="grid grid-cols-1 lg:grid-cols-2 min-h-[440px] sm:min-h-[470px]"
+                        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[450px] sm:min-h-[490px]"
                       >
-                        {/* LEFT PAGE: Chapter Header, Drop Cap & Narrative */}
-                        <div className="relative p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#8A6D3B]/25">
-                          {/* 4 Ornate Corner Filigrees */}
-                          <CornerFiligree className={`absolute top-2.5 left-2.5 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute top-2.5 right-2.5 rotate-90 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute bottom-2.5 left-2.5 -rotate-90 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute bottom-2.5 right-2.5 rotate-180 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
+                        {/* LEFT PAGE: Illuminated Drop Cap & Narrative */}
+                        <div className="relative p-7 sm:p-11 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 border-[#8A6D3B]/20">
+                          <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
 
-                          <div className="relative z-10 pt-2 sm:pt-3 space-y-5">
-                            {/* Chapter Subheader & Year */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8A6D3B]/25 pb-3">
-                              <div className="flex items-center gap-2 text-[#8B2630] dark:text-[#D4AF37]">
+                          <div className="relative z-10 pt-2 space-y-5">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7B5A2E]/30 pb-3">
+                              <div className="flex items-center gap-2">
                                 <History size={14} className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'} />
                                 <span
                                   className={`font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest ${
@@ -413,39 +451,37 @@ export default function LegacyPage() {
                               </div>
                               <span
                                 className={`font-cinzel text-lg sm:text-xl font-bold tabular-nums ${
-                                  isLight ? '!text-[#13293D]' : '!text-[#F3E2A3]'
+                                  isLight ? '!text-[#2A1C12]' : '!text-[#F3E2A3]'
                                 }`}
                               >
                                 Year {currentChapter.year}
                               </span>
                             </div>
 
-                            {/* Chapter Title */}
                             <h2
                               className={`font-cinzel text-2xl sm:text-3xl font-bold leading-tight ${
-                                isLight ? '!text-[#1C1917]' : '!text-[#FAF6EE]'
+                                isLight ? '!text-[#1D120B]' : '!text-[#FAF6EE]'
                               }`}
                             >
                               {currentChapter.title}
                             </h2>
 
-                            {/* Ornate Divider */}
                             <div className="flex items-center gap-3 opacity-60">
-                              <div className="h-px flex-1 bg-[#8A6D3B]/50" />
-                              <Anchor size={14} className={isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'} />
-                              <div className="h-px flex-1 bg-[#8A6D3B]/50" />
+                              <div className="h-px flex-1 bg-[#7B5A2E]/50" />
+                              <Compass size={14} className={isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'} />
+                              <div className="h-px flex-1 bg-[#7B5A2E]/50" />
                             </div>
 
-                            {/* Illuminated Drop-Cap Paragraph (matches vintage 2-page spread) */}
+                            {/* Illuminated Drop-Cap Paragraph */}
                             <div
-                              className={`text-sm sm:text-[15.5px] leading-[1.78] font-normal clearfix ${
-                                isLight ? '!text-[#2C221B]' : '!text-[#E7E5E4]'
+                              className={`text-sm sm:text-[15.5px] leading-[1.82] font-normal clearfix ${
+                                isLight ? '!text-[#2C1E14]' : '!text-[#E7E5E4]'
                               }`}
                             >
                               <span
                                 className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-cinzel text-4xl sm:text-5xl font-bold shadow-inner ${
                                   isLight
-                                    ? 'border-[#5D331B] bg-[#EAD9B7] !text-[#4A2511]'
+                                    ? 'border-[#5D331B] bg-[#E3CCA1] !text-[#3A1C0D]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
                                 }`}
                               >
@@ -455,23 +491,25 @@ export default function LegacyPage() {
                             </div>
                           </div>
 
-                          <div className="relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest opacity-65">
+                          <div
+                            className={`relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest ${
+                              isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
+                            }`}
+                          >
                             <span>COEP Boat Club Chronicle</span>
                             <span>Folio {String(currentChapterIdx * 2 + 1).padStart(2, '0')}</span>
                           </div>
                         </div>
 
-                        {/* RIGHT PAGE: Seal, Historical Milestones, Compass & Author */}
-                        <div className="relative p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
-                          {/* 4 Ornate Corner Filigrees */}
-                          <CornerFiligree className={`absolute top-2.5 left-2.5 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute top-2.5 right-2.5 rotate-90 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute bottom-2.5 left-2.5 -rotate-90 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
-                          <CornerFiligree className={`absolute bottom-2.5 right-2.5 rotate-180 ${isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'}`} />
+                        {/* RIGHT PAGE: Typeset Milestones, Wax Stamp & Author */}
+                        <div className="relative p-7 sm:p-11 lg:p-14 flex flex-col justify-between">
+                          <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
+                          <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
 
-                          <div className="relative z-10 pt-2 sm:pt-3 space-y-6">
-                            {/* Top Seal & Edition Stamp */}
-                            <div className="flex items-center justify-between border-b border-[#8A6D3B]/25 pb-3">
+                          <div className="relative z-10 pt-2 space-y-6">
+                            <div className="flex items-center justify-between border-b border-[#7B5A2E]/30 pb-3">
                               <span
                                 className={`font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest ${
                                   isLight ? '!text-[#6E4D1F]' : '!text-[#C9A050]'
@@ -480,10 +518,10 @@ export default function LegacyPage() {
                                 Log Entry #{currentChapterIdx + 1} of {LOGBOOK_CHAPTERS.length}
                               </span>
                               <div
-                                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                                className={`inline-flex items-center gap-1.5 border-b border-dashed pb-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
                                   isLight
-                                    ? 'border-[#8B2630]/35 bg-[#8B2630]/10 !text-[#8B2630]'
-                                    : 'border-[#C9A050]/40 bg-[#C9A050]/10 !text-[#F3E2A3]'
+                                    ? 'border-[#8B2630]/50 !text-[#8B2630]'
+                                    : 'border-[#C9A050]/50 !text-[#F3E2A3]'
                                 }`}
                               >
                                 <Award size={12} />
@@ -491,27 +529,21 @@ export default function LegacyPage() {
                               </div>
                             </div>
 
-                            {/* Verified Historical Milestones Box */}
-                            <div
-                              className={`rounded-xl border p-4 sm:p-6 space-y-3 ${
-                                isLight
-                                  ? 'border-[#B89F74]/60 bg-[#EBDCBE]/70'
-                                  : 'border-[#C9A050]/25 bg-[#120D09]'
-                              }`}
-                            >
+                            {/* Typeset Historical Milestones (no modern box borders — authentic ink rule styling) */}
+                            <div className="py-2 space-y-3.5">
                               <span
-                                className={`text-[10px] font-mono font-bold uppercase tracking-[0.22em] block ${
+                                className={`text-[10px] font-mono font-bold uppercase tracking-[0.25em] block ${
                                   isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'
                                 }`}
                               >
                                 Verified Historical Milestones
                               </span>
-                              <ul className="space-y-2.5 text-xs sm:text-sm">
+                              <ul className="space-y-3 text-sm leading-relaxed border-l-2 border-[#7B5A2E]/35 pl-4">
                                 {currentChapter.highlights.map((h, i) => (
                                   <li
                                     key={i}
                                     className={`flex items-start gap-2.5 ${
-                                      isLight ? '!text-[#2C221B]' : '!text-[#E7E5E4]'
+                                      isLight ? '!text-[#2C1E14]' : '!text-[#E7E5E4]'
                                     }`}
                                   >
                                     <span className="font-mono font-bold text-[#9A6E1C] mt-0.5">-</span>
@@ -521,15 +553,17 @@ export default function LegacyPage() {
                               </ul>
                             </div>
 
-                            {/* Decorative Compass & Author Attribution */}
-                            <div className="pt-2 flex flex-col items-center text-center space-y-3">
-                              <Compass
-                                size={26}
-                                className={isLight ? 'text-[#8A6D3B]/70' : 'text-[#C9A050]/70'}
-                              />
+                            {/* Wax Seal & Author Attribution */}
+                            <div className="pt-4 flex flex-col items-center text-center space-y-2.5">
+                              <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#8B2630]/60 bg-[#8B2630]/15 shadow-inner">
+                                <Compass
+                                  size={22}
+                                  className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'}
+                                />
+                              </div>
                               <p
-                                className={`font-mono text-xs tracking-wider ${
-                                  isLight ? '!text-[#5C4630]' : '!text-[#A8A29E]'
+                                className={`font-cinzel text-sm tracking-wide ${
+                                  isLight ? '!text-[#4A321F]' : '!text-[#C9A050]'
                                 }`}
                               >
                                 - {currentChapter.author}
@@ -537,7 +571,11 @@ export default function LegacyPage() {
                             </div>
                           </div>
 
-                          <div className="relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest opacity-65">
+                          <div
+                            className={`relative z-10 pt-6 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest ${
+                              isLight ? '!text-[#6E4D1F]/75' : '!text-[#A8A29E]/75'
+                            }`}
+                          >
                             <span>Mula River Archives</span>
                             <span>Folio {String(currentChapterIdx * 2 + 2).padStart(2, '0')}</span>
                           </div>
@@ -545,25 +583,25 @@ export default function LegacyPage() {
                       </motion.div>
                     </AnimatePresence>
 
-                    {/* Bottom Page-Turn Navigation Controls */}
+                    {/* Antique Book Ribbon Footer Navigation */}
                     <div
-                      className={`relative z-30 flex items-center justify-between border-t px-4 sm:px-8 py-3.5 ${
+                      className={`relative z-30 flex items-center justify-between border-t px-5 sm:px-10 py-3.5 ${
                         isLight
-                          ? 'border-[#8A6D3B]/25 bg-[#EFE2C6]'
-                          : 'border-[#C9A050]/20 bg-[#15100C]'
+                          ? 'border-[#7B5A2E]/30 bg-[#E6D2AA]/80'
+                          : 'border-[#C9A050]/20 bg-[#140F0A]/90'
                       }`}
                     >
-                      <Button
-                        variant="secondary"
-                        size="sm"
+                      <button
                         onClick={handlePrev}
                         disabled={currentChapterIdx === 0}
-                        className="flex items-center gap-1.5 text-xs"
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider transition-opacity disabled:opacity-35 ${
+                          isLight ? '!text-[#3A1C0D] hover:!text-[#8B2630]' : '!text-[#F3E2A3] hover:!text-white'
+                        }`}
                       >
-                        <ChevronLeft size={15} />
-                        <span className="hidden xs:inline">Later Era (2027)</span>
+                        <ChevronLeft size={16} />
+                        <span className="hidden xs:inline">Turn Back (2027)</span>
                         <span className="xs:hidden">Prev</span>
-                      </Button>
+                      </button>
 
                       <span
                         className={`font-mono text-[10px] sm:text-xs uppercase tracking-widest ${
@@ -573,17 +611,17 @@ export default function LegacyPage() {
                         Year {currentChapter.year} • {currentChapterIdx + 1} / {LOGBOOK_CHAPTERS.length}
                       </span>
 
-                      <Button
-                        variant="primary"
-                        size="sm"
+                      <button
                         onClick={handleNext}
                         disabled={currentChapterIdx === LOGBOOK_CHAPTERS.length - 1}
-                        className="flex items-center gap-1.5 text-xs"
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-opacity disabled:opacity-35 ${
+                          isLight ? '!text-[#8B2630] hover:!text-[#3A1C0D]' : '!text-[#D4AF37] hover:!text-white'
+                        }`}
                       >
-                        <span className="hidden xs:inline">Earlier (Toward 1928)</span>
+                        <span className="hidden xs:inline">Turn Page (Toward 1928)</span>
                         <span className="xs:hidden">Next</span>
-                        <ChevronRight size={15} />
-                      </Button>
+                        <ChevronRight size={16} />
+                      </button>
                     </div>
                   </div>
                 </div>
