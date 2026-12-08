@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Shield, Mail, Instagram, Linkedin, Search, Users, ExternalLink, Award, Code2 } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Mail, Search, User } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
-import TiltCard from '@/components/ui/TiltCard';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { COMMITTEE_MEMBERS } from '@/data/regattaData';
+import { useTheme } from '@/context/ThemeContext';
 
 interface Department {
   id: string;
@@ -29,15 +29,302 @@ interface TeamMemberItem {
 // Convert Google Drive view links to direct embeddable URLs and pass through data URLs
 export function formatPhotoUrl(url?: string): string | undefined {
   if (!url) return undefined;
-  // If base64 data URL, return directly
   if (url.startsWith('data:image/')) return url;
-  
-  // Convert all Google Drive view formats to direct thumbnail embeds
+
   const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
   if (driveMatch && driveMatch[1]) {
     return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
   }
   return url;
+}
+
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3.5 w-3.5"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-3.5 w-3.5"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function getInitials(name: string) {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+function ImmersiveMemberCard({
+  member,
+  index,
+  isLight,
+  badgeLabel,
+}: {
+  member: TeamMemberItem;
+  index: number;
+  isLight: boolean;
+  badgeLabel?: string;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 });
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Smooth spring physics matching regatta-demo card motion
+  const springConfig = { stiffness: 260, damping: 20, mass: 0.6 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+    setGlowPos({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const photoSrc = formatPhotoUrl(member.image);
+  const hasLinks = Boolean(member.email || member.instagram || member.linkedin);
+  const mailHref = member.email
+    ? member.email.startsWith('mailto:')
+      ? member.email
+      : `mailto:${member.email}`
+    : undefined;
+
+  return (
+    <div style={{ perspective: 950 }} className="w-full h-full">
+      <motion.article
+        ref={cardRef}
+        onMouseEnter={() => setHovered(true)}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, delay: Math.min(index * 0.03, 0.2) }}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d',
+        }}
+        whileHover={{ y: -8, scale: 1.02 }}
+        className={`relative group h-full rounded-2xl sm:rounded-[28px] p-2.5 sm:p-3.5 flex flex-col justify-between transition-shadow duration-300 will-change-transform border ${
+          isLight
+            ? 'bg-[#F4F3EF] border-black/10 shadow-[0_8px_24px_rgba(10,10,10,0.06)] hover:shadow-[0_24px_48px_rgba(10,10,10,0.16)] hover:border-[#FF4D00]/35'
+            : 'bg-river-surface border-white/10 shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:shadow-[0_24px_48px_rgba(0,0,0,0.7)] hover:border-[#FF4D00]/45'
+        }`}
+      >
+        {/* Cursor-following spotlight sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-2xl sm:rounded-[28px] transition-opacity duration-300"
+          style={{
+            opacity: hovered ? 1 : 0,
+            background: `radial-gradient(240px circle at ${glowPos.x}% ${glowPos.y}%, rgba(255, 77, 0, 0.11), rgba(184, 134, 59, 0.06) 45%, transparent 75%)`,
+          }}
+        />
+
+        <div className="relative z-10">
+          {/* Portrait Frame */}
+          <div
+            className={`relative aspect-square sm:aspect-[4/5] w-full overflow-hidden rounded-xl sm:rounded-[20px] border ${
+              isLight
+                ? 'bg-[#EAE7DF] border-black/6'
+                : 'bg-river-abyss border-white/10'
+            }`}
+          >
+            {/* Monogram Fallback */}
+            <div
+              className={`absolute inset-0 h-full w-full flex flex-col items-center justify-center gap-2 p-3 sm:p-4 text-center ${
+                isLight
+                  ? 'text-[#0A0A0A]/45 bg-gradient-to-b from-[#EAE7DF] to-[#DFDBD0]'
+                  : 'text-steel bg-gradient-to-b from-river-surface to-river-abyss'
+              }`}
+            >
+              <div
+                className={`flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full border shadow-inner ${
+                  isLight
+                    ? 'border-black/12 bg-[#F4F3EF] text-[#0A0A0A]/75'
+                    : 'border-molten-gold/30 bg-river-abyss text-champagne'
+                }`}
+              >
+                {photoSrc ? (
+                  <User className="h-5 w-5 sm:h-6 sm:w-6 stroke-[1.5]" />
+                ) : (
+                  <span className="font-cinzel text-lg sm:text-2xl font-semibold">
+                    {getInitials(member.name)}
+                  </span>
+                )}
+              </div>
+              {!photoSrc && (
+                <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] opacity-60">
+                  COEP Boat Club
+                </span>
+              )}
+            </div>
+
+            {photoSrc && (
+              <img
+                src={photoSrc}
+                alt={`${member.name} - ${member.role}`}
+                loading="lazy"
+                className="relative z-[1] h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
+
+            {badgeLabel && (
+              <div className="absolute top-2.5 left-2.5 z-[2]">
+                <span className="rounded-full bg-[#0A0A0A]/80 backdrop-blur-md px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] !text-[#FAF6EE] border border-white/15">
+                  {badgeLabel}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Untruncated Post & Name */}
+          <div className="pt-2.5 sm:pt-4 px-1 sm:px-1.5 space-y-0.5 sm:space-y-1">
+            <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#FF4D00] leading-snug">
+              {badgeLabel ? member.role : member.department}
+            </p>
+            <h3
+              className={`font-cinzel text-lg sm:text-2xl font-semibold leading-tight ${
+                isLight ? 'text-[#0A0A0A]' : 'text-champagne'
+              }`}
+            >
+              {member.name}
+            </h3>
+            {!badgeLabel && member.role && (
+              <p className="text-[11px] sm:text-xs text-steel leading-snug">
+                {member.role}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Embedded Circular Contact / Social Icons */}
+        <div className="relative z-10 pt-2.5 sm:pt-3.5 px-1 sm:px-1.5 pb-0.5 sm:pb-1 flex items-center gap-1.5 sm:gap-2">
+          {mailHref && (
+            <a
+              href={mailHref}
+              aria-label={`Email ${member.name}`}
+              title={`Email ${member.name}`}
+              className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border transition-colors ${
+                isLight
+                  ? 'border-black/15 bg-white/70 text-[#0A0A0A]/75 hover:bg-[#0A0A0A] hover:text-[#F4F3EF] hover:border-[#0A0A0A]'
+                  : 'border-white/15 bg-river-abyss text-champagne hover:bg-molten-gold hover:text-obsidian hover:border-molten-gold'
+              }`}
+            >
+              <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            </a>
+          )}
+          {member.instagram && (
+            <a
+              href={member.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on Instagram`}
+              title={`${member.name} on Instagram`}
+              className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border transition-colors ${
+                isLight
+                  ? 'border-black/15 bg-white/70 text-[#0A0A0A]/75 hover:bg-[#FF4D00] hover:text-white hover:border-[#FF4D00]'
+                  : 'border-white/15 bg-river-abyss text-champagne hover:bg-[#FF4D00] hover:text-white hover:border-[#FF4D00]'
+              }`}
+            >
+              <InstagramIcon />
+            </a>
+          )}
+          {member.linkedin && (
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} on LinkedIn`}
+              title={`${member.name} on LinkedIn`}
+              className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border transition-colors ${
+                isLight
+                  ? 'border-black/15 bg-white/70 text-[#0A0A0A]/75 hover:bg-[#0A0A0A] hover:text-[#F4F3EF] hover:border-[#0A0A0A]'
+                  : 'border-white/15 bg-river-abyss text-champagne hover:bg-molten-gold hover:text-obsidian hover:border-molten-gold'
+              }`}
+            >
+              <LinkedInIcon />
+            </a>
+          )}
+          {!hasLinks && (
+            <div className="flex items-center gap-1.5 sm:gap-2 opacity-30" aria-label="Contact links pending">
+              <span
+                className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border ${
+                  isLight ? 'border-black/15 text-[#0A0A0A]' : 'border-white/15 text-steel'
+                }`}
+              >
+                <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+              </span>
+              <span
+                className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border ${
+                  isLight ? 'border-black/15 text-[#0A0A0A]' : 'border-white/15 text-steel'
+                }`}
+              >
+                <InstagramIcon />
+              </span>
+              <span
+                className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border ${
+                  isLight ? 'border-black/15 text-[#0A0A0A]' : 'border-white/15 text-steel'
+                }`}
+              >
+                <LinkedInIcon />
+              </span>
+            </div>
+          )}
+        </div>
+      </motion.article>
+    </div>
+  );
 }
 
 const DEFAULT_DEPARTMENTS: Department[] = [
@@ -57,6 +344,8 @@ const DEFAULT_DEPARTMENTS: Department[] = [
 ];
 
 export default function TeamPage() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [selectedDept, setSelectedDept] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [departments, setDepartments] = useState<Department[]>(DEFAULT_DEPARTMENTS);
@@ -79,7 +368,6 @@ export default function TeamPage() {
     async function loadDynamicTeam() {
       if (!isSupabaseConfigured) return;
       try {
-        // 1. Fetch departments ordered by admin display_order
         const { data: deptData } = await supabase
           .from('departments')
           .select('id, name, display_order')
@@ -92,7 +380,6 @@ export default function TeamPage() {
           ]);
         }
 
-        // 2. Fetch published members ordered by display_order
         const { data: memberData } = await supabase
           .from('team_members')
           .select('*')
@@ -100,18 +387,23 @@ export default function TeamPage() {
           .order('display_order', { ascending: true });
 
         if (memberData && memberData.length > 0) {
-          const mapped: TeamMemberItem[] = memberData.map((m: any) => ({
-            id: m.id,
-            name: m.name,
-            role: m.role,
-            departmentId: m.department_id || 'leadership',
-            department: m.department_name || 'Committee',
-            email: m.email,
-            instagram: m.instagram,
-            linkedin: m.linkedin,
-            image: m.image,
-            display_order: m.display_order,
-          }));
+          // Merge static enrichment (photos/social links) when Supabase fields are empty
+          const staticById = new Map(COMMITTEE_MEMBERS.map((m) => [m.id, m]));
+          const mapped: TeamMemberItem[] = memberData.map((m: any) => {
+            const fallback = staticById.get(m.id);
+            return {
+              id: m.id,
+              name: m.name,
+              role: m.role,
+              departmentId: m.department_id || 'leadership',
+              department: m.department_name || 'Committee',
+              email: m.email || fallback?.email,
+              instagram: m.instagram || fallback?.instagram,
+              linkedin: m.linkedin || fallback?.linkedin,
+              image: m.image || fallback?.image,
+              display_order: m.display_order,
+            };
+          });
           setMembers(mapped);
         }
       } catch (err) {
@@ -121,7 +413,6 @@ export default function TeamPage() {
     loadDynamicTeam();
   }, []);
 
-  // Dynamic Executive Core Leaders
   const incharge = members.find(
     (m) =>
       m.id === 'ri' ||
@@ -131,16 +422,15 @@ export default function TeamPage() {
     id: 'ri',
     name: 'Dr. Satish Kumbhar',
     role: 'Regatta Incharge',
-    department: 'Applied Mechanics Department • COEP Tech',
+    department: 'Applied Mechanics Department - COEP Tech',
     departmentId: 'leadership',
     email: 'incharge.regatta@coeptech.ac.in',
-    image: undefined,
+    image: '/team/ri.png',
+    display_order: 1,
   };
 
   const secretary = members.find(
-    (m) =>
-      m.id === 'rs' ||
-      m.role.toLowerCase().includes('secretary')
+    (m) => m.id === 'rs' || m.role.toLowerCase().includes('secretary')
   ) || {
     id: 'rs',
     name: 'Sanket Khedkar',
@@ -148,13 +438,12 @@ export default function TeamPage() {
     department: 'Executive Student Committee Lead',
     departmentId: 'leadership',
     email: 'sanketkhedkar9767@gmail.com',
-    image: 'https://kommodo.ai/i/tgWBibBk5GaUaOPGzz4X',
+    image: '/team/sanket-khedkar.jpg',
+    display_order: 2,
   };
 
   const coordinator = members.find(
-    (m) =>
-      m.id === 'rcc' ||
-      m.role.toLowerCase().includes('coordinator')
+    (m) => m.id === 'rcc' || m.role.toLowerCase().includes('coordinator')
   ) || {
     id: 'rcc',
     name: 'Utkarsh More',
@@ -163,17 +452,16 @@ export default function TeamPage() {
     departmentId: 'leadership',
     email: '',
     image: '/team/utkarsh-more.jpg',
+    display_order: 3,
   };
 
   const execIds = new Set([incharge.id, secretary.id, coordinator.id, 'ri', 'rs', 'rcc']);
 
   const filteredMembers = members
     .filter((m) => {
-      // Exclude top 3 executive leaders (Incharge, Secretary, Chief Coordinator)
       if (execIds.has(m.id) || m.role.toLowerCase().includes('incharge')) {
         return false;
       }
-
       const matchesDept = selectedDept === 'All' || m.departmentId === selectedDept;
       const matchesSearch =
         m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -182,7 +470,6 @@ export default function TeamPage() {
       return matchesDept && matchesSearch;
     })
     .sort((a, b) => {
-      // Kunal Jadhav (Head of Web and Tech) is in 1st order among heads
       const aIsKunal = a.id === 'wt1' || a.name.toLowerCase().includes('kunal');
       const bIsKunal = b.id === 'wt1' || b.name.toLowerCase().includes('kunal');
       if (aIsKunal && !bIsKunal) return -1;
@@ -190,289 +477,57 @@ export default function TeamPage() {
       return (a.display_order || 0) - (b.display_order || 0);
     });
 
-  const inchargePhoto = formatPhotoUrl(incharge.image);
-  const inchargeInitials = incharge.name
-    .split(' ')
-    .map((n) => n[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('');
-
-  const secretaryPhoto = formatPhotoUrl(secretary.image);
-  const secretaryInitials = secretary.name
-    .split(' ')
-    .map((n) => n[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('');
-
-  const coordinatorPhoto = formatPhotoUrl(coordinator.image);
-  const coordinatorInitials = coordinator.name
-    .split(' ')
-    .map((n) => n[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('');
-
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-28 sm:pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           kicker="COEP Technological University"
-          title="Leadership & Core Committee"
-          subtitle="Guided by esteemed university faculty and student visionaries driving 99 years of aquatic dominance and collegiate festival excellence."
+          title="The 99th Core"
+          subtitle="The faculty incharge, student secretary, coordinators, and portfolio leads carrying the legacy of COEP Boat Club into its 99th edition."
         />
 
-        {/* Executive Leadership Showcase: Incharge, Secretary, Chief Coordinator */}
-        <div className="mb-20">
-          <div className="flex items-center gap-2 mb-8">
-            <span className="h-2.5 w-2.5 rounded-full bg-molten-gold animate-pulse" />
-            <h3 className="font-cinzel text-xs font-bold uppercase tracking-[0.35em] text-molten-gold">
-              Executive Core Leadership
+        {/* Executive Core Leadership */}
+        <div className="mb-16">
+          <div className="flex items-center gap-4 mb-6">
+            <h3 className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#FF4D00] font-bold">
+              Executive Leadership
             </h3>
+            <div className="h-px flex-1 bg-river-mist" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* 1. Regatta Incharge (Faculty Governance) */}
-            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
-              <div>
-                {/* Big Impressive Portrait Showcase */}
-                <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  {/* Underneath Monogram Fallback */}
-                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                      <Shield className="text-molten-gold" size={48} />
-                    </div>
-                    <span className="font-cinzel text-2xl font-black text-gold-foil">
-                      {incharge.name}
-                    </span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">
-                      {incharge.role}
-                    </span>
-                    <span className="text-[11px] text-steel-dim font-mono mt-1">
-                      {incharge.department || 'Applied Mechanics Department, COEP Tech'}
-                    </span>
-                  </div>
-
-                  {/* Photo Layer */}
-                  {inchargePhoto && (
-                    <img
-                      src={inchargePhoto}
-                      alt={incharge.name}
-                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
-                      Faculty Incharge
-                    </span>
-                  </div>
-                  {inchargePhoto && (
-                    <div className="absolute bottom-3 left-3 right-3 z-10">
-                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{incharge.name}</p>
-                      <p className="text-[11px] font-mono text-molten-gold">{incharge.role}</p>
-                    </div>
-                  )}
-                </div>
-
-                <h3 className="font-cinzel text-2xl font-bold text-gold-foil">
-                  {incharge.name}
-                </h3>
-                <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  {incharge.role}
-                </p>
-                <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  {incharge.department || 'Applied Mechanics Department • COEP Tech'}
-                </p>
-                <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-                  Directing century-old collegiate boat club operations, university faculty oversight, safety protocols, and student athletic stewardship.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-molten-gold/20 flex items-center justify-between">
-                {incharge.email ? (
-                  <a
-                    href={`mailto:${incharge.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-molten-gold/15 px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
-                  >
-                    <Mail size={13} className="shrink-0" />
-                    <span className="truncate">{incharge.email}</span>
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-champagne">Faculty Incharge</span>
-                )}
-                <span className="text-[10px] font-mono text-steel-dim">COEP Tech</span>
-              </div>
-            </div>
-
-            {/* 2. Regatta Secretary (Student Leadership) */}
-            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
-              <div>
-                {/* Big Impressive Portrait Showcase */}
-                <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
-                  {/* Underneath Monogram Fallback */}
-                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                      <span className="font-cinzel text-3xl font-black text-champagne">{secretaryInitials}</span>
-                    </div>
-                    <span className="font-cinzel text-2xl font-black text-champagne">{secretary.name}</span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-molten-gold mt-1">{secretary.role}</span>
-                  </div>
-
-                  {/* Photo Layer */}
-                  {secretaryPhoto && (
-                    <img
-                      src={secretaryPhoto}
-                      alt={secretary.name}
-                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
-                      Secretariat Lead
-                    </span>
-                  </div>
-                  {secretaryPhoto && (
-                    <div className="absolute bottom-3 left-3 right-3 z-10">
-                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{secretary.name}</p>
-                      <p className="text-[11px] font-mono text-molten-gold">{secretary.role}</p>
-                    </div>
-                  )}
-                </div>
-
-                <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
-                  {secretary.name}
-                </h3>
-                <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  {secretary.role}
-                </p>
-                <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  {secretary.department || 'Executive Student Committee Lead'}
-                </p>
-                <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-                  Head of student leadership presiding over all 12 verticals, race fixtures, pontoon staging, and festival execution.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-molten-gold/15 flex items-center justify-between">
-                {secretary.email ? (
-                  <a
-                    href={`mailto:${secretary.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
-                  >
-                    <Mail size={13} className="shrink-0" />
-                    <span className="truncate">{secretary.email}</span>
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-champagne">Student Secretariat</span>
-                )}
-                <span className="text-[10px] font-mono text-steel-dim">Secretary</span>
-              </div>
-            </div>
-
-            {/* 3. Regatta Chief Coordinator */}
-            <div className="card-prestige group rounded-2xl p-6 sm:p-7 relative overflow-hidden border-2 border-molten-gold/40 flex flex-col justify-between shadow-2xl">
-              <div>
-                {/* Big Impressive Portrait Showcase */}
-                <div className="relative h-80 sm:h-96 w-full overflow-hidden rounded-2xl mb-6 bg-gradient-to-b from-river-surface via-river-abyss to-obsidian border border-molten-gold/30 shadow-inner">
-                  {/* Underneath Monogram Fallback */}
-                  <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="h-28 w-28 rounded-full border-2 border-molten-gold/50 bg-molten-gold/10 flex items-center justify-center mb-4 shadow-lg group-hover:scale-105 transition-transform duration-500">
-                      <Users className="text-water-cyan" size={48} />
-                    </div>
-                    <span className="font-cinzel text-2xl font-black text-champagne">
-                      {coordinator.name}
-                    </span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-water-cyan mt-1">
-                      {coordinator.role}
-                    </span>
-                    <span className="text-[11px] text-steel-dim font-mono mt-1">
-                      {coordinator.department || 'Central River Operations'}
-                    </span>
-                  </div>
-
-                  {/* Photo Layer */}
-                  {coordinatorPhoto && (
-                    <img
-                      src={coordinatorPhoto}
-                      alt={coordinator.name}
-                      className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-black/30 pointer-events-none z-[2]" />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="rounded-full bg-black/75 backdrop-blur-md border border-molten-gold/40 px-3 py-1 text-[9px] font-mono font-bold tracking-widest text-champagne uppercase shadow-sm">
-                      Chief Coordinator
-                    </span>
-                  </div>
-                  {coordinatorPhoto && (
-                    <div className="absolute bottom-3 left-3 right-3 z-10">
-                      <p className="font-cinzel text-lg font-bold text-white drop-shadow">{coordinator.name}</p>
-                      <p className="text-[11px] font-mono text-molten-gold">{coordinator.role}</p>
-                    </div>
-                  )}
-                </div>
-
-                <h3 className="font-cinzel text-2xl font-bold text-champagne group-hover:text-molten-gold transition-colors">
-                  {coordinator.name}
-                </h3>
-                <p className="text-sm font-semibold text-molten-gold mt-0.5">
-                  {coordinator.role}
-                </p>
-                <p className="text-xs text-steel-dim font-mono mt-0.5">
-                  {coordinator.department || 'Venue & Fleet Synchronization'}
-                </p>
-                <p className="mt-4 text-xs text-steel leading-relaxed font-light">
-                  Synchronizing on-water boat fleet movements, safety escorts, pontoon staging, and festival crowd flows across the 500m arena.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-molten-gold/15 flex items-center justify-between">
-                {coordinator.email ? (
-                  <a
-                    href={`mailto:${coordinator.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-river-surface px-3.5 py-2 text-xs text-champagne font-mono hover:bg-molten-gold hover:text-obsidian transition-colors truncate max-w-[220px]"
-                  >
-                    <Mail size={13} className="shrink-0" />
-                    <span className="truncate">{coordinator.email}</span>
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-champagne">
-                    Chief Operations Vertical
-                  </span>
-                )}
-                <span className="text-[10px] font-mono text-steel-dim">Coordinator</span>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <ImmersiveMemberCard
+              member={incharge}
+              index={0}
+              isLight={isLight}
+              badgeLabel="Faculty Incharge"
+            />
+            <ImmersiveMemberCard
+              member={secretary}
+              index={1}
+              isLight={isLight}
+              badgeLabel="Secretariat Lead"
+            />
+            <ImmersiveMemberCard
+              member={coordinator}
+              index={2}
+              isLight={isLight}
+              badgeLabel="Chief Coordinator"
+            />
           </div>
         </div>
 
         {/* Search & Dynamic Department Filter Bar */}
-        <div className="mb-12 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-molten-gold/15 pb-6">
-          {/* Department Tabs */}
+        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-river-mist/60 pb-6">
           <div className="flex flex-wrap gap-2 justify-center md:justify-start">
             {departments.map((dept) => (
               <button
                 key={dept.id}
                 onClick={() => setSelectedDept(dept.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+                className={`rounded-lg px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
                   selectedDept === dept.id
-                    ? 'bg-molten-gold text-obsidian shadow font-bold'
-                    : 'border border-molten-gold/20 text-steel hover:border-molten-gold hover:text-champagne'
+                    ? 'btn-heritage-primary shadow-sm'
+                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
                 }`}
               >
                 {dept.name}
@@ -480,7 +535,6 @@ export default function TeamPage() {
             ))}
           </div>
 
-          {/* Search Box */}
           <div className="relative w-full md:w-64">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-steel-dim" />
             <input
@@ -488,123 +542,21 @@ export default function TeamPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search member or head..."
-              className="w-full rounded-xl border border-molten-gold/20 bg-river-surface pl-9 pr-4 py-2 text-xs text-white placeholder-steel-dim focus:border-molten-gold focus:outline-none"
+              className="w-full rounded-lg border border-river-mist bg-river-surface pl-9 pr-4 py-2 text-xs text-steel-light placeholder-steel-dim focus:border-molten-gold focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Member Cards Grid: Exactly 3 Heads Per Line with BIG Portrait Photos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredMembers.map((member, i) => {
-            const photoSrc = formatPhotoUrl(member.image);
-            const initials = member.name
-              .split(' ')
-              .map((n) => n[0])
-              .filter(Boolean)
-              .slice(0, 2)
-              .join('');
-
-            return (
-              <motion.div
-                key={member.id}
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: (i % 6) * 0.04 }}
-              >
-                <TiltCard
-                  maxTilt={4.5}
-                  className="card-prestige group relative flex h-full flex-col justify-between rounded-2xl border border-molten-gold/25 bg-gradient-to-b from-river-abyss via-river-surface/40 to-river-abyss p-6 shadow-xl transition-all hover:border-molten-gold/60 hover:shadow-[0_0_35px_rgba(212,175,55,0.18)]"
-                >
-                <div>
-                  {/* Big Impressive Portrait Frame */}
-                  <div className="relative h-72 sm:h-80 w-full overflow-hidden rounded-2xl mb-5 bg-gradient-to-b from-river-surface to-river-abyss border border-molten-gold/30 shadow-inner">
-                    {/* Fallback Initials Monogram always present */}
-                    <div className="absolute inset-0 h-full w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-river-surface/80 to-river-abyss">
-                      <div className="h-24 w-24 rounded-2xl border-2 border-molten-gold/40 bg-molten-gold/10 flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition-transform duration-500">
-                        <span className="font-cinzel text-3xl font-black text-champagne">
-                          {initials}
-                        </span>
-                      </div>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-molten-gold/80">
-                        COEP Boat Club
-                      </span>
-                    </div>
-
-                    {/* Live Image on top */}
-                    {photoSrc && (
-                      <img
-                        src={photoSrc}
-                        alt={member.name}
-                        className="absolute inset-0 h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-700 z-[1]"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    )}
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
-                  </div>
-
-                  {/* Title & Designation below photo */}
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-mashaal-ember block">
-                    {member.department}
-                  </span>
-                  <h3 className="font-cinzel text-2xl font-semibold text-steel-light group-hover:text-mashaal-ember transition-colors truncate mt-1">
-                    {member.name}
-                  </h3>
-                  <p className="mt-0.5 text-xs text-steel font-medium line-clamp-1">
-                    {member.role}
-                  </p>
-                </div>
-
-                {/* Contact Icons & Email */}
-                <div className="mt-6 pt-4 border-t border-river-mist/30 flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2.5">
-                    {member.email && (
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors shadow-sm"
-                        title={`Email ${member.name}`}
-                      >
-                        <Mail size={14} />
-                      </a>
-                    )}
-                    {member.instagram && (
-                      <a
-                        href={member.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors shadow-sm"
-                        title="Instagram"
-                      >
-                        <Instagram size={14} />
-                      </a>
-                    )}
-                    {member.linkedin && (
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-8 w-8 items-center justify-center rounded-xl bg-river-surface text-steel hover:bg-molten-gold hover:text-obsidian transition-colors shadow-sm"
-                        title="LinkedIn"
-                      >
-                        <Linkedin size={14} />
-                      </a>
-                    )}
-                  </div>
-                  {member.email ? (
-                    <span className="text-[11px] font-mono text-steel-dim truncate max-w-[150px]">
-                      {member.email.split('@')[0]}
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-mono text-steel-dim">Committee Head</span>
-                  )}
-                </div>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
+        {/* Committee Portfolio Grid (2-col mobile, 3-col tablet, 4-col desktop — matching regatta-demo) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+          {filteredMembers.map((member, idx) => (
+            <ImmersiveMemberCard
+              key={member.id}
+              member={member}
+              index={idx}
+              isLight={isLight}
+            />
+          ))}
         </div>
       </div>
     </PageWrapper>
