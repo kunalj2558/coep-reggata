@@ -271,16 +271,17 @@ export default function LegacyPage() {
             : 'Genesis';
 
   return (
-    <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-28 sm:pt-32 pb-24 lg:px-8">
+    <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-24 sm:pt-28 pb-20 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           kicker="Established 1928 - Captain's Archive"
           title="The Logbook of Legends"
           subtitle="Untie the weathered 1928 chronicle of India's oldest college festival. Click the book to unseal its aged parchment pages."
+          className="mb-6 sm:mb-8"
         />
 
         {/* Sequence of Years Selector */}
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
+        <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-center gap-2">
           {LOGBOOK_CHAPTERS.map((ch, idx) => {
             const isActive = bookState === 'open' && currentChapterIdx === idx;
             return (
@@ -503,42 +504,48 @@ export default function LegacyPage() {
             </motion.div>
           ) : (
             /* ============================================================
-               OPEN ANTIQUE TWO-PAGE BOOK (Physical Paper Edges + Gutter Spine, No Boxy UI Borders)
+               OPEN ANTIQUE TWO-PAGE 3D BOOK (Fits Screen + Realistic 3D Page Curvature)
                ============================================================ */
             <motion.div
               key="open-antique-book"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              style={{ perspective: 2200 }}
-              className="relative mx-auto"
+              style={{ perspective: 1800 }}
+              className="relative mx-auto max-w-4xl"
             >
-              {/* Physical Leather Hardcover Backing & Layered Page Thickness Edges */}
-              <div className="relative bg-[#261208] p-2 sm:p-3.5 rounded-md shadow-[0_32px_80px_-18px_rgba(0,0,0,0.65)]">
-                {/* Multi-layered Aged Page Stack Ridges (Left & Right) */}
+              {/* 3D Desk-Tilted Leather Hardcover Binding */}
+              <div
+                className="relative bg-gradient-to-b from-[#33180A] via-[#261208] to-[#1A0B04] p-2 sm:p-3 rounded-lg shadow-[0_32px_65px_-14px_rgba(0,0,0,0.62)]"
+                style={{
+                  transform: 'rotateX(4deg)',
+                  transformStyle: 'preserve-3d',
+                }}
+              >
+                {/* 3D Stacked Page Thickness Ridges (Left, Right & Bottom Deck) */}
                 <div
-                  className="relative px-1.5 sm:px-3 py-1 rounded-sm shadow-inner"
+                  className="relative px-2 sm:px-3.5 pt-1 pb-2.5 rounded-sm shadow-inner"
                   style={{
                     background:
-                      'repeating-linear-gradient(to right, #B79868 0px, #DFC79C 2px, #C6A979 3px, #E8D5AF 5px)',
+                      'repeating-linear-gradient(to right, #B08E5C 0px, #DFC79C 2px, #C1A170 3px, #E8D5AF 5px)',
                   }}
                 >
                   {/* Open Two-Page Tattered Weathered Parchment Spread */}
                   <div
-                    className="relative overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+                    className="relative overflow-hidden shadow-[0_12px_28px_rgba(0,0,0,0.42)]"
                     style={{
                       ...(isLight ? AGED_PARCHMENT_LIGHT : AGED_PARCHMENT_DARK),
                       clipPath: TORN_PARCHMENT_CLIP,
                     }}
                   >
-                    {/* Realistic Deep Curved Spine Shadow down the center */}
+                    {/* Realistic Deep Curved 3D Spine Shadow down the center */}
                     <div
                       aria-hidden="true"
-                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-20 z-20"
+                      className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-24 z-20"
                       style={{
                         background: isLight
-                          ? 'linear-gradient(to right, rgba(60,34,12,0) 0%, rgba(60,34,12,0.16) 40%, rgba(35,18,5,0.34) 50%, rgba(60,34,12,0.16) 60%, rgba(60,34,12,0) 100%)'
-                          : 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.35) 58%, rgba(0,0,0,0) 100%)',
+                          ? 'linear-gradient(to right, rgba(60,34,12,0) 0%, rgba(60,34,12,0.22) 38%, rgba(28,14,4,0.45) 50%, rgba(60,34,12,0.22) 62%, rgba(60,34,12,0) 100%)'
+                          : 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.75) 50%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%)',
                       }}
                     />
 
@@ -548,8 +555,8 @@ export default function LegacyPage() {
                       className="pointer-events-none absolute inset-0 z-10"
                       style={{
                         boxShadow: isLight
-                          ? 'inset 0 0 85px rgba(92, 52, 18, 0.44), inset 0 0 22px rgba(48, 24, 6, 0.32)'
-                          : 'inset 0 0 85px rgba(0, 0, 0, 0.72)',
+                          ? 'inset 0 0 70px rgba(92, 52, 18, 0.42), inset 0 0 18px rgba(48, 24, 6, 0.28)'
+                          : 'inset 0 0 75px rgba(0, 0, 0, 0.72)',
                       }}
                     />
 
@@ -580,13 +587,22 @@ export default function LegacyPage() {
                         exit="exit"
                         transition={{ duration: 0.95, ease: [0.32, 0.08, 0.24, 1] }}
                         style={{
-                          transformOrigin: flipDirection > 0 ? 'center center' : 'center center',
+                          transformOrigin: 'center center',
                           transformStyle: 'preserve-3d',
                         }}
-                        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[450px] sm:min-h-[490px]"
+                        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[340px] sm:min-h-[385px]"
                       >
-                        {/* LEFT PAGE: Illuminated Drop Cap & Narrative */}
-                        <div className="relative p-7 sm:p-11 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 border-[#8A6D3B]/20">
+                        {/* LEFT PAGE: 3D Curved Arch Lighting + Illuminated Drop Cap */}
+                        <div
+                          className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between border-b lg:border-b-0 border-[#8A6D3B]/20"
+                          style={{
+                            transform: 'rotateY(2.2deg)',
+                            transformOrigin: 'right center',
+                            background: isLight
+                              ? 'linear-gradient(to right, rgba(80,45,15,0.12) 0%, rgba(255,248,230,0.18) 32%, rgba(255,248,230,0.04) 76%, rgba(45,22,6,0.22) 100%)'
+                              : 'linear-gradient(to right, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.35) 100%)',
+                          }}
+                        >
                           <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
@@ -614,7 +630,7 @@ export default function LegacyPage() {
                             </div>
 
                             <h2
-                              className={`font-quill text-3xl sm:text-[2.75rem] leading-[1.15] ${
+                              className={`font-quill text-2xl sm:text-[2.2rem] leading-[1.12] ${
                                 isLight ? '!text-[#241206]' : '!text-[#FAF6EE]'
                               }`}
                             >
@@ -623,18 +639,18 @@ export default function LegacyPage() {
 
                             <div className="flex items-center gap-3 opacity-65">
                               <div className="h-px flex-1 bg-[#6E441E]/55" />
-                              <Compass size={14} className={isLight ? 'text-[#5C3515]' : 'text-[#C9A050]'} />
+                              <Compass size={13} className={isLight ? 'text-[#5C3515]' : 'text-[#C9A050]'} />
                               <div className="h-px flex-1 bg-[#6E441E]/55" />
                             </div>
 
                             {/* Illuminated Drop-Cap Hand-Quilled Manuscript Paragraph */}
                             <div
-                              className={`font-copperplate text-[14px] sm:text-[15.5px] leading-[1.95] clearfix ${
+                              className={`font-copperplate text-[13px] sm:text-[14px] leading-[1.85] clearfix ${
                                 isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
                               }`}
                             >
                               <span
-                                className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-quill text-5xl sm:text-6xl shadow-inner ${
+                                className={`float-left mr-3 mt-1 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center border-2 font-quill text-4xl sm:text-5xl shadow-inner ${
                                   isLight
                                     ? 'border-[#5D331B] bg-[#D8B47E]/75 !text-[#2A1205]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
@@ -664,8 +680,17 @@ export default function LegacyPage() {
                           </div>
                         </div>
 
-                        {/* RIGHT PAGE: Compass Sun Rose, Milestones, Dotted Route & Tall Ship */}
-                        <div className="relative p-7 sm:p-11 lg:p-14 flex flex-col justify-between">
+                        {/* RIGHT PAGE: 3D Curved Arch Lighting + Sun Compass + Tall Ship */}
+                        <div
+                          className="relative p-5 sm:p-7 lg:p-9 flex flex-col justify-between"
+                          style={{
+                            transform: 'rotateY(-2.2deg)',
+                            transformOrigin: 'left center',
+                            background: isLight
+                              ? 'linear-gradient(to left, rgba(80,45,15,0.12) 0%, rgba(255,248,230,0.18) 32%, rgba(255,248,230,0.04) 76%, rgba(45,22,6,0.22) 100%)'
+                              : 'linear-gradient(to left, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.35) 100%)',
+                          }}
+                        >
                           <CornerFiligree className={`absolute top-3 left-3 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute top-3 right-3 rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
                           <CornerFiligree className={`absolute bottom-3 left-3 -rotate-90 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
@@ -734,7 +759,7 @@ export default function LegacyPage() {
                                 <span>- - - - -</span>
                               </div>
                               <VintageTallShipEtching
-                                className={`w-48 sm:w-56 h-auto ${
+                                className={`w-40 sm:w-44 h-auto ${
                                   isLight ? 'text-[#4A321F]/85' : 'text-[#D4AF37]/75'
                                 }`}
                               />
