@@ -190,16 +190,20 @@ function CornerFiligree({ className = '' }: { className?: string }) {
   );
 }
 
-// Aged Parchment CSS Background (weathered edges, subtle foxing & paper grain)
+// Aged Burnt-Edge Parchment CSS Background + Tattered Deckled Edge Clip-Path
 const AGED_PARCHMENT_LIGHT = {
   background:
-    'radial-gradient(ellipse at 50% 45%, #F5E8CA 0%, #EAD6AE 68%, #D3B786 100%)',
+    'radial-gradient(ellipse at 50% 48%, #F2DEC0 0%, #DFBE8A 58%, #B2834A 88%, #73471E 100%)',
 };
 
 const AGED_PARCHMENT_DARK = {
   background:
-    'radial-gradient(ellipse at 50% 45%, #231B13 0%, #1B140E 70%, #120D09 100%)',
+    'radial-gradient(ellipse at 50% 48%, #261D14 0%, #1C140E 65%, #110B07 100%)',
 };
+
+// Organic jagged deckled/torn paper edge silhouette (inspired by weathered pirate parchment)
+const TORN_PARCHMENT_CLIP =
+  'polygon(0.5% 1.2%, 4% 0.3%, 8% 1.1%, 13% 0.2%, 18% 1%, 24% 0.3%, 30% 0.9%, 36% 0.2%, 43% 1.1%, 50% 0.4%, 57% 1%, 64% 0.2%, 71% 1.1%, 78% 0.3%, 85% 1%, 92% 0.2%, 96% 1.1%, 99.4% 0.4%, 99.8% 6%, 99% 12%, 99.7% 19%, 99.1% 27%, 99.8% 35%, 99% 43%, 99.7% 52%, 99.1% 61%, 99.8% 70%, 99% 79%, 99.7% 88%, 99.2% 95%, 99.6% 99.2%, 95% 99.8%, 90% 99%, 84% 99.7%, 77% 99.1%, 70% 99.8%, 63% 99%, 56% 99.7%, 49% 99.1%, 42% 99.8%, 35% 99%, 28% 99.7%, 21% 99.1%, 14% 99.8%, 8% 99.1%, 3% 99.7%, 0.4% 99%, 0.9% 92%, 0.2% 84%, 0.8% 75%, 0.2% 66%, 0.9% 57%, 0.2% 48%, 0.8% 39%, 0.2% 30%, 0.9% 21%, 0.3% 12%, 0.8% 5%)';
 
 export default function LegacyPage() {
   const { theme } = useTheme();
@@ -519,10 +523,13 @@ export default function LegacyPage() {
                       'repeating-linear-gradient(to right, #B79868 0px, #DFC79C 2px, #C6A979 3px, #E8D5AF 5px)',
                   }}
                 >
-                  {/* Open Two-Page Parchment Spread */}
+                  {/* Open Two-Page Tattered Weathered Parchment Spread */}
                   <div
-                    className="relative overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.35)]"
-                    style={isLight ? AGED_PARCHMENT_LIGHT : AGED_PARCHMENT_DARK}
+                    className="relative overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
+                    style={{
+                      ...(isLight ? AGED_PARCHMENT_LIGHT : AGED_PARCHMENT_DARK),
+                      clipPath: TORN_PARCHMENT_CLIP,
+                    }}
                   >
                     {/* Realistic Deep Curved Spine Shadow down the center */}
                     <div
@@ -586,20 +593,20 @@ export default function LegacyPage() {
                           <CornerFiligree className={`absolute bottom-3 right-3 rotate-180 ${isLight ? 'text-[#6E4D1F]/80' : 'text-[#C9A050]/70'}`} />
 
                           <div className="relative z-10 pt-2 space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7B5A2E]/35 pb-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#6E441E]/40 pb-3">
                               <div className="flex items-center gap-2">
-                                <History size={14} className={isLight ? 'text-[#8B2630]' : 'text-[#D4AF37]'} />
+                                <History size={14} className={isLight ? 'text-[#7A2018]' : 'text-[#D4AF37]'} />
                                 <span
-                                  className={`font-manuscript text-xs sm:text-sm italic tracking-wide ${
-                                    isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'
+                                  className={`font-copperplate text-xs sm:text-sm tracking-wide ${
+                                    isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
                                   }`}
                                 >
                                   {currentChapter.subtitle}
                                 </span>
                               </div>
                               <span
-                                className={`font-manuscript text-lg sm:text-xl font-normal italic tabular-nums ${
-                                  isLight ? '!text-[#2A1C12]' : '!text-[#F3E2A3]'
+                                className={`font-quill text-2xl sm:text-3xl tabular-nums ${
+                                  isLight ? '!text-[#2B170A]' : '!text-[#F3E2A3]'
                                 }`}
                               >
                                 Anno {currentChapter.year}
@@ -607,29 +614,29 @@ export default function LegacyPage() {
                             </div>
 
                             <h2
-                              className={`font-manuscript text-2xl sm:text-[2.1rem] italic font-normal leading-snug ${
-                                isLight ? '!text-[#1D120B]' : '!text-[#FAF6EE]'
+                              className={`font-quill text-3xl sm:text-[2.75rem] leading-[1.15] ${
+                                isLight ? '!text-[#241206]' : '!text-[#FAF6EE]'
                               }`}
                             >
                               {currentChapter.title}
                             </h2>
 
-                            <div className="flex items-center gap-3 opacity-60">
-                              <div className="h-px flex-1 bg-[#7B5A2E]/50" />
-                              <Compass size={14} className={isLight ? 'text-[#6E4D1F]' : 'text-[#C9A050]'} />
-                              <div className="h-px flex-1 bg-[#7B5A2E]/50" />
+                            <div className="flex items-center gap-3 opacity-65">
+                              <div className="h-px flex-1 bg-[#6E441E]/55" />
+                              <Compass size={14} className={isLight ? 'text-[#5C3515]' : 'text-[#C9A050]'} />
+                              <div className="h-px flex-1 bg-[#6E441E]/55" />
                             </div>
 
-                            {/* Illuminated Drop-Cap Manuscript Paragraph */}
+                            {/* Illuminated Drop-Cap Hand-Quilled Manuscript Paragraph */}
                             <div
-                              className={`font-manuscript italic text-base sm:text-[18.5px] leading-[1.8] clearfix ${
-                                isLight ? '!text-[#2A1A10]' : '!text-[#EDE3D2]'
+                              className={`font-copperplate text-[14px] sm:text-[15.5px] leading-[1.95] clearfix ${
+                                isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
                               }`}
                             >
                               <span
-                                className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-cinzel not-italic text-4xl sm:text-5xl font-bold shadow-inner ${
+                                className={`float-left mr-3.5 mt-1 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center border-2 font-quill text-5xl sm:text-6xl shadow-inner ${
                                   isLight
-                                    ? 'border-[#5D331B] bg-[#DFC597] !text-[#3A1C0D]'
+                                    ? 'border-[#5D331B] bg-[#D8B47E]/75 !text-[#2A1205]'
                                     : 'border-[#C9A050]/70 bg-[#2A2016] !text-[#F3E2A3]'
                                 }`}
                               >
@@ -691,24 +698,24 @@ export default function LegacyPage() {
                               />
                             </div>
 
-                            {/* Historical Milestones in Antique Manuscript Script */}
+                            {/* Historical Milestones in Copperplate Quill Script */}
                             <div className="py-1 space-y-3">
                               <span
-                                className={`font-manuscript text-xs sm:text-sm uppercase tracking-[0.22em] block ${
-                                  isLight ? '!text-[#8B2630]' : '!text-[#D4AF37]'
+                                className={`font-quill text-2xl sm:text-[1.75rem] block ${
+                                  isLight ? '!text-[#7A2018]' : '!text-[#D4AF37]'
                                 }`}
                               >
                                 Chronicle Notes
                               </span>
-                              <ul className="space-y-2.5 font-manuscript italic text-[15px] sm:text-[17px] leading-relaxed border-l border-dashed border-[#7B5A2E]/45 pl-4">
+                              <ul className="space-y-3 font-copperplate text-[13.5px] sm:text-[14.5px] leading-relaxed border-l border-dashed border-[#6E441E]/55 pl-4">
                                 {currentChapter.highlights.map((h, i) => (
                                   <li
                                     key={i}
                                     className={`flex items-start gap-2.5 ${
-                                      isLight ? '!text-[#2A1A10]' : '!text-[#EDE3D2]'
+                                      isLight ? '!text-[#29160A]' : '!text-[#EDE3D2]'
                                     }`}
                                   >
-                                    <span className="font-bold text-[#8B2630] not-italic mt-0.5">✦</span>
+                                    <span className="font-bold text-[#7A2018] mt-0.5">✦</span>
                                     <span>{h}</span>
                                   </li>
                                 ))}

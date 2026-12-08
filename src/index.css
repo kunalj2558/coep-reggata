@@ -286,7 +286,11 @@ html.light .badge-heritage {
 }
 
 .font-quill {
-  font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
+  font-family: 'Pinyon Script', 'Great Vibes', Georgia, serif;
+}
+
+.font-copperplate {
+  font-family: 'Petit Formal Script', 'IM Fell English', Georgia, serif;
 }
 
 /* =========================================
