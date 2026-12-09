@@ -38,10 +38,10 @@ function useCountdown(target: Date) {
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   return (
     <div className="flex flex-col items-center py-0.5">
-      <span className="font-cinzel text-2xl xs:text-[1.7rem] font-semibold tabular-nums tracking-tight !text-[#FAF6EE] sm:text-3xl md:text-[2.2rem] leading-none">
+      <span className="font-sans text-2xl xs:text-[1.75rem] font-bold tabular-nums tracking-tight !text-[#FAF6EE] sm:text-3xl md:text-[2.25rem] leading-none">
         {String(value).padStart(2, '0')}
       </span>
-      <span className="mt-1.5 font-mono text-[8px] xs:text-[9px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.28em] !text-[#D4AF37]/90">
+      <span className="mt-1.5 font-mono text-[8px] xs:text-[9px] font-semibold uppercase tracking-[0.24em] sm:tracking-[0.28em] !text-[#D4AF37]">
         {label}
       </span>
     </div>
@@ -175,12 +175,12 @@ export default function HomePage() {
           />
         )}
 
-        {/* Cinematic Vignette adapted to preserve dynamic water level visibility */}
+        {/* Cinematic Vignette adapted to preserve crisp water clarity */}
         <div
           className={`absolute inset-0 pointer-events-none transition-colors duration-500 ${
             isLight
-              ? 'bg-[radial-gradient(ellipse_80%_60%_at_50%_35%,transparent_50%,rgba(250,248,245,0.3)_100%)]'
-              : 'bg-[radial-gradient(ellipse_80%_60%_at_50%_35%,transparent_40%,rgba(6,7,9,0.35)_100%)]'
+              ? 'bg-[radial-gradient(ellipse_85%_65%_at_50%_40%,transparent_58%,rgba(250,248,245,0.16)_100%)]'
+              : 'bg-[radial-gradient(ellipse_85%_65%_at_50%_40%,transparent_48%,rgba(6,7,9,0.28)_100%)]'
           }`}
         />
 
@@ -221,15 +221,15 @@ export default function HomePage() {
             <span className="font-playfair italic font-medium text-mashaal-ember">Legacy</span>
           </motion.h1>
 
-          {/* Minimal Authentic Tagline (No heavy box blocking the 3D river) */}
+          {/* Minimal Authentic Tagline (Crisp typography, zero foggy pill) */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.42, duration: 0.65 }}
-            className={`mt-4 sm:mt-5 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide px-4 py-1.5 rounded-full backdrop-blur-[2px] ${
+            className={`mt-3.5 sm:mt-4 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
               isLight
-                ? '!text-[#13293D] bg-[#FAF6EE]/45'
-                : '!text-[#FAF6EE]/90 bg-[#0B0E14]/25'
+                ? '!text-[#13293D] drop-shadow-[0_1px_8px_rgba(250,246,238,0.95)]'
+                : '!text-[#FAF6EE]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
             }`}
           >
             99 years of rowing, grit, and river tradition at COEP.
@@ -285,10 +285,10 @@ export default function HomePage() {
           </motion.div>
         </motion.div>
 
-        {/* Seamless Bottom Fade into Marquee & Content */}
+        {/* Subtle Bottom Edge Fade into Marquee & Content */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-river-abyss"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-river-abyss/90"
         />
 
         {/* Scroll indicator */}

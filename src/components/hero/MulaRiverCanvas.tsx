@@ -166,23 +166,23 @@ const WATER_FRAGMENT_SHADER = /* glsl */ `
     // Sky-blue Fresnel reflection (keeps rich blue visibility instead of washing out to cream)
     vec3 col = mix(waterBody, uReflectColor, fresnel * (uIsLight > 0.5 ? 0.38 : 0.46));
 
-    // Dual-lobe specular highlights (sharp sun/moon glints + broad surface sheen)
+    // Dual-lobe specular highlights (crisp sun/moon glints without whitewash glare)
     vec3 H = normalize(L + V);
     float NdotH = max(dot(N, H), 0.0);
-    float specSharp = pow(NdotH, 190.0) * (uIsLight > 0.5 ? 1.15 : 1.05);
-    float specBroad = pow(NdotH, 24.0) * (uIsLight > 0.5 ? 0.18 : 0.16);
+    float specSharp = pow(NdotH, 220.0) * (uIsLight > 0.5 ? 0.95 : 0.90);
+    float specBroad = pow(NdotH, 28.0) * (uIsLight > 0.5 ? 0.08 : 0.07);
     col += uSunColor * (specSharp + specBroad);
 
     // Subtle organic crest foam on gentle peaks
     float foamNoise = vnoise(xz * 3.8 + vec2(uTime * 0.3, -uTime * 0.2));
     float foamMask = smoothstep(0.14, 0.32, vWaveHeight + (hC - 0.5) * 0.18) * smoothstep(0.55, 0.86, foamNoise);
-    col = mix(col, uFoamColor, foamMask * (uIsLight > 0.5 ? 0.32 : 0.24));
+    col = mix(col, uFoamColor, foamMask * (uIsLight > 0.5 ? 0.24 : 0.20));
 
-    // Atmospheric distance fog only at the far horizon + smooth horizon edge fade
-    float fogFactor = smoothstep(20.0, 42.0, dist);
-    col = mix(col, uSkyColor, fogFactor * 0.85);
+    // Crisp far-horizon blend (no heavy murky fog over the river)
+    float fogFactor = smoothstep(30.0, 56.0, dist);
+    col = mix(col, uSkyColor, fogFactor * 0.55);
 
-    float edgeAlpha = smoothstep(0.99, 0.80, vUv.y);
+    float edgeAlpha = smoothstep(0.995, 0.89, vUv.y);
     gl_FragColor = vec4(col, edgeAlpha);
   }
 `;
@@ -199,13 +199,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     () => ({
       uTime: { value: 0 },
       uIsLight: { value: isLight ? 1.0 : 0.0 },
-      uDeepColor: { value: new THREE.Color(isLight ? '#162c36' : '#081018') },
-      uMidColor: { value: new THREE.Color(isLight ? '#244752' : '#112230') },
-      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#3f7078' : '#1f3b4d') },
-      uReflectColor: { value: new THREE.Color(isLight ? '#cbd5e1' : '#475569') },
+      uDeepColor: { value: new THREE.Color(isLight ? '#0B2A42' : '#061121') },
+      uMidColor: { value: new THREE.Color(isLight ? '#144E6E' : '#0D253E') },
+      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#247BA0' : '#1A4766') },
+      uReflectColor: { value: new THREE.Color(isLight ? '#8BB8D6' : '#38628A') },
       uSkyColor: { value: new THREE.Color(isLight ? '#FAF6EE' : '#0B0E14') },
-      uSunColor: { value: new THREE.Color(isLight ? '#fff8eb' : '#e2e8f0') },
-      uFoamColor: { value: new THREE.Color(isLight ? '#f1f5f9' : '#94a3b8') },
+      uSunColor: { value: new THREE.Color(isLight ? '#FFF5DC' : '#FDE68A') },
+      uFoamColor: { value: new THREE.Color(isLight ? '#E2F1FA' : '#94A3B8') },
       uSunDir: { value: new THREE.Vector3(0.22, 0.48, -0.85).normalize() },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -216,13 +216,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     const mat = materialRef.current;
     if (!mat) return;
     mat.uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
-    mat.uniforms.uDeepColor.value.set(isLight ? '#162c36' : '#081018');
-    mat.uniforms.uMidColor.value.set(isLight ? '#244752' : '#112230');
-    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#3f7078' : '#1f3b4d');
-    mat.uniforms.uReflectColor.value.set(isLight ? '#cbd5e1' : '#475569');
+    mat.uniforms.uDeepColor.value.set(isLight ? '#0B2A42' : '#061121');
+    mat.uniforms.uMidColor.value.set(isLight ? '#144E6E' : '#0D253E');
+    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#247BA0' : '#1A4766');
+    mat.uniforms.uReflectColor.value.set(isLight ? '#8BB8D6' : '#38628A');
     mat.uniforms.uSkyColor.value.set(isLight ? '#FAF6EE' : '#0B0E14');
-    mat.uniforms.uSunColor.value.set(isLight ? '#fff8eb' : '#e2e8f0');
-    mat.uniforms.uFoamColor.value.set(isLight ? '#f1f5f9' : '#94a3b8');
+    mat.uniforms.uSunColor.value.set(isLight ? '#FFF5DC' : '#FDE68A');
+    mat.uniforms.uFoamColor.value.set(isLight ? '#E2F1FA' : '#94A3B8');
   }, [isLight]);
 
   useFrame(({ clock }) => {
@@ -796,10 +796,10 @@ export default function MulaRiverCanvas() {
     <div ref={containerRef} className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {/* Underlying water base gradient ensuring full coverage across all mobile/desktop aspect ratios */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-[24%] transition-colors duration-500 pointer-events-none ${
+        className={`absolute bottom-0 left-0 right-0 h-[18%] transition-colors duration-500 pointer-events-none ${
           isLight
-            ? 'bg-gradient-to-t from-[#162c36] via-[#244752]/65 to-transparent'
-            : 'bg-gradient-to-t from-[#081018]/90 via-[#112230]/45 to-transparent'
+            ? 'bg-gradient-to-t from-[#0B2A42] via-[#144E6E]/45 to-transparent'
+            : 'bg-gradient-to-t from-[#061121]/90 via-[#0D253E]/40 to-transparent'
         }`}
       />
 
@@ -831,7 +831,7 @@ export default function MulaRiverCanvas() {
         />
         <fog
           attach="fog"
-          args={[isLight ? '#FAF6EE' : '#0B0E14', 12, 35]}
+          args={[isLight ? '#FAF6EE' : '#0B0E14', 28, 68]}
         />
 
         {/* 3D Elements */}
