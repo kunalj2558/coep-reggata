@@ -149,7 +149,7 @@ export default function HomePage() {
   return (
     <>
       {/* ===== HERO SECTION: THE MULA RIVER NOCTURNE ===== */}
-      <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 pt-16 sm:pt-20 pb-14">
+      <section ref={heroRef} className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden px-4 sm:px-6 pt-24 sm:pt-24 md:pt-28 pb-14">
         {/* 3D River Surface with Embers & Boat Silhouette */}
         {mount3D ? (
           <Suspense
@@ -221,15 +221,15 @@ export default function HomePage() {
             <span className="font-playfair italic font-medium text-mashaal-ember">Legacy</span>
           </motion.h1>
 
-          {/* Minimal Authentic Tagline (Crisp typography, zero foggy pill) */}
+          {/* Minimal Authentic Tagline (Positioned cleanly in the sky zone above the waterline) */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.42, duration: 0.65 }}
-            className={`mt-3.5 sm:mt-4 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
+            className={`mt-2.5 sm:mt-3 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
               isLight
-                ? '!text-[#13293D] drop-shadow-[0_1px_8px_rgba(250,246,238,0.95)]'
-                : '!text-[#FAF6EE]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]'
+                ? '!text-[#13293D]'
+                : '!text-[#FAF6EE]/95'
             }`}
           >
             99 years of rowing, grit, and river tradition at COEP.
@@ -240,7 +240,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.58, duration: 0.65 }}
-            className={`relative mt-7 sm:mt-9 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-xl border px-2 py-3.5 sm:px-7 sm:py-4.5 w-full max-w-sm sm:max-w-lg backdrop-blur-md ring-1 ring-inset ring-[#D4AF37]/15 ${
+            className={`relative mt-14 sm:mt-20 md:mt-24 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-xl border px-2 py-3.5 sm:px-7 sm:py-4.5 w-full max-w-sm sm:max-w-lg backdrop-blur-md ring-1 ring-inset ring-[#D4AF37]/15 ${
               isLight
                 ? 'border-[#C9A050]/45 bg-[#0F2336]/92 text-white shadow-[0_18px_40px_-12px_rgba(15,35,54,0.55)]'
                 : 'border-[#C9A050]/30 bg-[#0B0E14]/88 text-white shadow-[0_18px_42px_rgba(0,0,0,0.68)]'

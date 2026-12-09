@@ -199,13 +199,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     () => ({
       uTime: { value: 0 },
       uIsLight: { value: isLight ? 1.0 : 0.0 },
-      uDeepColor: { value: new THREE.Color(isLight ? '#0B2A42' : '#061121') },
-      uMidColor: { value: new THREE.Color(isLight ? '#144E6E' : '#0D253E') },
-      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#247BA0' : '#1A4766') },
-      uReflectColor: { value: new THREE.Color(isLight ? '#8BB8D6' : '#38628A') },
+      uDeepColor: { value: new THREE.Color(isLight ? '#1D5B79' : '#09192D') },
+      uMidColor: { value: new THREE.Color(isLight ? '#337CA0' : '#123052') },
+      uSubsurfaceColor: { value: new THREE.Color(isLight ? '#55A6C7' : '#1E4D75') },
+      uReflectColor: { value: new THREE.Color(isLight ? '#BDE0FE' : '#3C6E9C') },
       uSkyColor: { value: new THREE.Color(isLight ? '#FAF6EE' : '#0B0E14') },
-      uSunColor: { value: new THREE.Color(isLight ? '#FFF5DC' : '#FDE68A') },
-      uFoamColor: { value: new THREE.Color(isLight ? '#E2F1FA' : '#94A3B8') },
+      uSunColor: { value: new THREE.Color(isLight ? '#FFF9E6' : '#FDE68A') },
+      uFoamColor: { value: new THREE.Color(isLight ? '#F0F9FF' : '#94A3B8') },
       uSunDir: { value: new THREE.Vector3(0.22, 0.48, -0.85).normalize() },
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -216,13 +216,13 @@ function WaterSurface({ isLight }: { isLight: boolean }) {
     const mat = materialRef.current;
     if (!mat) return;
     mat.uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
-    mat.uniforms.uDeepColor.value.set(isLight ? '#0B2A42' : '#061121');
-    mat.uniforms.uMidColor.value.set(isLight ? '#144E6E' : '#0D253E');
-    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#247BA0' : '#1A4766');
-    mat.uniforms.uReflectColor.value.set(isLight ? '#8BB8D6' : '#38628A');
+    mat.uniforms.uDeepColor.value.set(isLight ? '#1D5B79' : '#09192D');
+    mat.uniforms.uMidColor.value.set(isLight ? '#337CA0' : '#123052');
+    mat.uniforms.uSubsurfaceColor.value.set(isLight ? '#55A6C7' : '#1E4D75');
+    mat.uniforms.uReflectColor.value.set(isLight ? '#BDE0FE' : '#3C6E9C');
     mat.uniforms.uSkyColor.value.set(isLight ? '#FAF6EE' : '#0B0E14');
-    mat.uniforms.uSunColor.value.set(isLight ? '#FFF5DC' : '#FDE68A');
-    mat.uniforms.uFoamColor.value.set(isLight ? '#E2F1FA' : '#94A3B8');
+    mat.uniforms.uSunColor.value.set(isLight ? '#FFF9E6' : '#FDE68A');
+    mat.uniforms.uFoamColor.value.set(isLight ? '#F0F9FF' : '#94A3B8');
   }, [isLight]);
 
   useFrame(({ clock }) => {
@@ -798,8 +798,8 @@ export default function MulaRiverCanvas() {
       <div
         className={`absolute bottom-0 left-0 right-0 h-[18%] transition-colors duration-500 pointer-events-none ${
           isLight
-            ? 'bg-gradient-to-t from-[#0B2A42] via-[#144E6E]/45 to-transparent'
-            : 'bg-gradient-to-t from-[#061121]/90 via-[#0D253E]/40 to-transparent'
+            ? 'bg-gradient-to-t from-[#1D5B79] via-[#337CA0]/45 to-transparent'
+            : 'bg-gradient-to-t from-[#09192D]/90 via-[#123052]/40 to-transparent'
         }`}
       />
 
