@@ -277,12 +277,12 @@ INSERT INTO public.gallery (image_url, title, category, album, caption, display_
 VALUES
   ('/gallery/1.jpg', 'The Sacred Mashaal Flame', 'Mashaal Dance', 'Night Shows', 'Synchronized fire torches carried by rowers standing on punts in pitch-black river silence.', 1, 'published', true),
   ('/gallery/2.jpg', 'Kayak Ballet Luminescence', 'Kayak Ballet', 'Night Shows', 'Neon illuminated kayaks weaving interlocking spiral choreographies across Mula waters.', 2, 'published', true),
-  ('/gallery/3.jpg', 'Racing Sculls at Dawn Mist', 'Shell Races', 'Racing', 'Singles and doubles shells cutting cleanly through early morning calm on the 500m straight track.', 3, 'published', true),
+  ('/gallery/3.jpg', 'Racing Sculls at Dawn Mist', 'Shell Games', 'Racing', 'Singles and doubles shells cutting cleanly through early morning calm on the 500m straight track.', 3, 'published', true),
   ('/gallery/4.jpg', 'Traditional Punt Formations', 'Punt Formations', 'Tradition', 'Three-tiered acrobatic human pyramid balanced on wooden river punts locked gunwale-to-gunwale.', 4, 'published', true),
   ('/gallery/5.jpg', 'Arrow Formation Spectacle', 'Arrow Formation', 'Display', 'Sleek rowing craft forming the iconic illuminated arrowhead piercing through the dusk river.', 5, 'published', true),
   ('/gallery/6.jpg', 'Mula Riverbank Spectators', 'Atmosphere & Heritage', 'Heritage', 'Over 12,000 spectators and alumni packing the riverbanks and Sangam Bridge under festive illumination.', 6, 'published', true),
   ('/gallery/7.jpg', 'Mashaal Geometry in the Dark', 'Mashaal Dance', 'Night Shows', 'Blazing circular fire patterns spun in absolute rhythm by disciplined stroke rowers.', 7, 'published', false),
-  ('/gallery/8.jpg', 'Precision Blade Feathering', 'Shell Races', 'Racing', 'Coxed Four oars slicing through the water with millisecond stroke synchronicity.', 8, 'published', false),
+  ('/gallery/8.jpg', 'Precision Blade Feathering', 'Shell Games', 'Racing', 'Coxed Four oars slicing through the water with millisecond stroke synchronicity.', 8, 'published', false),
   ('/gallery/9.jpg', 'Kayak Slalom Pyrotechnics', 'Kayak Ballet', 'Night Shows', 'Colorful LED-rigged kayaks carving sharp reverse turns against rising water sprays.', 9, 'published', false),
   ('/gallery/10.jpg', 'Tower of Courage Punt Stunt', 'Punt Formations', 'Tradition', 'High-risk standing formations executed atop moving wooden punts propelled by bamboo poles.', 10, 'published', false)
 ON CONFLICT DO NOTHING;

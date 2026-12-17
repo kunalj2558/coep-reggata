@@ -28,7 +28,7 @@ const DEFAULT_GALLERY_SEED: GalleryRecord[] = Array.from({ length: 12 }, (_, i) 
   caption: 'Authentic 99th Regatta riverfront photograph from the Mula River.',
   description: 'Documenting 99 years of collegiate rowing traditions and aquatic artistry.',
   photographer: 'COEP Boat Club Media Squad',
-  category: i % 2 === 0 ? 'Mashaal Dance' : i % 3 === 0 ? 'Kayak Ballet' : 'Shell Races',
+  category: i % 2 === 0 ? 'Mashaal Dance' : i % 3 === 0 ? 'Kayak Ballet' : 'Shell Games',
   album: '99th Regatta Master Collection',
   edition: '99th Regatta',
   date: '2027-02-15',
@@ -240,7 +240,7 @@ export default function AdminGallery() {
     return img.category === filterCat;
   });
 
-  const categories = ['ALL', 'Mashaal Dance', 'Kayak Ballet', 'Shell Races', 'Punt Formations', 'Arrow Formation', 'Atmosphere & Heritage'];
+  const categories = ['ALL', 'Mashaal Dance', 'Kayak Ballet', 'Shell Games', 'Punt Formations', 'Arrow Formation', 'Atmosphere & Heritage'];
 
   return (
     <div className="space-y-8 max-w-6xl">
@@ -460,7 +460,7 @@ export default function AdminGallery() {
                   >
                     <option value="Mashaal Dance">Mashaal Dance</option>
                     <option value="Kayak Ballet">Kayak Ballet</option>
-                    <option value="Shell Races">Shell Races</option>
+                    <option value="Shell Games">Shell Games</option>
                     <option value="Punt Formations">Punt Formations</option>
                     <option value="Arrow Formation">Arrow Formation</option>
                     <option value="Atmosphere & Heritage">Atmosphere & Heritage</option>

@@ -8,7 +8,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 interface GalleryItem {
   id: number;
   title: string;
-  category: 'Mashaal Dance' | 'Kayak Ballet' | 'Shell Races' | 'Punt Formations' | 'Arrow Formation' | 'Atmosphere & Heritage';
+  category: 'Mashaal Dance' | 'Kayak Ballet' | 'Shell Games' | 'Punt Formations' | 'Arrow Formation' | 'Atmosphere & Heritage';
   edition: string;
   caption: string;
   imageUrl: string;
@@ -59,7 +59,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 6,
     title: 'Multi-Oar Racing Sprint Heats',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Competitive fours and doubles shells racing down the Mula River 500m course.',
     imageUrl: '/gallery/6.jpg',
@@ -83,7 +83,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 9,
     title: 'Sangam Bridge River Sprints',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Rowing shells and kayaks gliding beneath the historic Sangam Bridge piers at dusk.',
     imageUrl: '/gallery/9.jpg',
@@ -123,7 +123,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 14,
     title: 'Double Scull Head-to-Head',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Fierce department collegiate rivalry racing towards the Judges Finish Tower.',
     imageUrl: '/gallery/14.jpg',
@@ -171,7 +171,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 20,
     title: 'Sprint Finish Stroke Surge',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '97th Regatta',
     caption: 'Rowers digging in for the final 100-meter dash with maximum cadence and power.',
     imageUrl: '/gallery/20.jpg',
@@ -219,7 +219,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 26,
     title: 'Coxswain Tactical Callout',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Coxswain directing stroke rate through the rudder cables in the heat of competition.',
     imageUrl: '/gallery/26.jpg',
@@ -267,7 +267,7 @@ const GALLERY_DATA: GalleryItem[] = [
   {
     id: 32,
     title: 'Single Sculler Golden Catch',
-    category: 'Shell Races',
+    category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Athlete pulling the catch phase in serene morning reflection of the Sangam trees.',
     imageUrl: '/gallery/32.jpg',
@@ -338,7 +338,7 @@ export default function GalleryPage() {
     'All',
     'Mashaal Dance',
     'Kayak Ballet',
-    'Shell Races',
+    'Shell Games',
     'Punt Formations',
     'Arrow Formation',
     'Atmosphere & Heritage',

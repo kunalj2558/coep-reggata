@@ -17,7 +17,7 @@ const LOCAL_GALLERY_ASSETS: MediaItem[] = Array.from({ length: 35 }, (_, i) => (
   url: `/gallery/${i + 1}.jpg`,
   type: 'image',
   size: '1.2 MB',
-  category: i < 7 ? 'Mashaal Dance' : i < 15 ? 'Kayak Ballet' : i < 22 ? 'Shell Races' : 'Heritage',
+  category: i < 7 ? 'Mashaal Dance' : i < 15 ? 'Kayak Ballet' : i < 22 ? 'Shell Games' : 'Heritage',
 }));
 
 export default function AdminMedia() {
@@ -51,7 +51,7 @@ export default function AdminMedia() {
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 text-xs">
-        {['ALL', 'Mashaal Dance', 'Kayak Ballet', 'Shell Races', 'Heritage'].map((cat) => (
+        {['ALL', 'Mashaal Dance', 'Kayak Ballet', 'Shell Games', 'Heritage'].map((cat) => (
           <button
             key={cat}
             onClick={() => setFilterCat(cat)}
