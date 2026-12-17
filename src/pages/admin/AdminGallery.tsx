@@ -83,7 +83,7 @@ export default function AdminGallery() {
             caption: d.caption || '',
             description: d.description || '',
             photographer: d.photographer || 'COEP Media Team',
-            category: d.category,
+            category: d.category === 'Shell Races' ? 'Shell Games' : d.category,
             album: d.album || '99th Regatta',
             edition: d.edition || '99th Regatta',
             date: d.date || '',

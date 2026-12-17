@@ -320,7 +320,7 @@ export default function GalleryPage() {
           const mapped: GalleryItem[] = data.map((d: any) => ({
             id: d.id,
             title: d.title,
-            category: d.category,
+            category: d.category === 'Shell Races' ? 'Shell Games' : d.category,
             edition: d.edition || '99th Regatta',
             caption: d.caption || d.description || '',
             imageUrl: d.image_url,
