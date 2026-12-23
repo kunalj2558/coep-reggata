@@ -7,7 +7,7 @@ import { useSiteConfig } from '@/context/SiteConfigContext';
 
 const MILESTONE_IMAGES: Record<string, string> = {
   '1928': '/gallery/6.jpg',
-  '1944': '/gallery/1.jpg',
+  '1944': '/gallery/mashaal-fire-crown.jpg',
   '1976': '/gallery/3.jpg',
   '2005': '/gallery/4.jpg',
   '2027': '/gallery/5.jpg',
