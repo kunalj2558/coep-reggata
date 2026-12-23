@@ -91,6 +91,12 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid #FF8A2A;
+  outline-offset: 2px;
 }
 
 section, [id] {

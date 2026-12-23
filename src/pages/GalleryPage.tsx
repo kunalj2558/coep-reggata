@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import ResponsiveImage from '@/components/ui/ResponsiveImage';
 
 interface GalleryItem {
   id: number;
@@ -298,12 +299,12 @@ export default function GalleryPage() {
                   isLarge ? 'sm:col-span-2 lg:row-span-2' : ''
                 }`}
               >
-                <img
+                <ResponsiveImage
                   src={item.imageUrl}
                   alt={item.title}
-                  loading="lazy"
                   width={900}
                   height={650}
+                  sizes={isLarge ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 640px) 100vw, 33vw'}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07090F] via-[#07090F]/35 to-transparent" />

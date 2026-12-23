@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import WaterReflectionBar from '@/components/hero/WaterReflectionBar';
 import FireOnWaterSection from '@/components/home/FireOnWaterSection';
+import ResponsiveImage from '@/components/ui/ResponsiveImage';
 import {
   SIGNATURE_EVENTS,
   LOGBOOK_CHAPTERS,
@@ -73,13 +74,16 @@ export default function HomePage() {
       {/* ===== 1. FULL-BLEED NIGHT HERO ===== */}
       <section className="relative min-h-[92vh] sm:min-h-screen w-full overflow-hidden flex items-end">
         <picture className="absolute inset-0 h-full w-full">
+          <source media="(min-width: 768px)" type="image/webp" srcSet="/gallery/5-1280w.webp" />
+          <source media="(max-width: 767px)" type="image/webp" srcSet="/gallery/2-640w.webp" />
           <source media="(min-width: 768px)" srcSet="/gallery/5.jpg" />
           <img
             src="/gallery/2.jpg"
             alt="Fire formations reflected on the Mula River at the COEP Boat Club Regatta"
-            width={1920}
-            height={1280}
+            width={1280}
+            height={853}
             fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
         </picture>
@@ -150,12 +154,12 @@ export default function HomePage() {
             {events.slice(0, 6).map((ev) => (
               <article key={ev.id} className="group flex flex-col">
                 <div className="aspect-[16/10] w-full overflow-hidden border border-[#1E3843] bg-[#07090F]">
-                  <img
+                  <ResponsiveImage
                     src={ev.image || '/gallery/1.jpg'}
                     alt={ev.title}
-                    loading="lazy"
                     width={800}
                     height={500}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -212,12 +216,12 @@ export default function HomePage() {
                   </span>
                 </div>
                 <div className="mt-3 aspect-[16/10] w-full overflow-hidden border border-[#1E3843] bg-[#10252D]">
-                  <img
+                  <ResponsiveImage
                     src={HISTORY_IMAGES[ch.year] || '/gallery/1.jpg'}
                     alt={`${ch.year} — ${ch.title}`}
-                    loading="lazy"
                     width={640}
                     height={400}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
@@ -261,12 +265,12 @@ export default function HomePage() {
                 to="/gallery"
                 className={`group relative overflow-hidden border border-[#1E3843] bg-[#07090F] ${photo.span} aspect-[4/3]`}
               >
-                <img
+                <ResponsiveImage
                   src={photo.src}
                   alt={photo.alt}
-                  loading="lazy"
                   width={900}
                   height={675}
+                  sizes={idx === 0 ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 25vw'}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </Link>

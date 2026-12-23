@@ -1,4 +1,5 @@
 import { LOGBOOK_CHAPTERS, REGATTA_METADATA } from '@/data/regattaData';
+import ResponsiveImage from '@/components/ui/ResponsiveImage';
 
 const ARCHIVE_IMAGES: Record<string, { src: string; caption: string }> = {
   '1928': {
@@ -95,12 +96,12 @@ export default function LegacyPage() {
 
                   <figure className="md:col-span-5">
                     <div className="aspect-[16/11] w-full overflow-hidden border border-[#1C1917]/20 bg-[#E5DEC9]">
-                      <img
+                      <ResponsiveImage
                         src={media.src}
                         alt={`${chapter.year} — ${media.caption}`}
-                        loading="lazy"
                         width={800}
                         height={550}
+                        sizes="(max-width: 768px) 100vw, 42vw"
                         className="h-full w-full object-cover"
                       />
                     </div>

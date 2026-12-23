@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import formationsData from '@/data/flameFormations.json';
+import ResponsiveImage from '@/components/ui/ResponsiveImage';
 
 const FireOnWaterCanvas = lazy(() => import('./FireOnWaterCanvas'));
 
@@ -120,22 +121,23 @@ export default function FireOnWaterSection() {
           <div className="lg:col-span-7">
             <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#1E3843] bg-[#07090F]">
               {useFallback || !readyAfterPaint ? (
-                <img
+                <ResponsiveImage
                   src={activeIndex === 2 ? '/gallery/23.jpg' : activeIndex === 1 ? '/gallery/21.jpg' : '/gallery/18.jpg'}
                   alt={`${FORMATIONS[activeIndex]?.label ?? 'Night formation'} on the Mula River`}
-                  loading="lazy"
                   width={1280}
                   height={800}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
                   className="h-full w-full object-cover"
                 />
               ) : (
                 <Suspense
                   fallback={
-                    <img
+                    <ResponsiveImage
                       src="/gallery/18.jpg"
                       alt="Mula River night formation"
                       width={1280}
                       height={800}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
                       className="h-full w-full object-cover"
                     />
                   }

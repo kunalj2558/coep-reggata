@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
+import ResponsiveImage from '@/components/ui/ResponsiveImage';
 import { RegattaEvent, EventCategory } from '@/types';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
@@ -78,12 +79,13 @@ export default function EventsPage() {
                   }`}
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden border border-[#1E3843] bg-[#10252D]">
-                    <img
+                    <ResponsiveImage
                       src={event.image || '/gallery/1.jpg'}
                       alt={event.title}
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       width={1200}
                       height={750}
+                      sizes="(max-width: 1024px) 100vw, 58vw"
                       className="h-full w-full object-cover"
                     />
                   </div>
