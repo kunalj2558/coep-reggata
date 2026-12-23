@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import WaterReflectionBar from '@/components/hero/WaterReflectionBar';
+import FireOnWaterSection from '@/components/home/FireOnWaterSection';
 import {
   SIGNATURE_EVENTS,
   LOGBOOK_CHAPTERS,
@@ -121,45 +122,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== 2. SIGNATURE 3D SCENE SLOT (Phase 3 will mount R3F Flame Formations here) ===== */}
-      <section className="border-t border-[#1E3843] bg-[#07090F] py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF8A2A]">
-                Fire on Water
-              </p>
-              <h2 className="font-cinzel text-3xl sm:text-5xl font-semibold text-[#F2EBDD] leading-tight">
-                Light held steady on dark water.
-              </h2>
-              <p className="text-sm sm:text-base text-[#C9C3B8] leading-relaxed">
-                As dusk settles over the Mula River, wooden punts lock together and kerosene torches trace the classic Regatta formations across the basin.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-6 border-t border-[#1E3843] font-mono text-xs uppercase tracking-wider text-[#C9C3B8]">
-                <span>01 Punt Formation</span>
-                <span>02 Arrow Formation</span>
-                <span>03 99th Edition</span>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#1E3843] bg-[#10252D]">
-                <img
-                  src="/gallery/18.jpg"
-                  alt="Night river formation at COEP Boat Club"
-                  loading="lazy"
-                  width={1280}
-                  height={800}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07090F]/80 via-transparent to-transparent" />
-                <p className="absolute bottom-4 left-4 font-mono text-xs uppercase tracking-wider text-[#F2EBDD]">
-                  Mula River Night Basin
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ===== 2. SIGNATURE 3D SCENE ===== */}
+      <FireOnWaterSection />
 
       {/* ===== 3. THE SIX EVENTS ===== */}
       <section className="border-t border-[#1E3843] bg-[#10252D]/35 py-20 sm:py-28">
