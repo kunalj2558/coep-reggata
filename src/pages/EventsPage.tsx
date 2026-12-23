@@ -92,12 +92,6 @@ export default function EventsPage() {
                       {event.category}
                     </span>
                   </div>
-
-                  <div className="absolute bottom-2.5 right-3 z-10">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#0B0E14]/82 backdrop-blur-sm !text-[#E2E8F0] border border-white/15">
-                      {event.period} Programme
-                    </span>
-                  </div>
                 </div>
 
                 {/* Title */}
