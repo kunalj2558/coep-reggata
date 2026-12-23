@@ -209,28 +209,20 @@ export default function HomePage() {
             <span className="font-playfair italic font-medium text-mashaal-ember">Legacy</span>
           </h1>
 
-          {/* Balanced Tagline + Event Date & Venue */}
-          <p
-            className={`mt-2.5 sm:mt-3 max-w-2xl font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
-              isLight ? '!text-[#13293D]' : '!text-[#FAF6EE]/95'
-            }`}
-          >
+          {/* Balanced Tagline + Event Date & Venue (Crisp white text with subtle legibility shadow) */}
+          <p className="mt-2.5 sm:mt-3 max-w-2xl font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide !text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Ninety-nine years of rowing, grit, and river tradition.
           </p>
 
-          <div
-            className={`mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono uppercase tracking-[0.16em] ${
-              isLight ? '!text-[#1E3A5F]' : '!text-[#D4AF37]'
-            }`}
-          >
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Calendar size={13} className="text-mashaal-ember" />
+          <div className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono uppercase tracking-[0.16em] !text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+            <span className="inline-flex items-center gap-1.5 font-semibold !text-white">
+              <Calendar size={13} className="text-[#FF8A2A]" />
               {REGATTA_METADATA.eventDateLabel}
             </span>
-            <span aria-hidden="true" className="opacity-50">•</span>
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <MapPin size={13} className="text-mashaal-ember" />
-              Sangam Basin, Pune
+            <span aria-hidden="true" className="opacity-70 !text-white">•</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold !text-white">
+              <MapPin size={13} className="text-[#FF8A2A]" />
+              {REGATTA_METADATA.venueShort}
             </span>
           </div>
 
@@ -320,7 +312,7 @@ export default function HomePage() {
               {
                 textValue: REGATTA_METADATA.eventDateLabel,
                 label: '99th Regatta Date',
-                desc: 'Sangam Basin, Mula River, Pune.',
+                desc: 'COEP Boat Club, Mula River, Pune.',
               },
             ].map((stat, i) => (
               <motion.div

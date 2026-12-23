@@ -69,7 +69,7 @@ export default function RiverCoursePage() {
         <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-river-mist bg-river-surface p-4 sm:px-6 shadow-sm">
           <div className="space-y-1">
             <p className="font-mono text-xs font-bold uppercase tracking-wider text-mashaal-ember">
-              COEP Boat Club • Sangam Basin, Shivajinagar, Pune 411005
+              COEP Boat Club • Mula River, Shivajinagar, Pune 411005
             </p>
             <p className="text-xs sm:text-sm text-steel">
               Spectator Entry via Boat Club Gate (off Wellesley Road). Two-wheeler &amp; four-wheeler parking at COEP Main Ground.

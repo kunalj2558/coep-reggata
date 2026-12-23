@@ -9,7 +9,8 @@ export const REGATTA_METADATA = {
   eventDateISO: '2027-03-20',
   eventDateLabel: 'Sat 20 Mar 2027',
   targetDate: '2027-03-20T10:00:00+05:30',
-  venue: 'COEP Boat Club, Sangam Basin, Mula River, Pune 411005',
+  venueShort: 'COEP Boat Club, Pune',
+  venue: 'COEP Boat Club, Mula River, Shivajinagar, Pune 411005',
   motto: 'Ninety-nine editions on the Mula River at COEP Boat Club, Pune.',
 };
 
