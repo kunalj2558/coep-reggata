@@ -4,11 +4,10 @@ import { Flame, Anchor } from 'lucide-react';
 const MARQUEE_ITEMS = [
   'EST. 1928',
   '99TH COEP REGATTA',
-  'FORGED IN LEGACY',
+  'FORGE IN LEGACY',
   'MULA RIVER, PUNE',
-  "INDIA'S OLDEST COLLEGE FESTIVAL",
+  'SAT 20 MAR 2027',
   'ROAD TO CENTENARY',
-  'LIMCA BOOK OF RECORDS',
 ];
 
 export default function MarqueeRibbon() {

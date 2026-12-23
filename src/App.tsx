@@ -81,11 +81,11 @@ export default function App() {
               <Route index element={<HomePage />} />
               <Route path="legacy" element={<PublicTabGuard path="/legacy" element={<LegacyPage />} />} />
               <Route path="events" element={<PublicTabGuard path="/events" element={<EventsPage />} />} />
-              <Route path="schedule" element={<PublicTabGuard path="/schedule" element={<SchedulePage />} />} />
+              <Route path="schedule" element={<SchedulePage />} />
               <Route path="rivercourse" element={<PublicTabGuard path="/rivercourse" element={<RiverCoursePage />} />} />
               <Route path="boats" element={<PublicTabGuard path="/boats" element={<BoatsPage />} />} />
               <Route path="team" element={<PublicTabGuard path="/team" element={<TeamPage />} />} />
-              <Route path="partners" element={<PublicTabGuard path="/partners" element={<PartnersPage />} />} />
+              <Route path="partners" element={<PartnersPage />} />
               <Route path="gallery" element={<PublicTabGuard path="/gallery" element={<GalleryPage />} />} />
               <Route path="memories" element={<PublicTabGuard path="/memories" element={<MemoriesPage />} />} />
               <Route path="jaldoot" element={<PublicTabGuard path="/jaldoot" element={<JaldootPage />} />} />
