@@ -38,7 +38,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Kayak Ballet',
     edition: '97th Regatta',
     caption: 'Illuminated boats gliding across the dark river amidst violet and amber smoke flares.',
-    imageUrl: '/gallery/3.jpg',
+    imageUrl: '/gallery/kayak-flare-parade.jpg',
   },
   {
     id: 4,
@@ -46,7 +46,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Arrow Formation',
     edition: '98th Regatta',
     caption: 'LED-lit boats slicing across the Mula waters with blazing spark trails and glowing reflections.',
-    imageUrl: '/gallery/4.jpg',
+    imageUrl: '/gallery/arrow-formation-spark.jpg',
   },
   {
     id: 5,
@@ -54,7 +54,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Mashaal Dance',
     edition: '98th Regatta',
     caption: 'A towering geometric fire structure burning brightly over the dark river waters.',
-    imageUrl: '/gallery/5.jpg',
+    imageUrl: '/gallery/mashaal-fire-crown.jpg',
   },
   {
     id: 6,
@@ -79,14 +79,6 @@ const GALLERY_DATA: GalleryItem[] = [
     edition: '98th Regatta',
     caption: 'Glowing COEP lettering reflecting across the still Mula River during the evening showcase.',
     imageUrl: '/gallery/8.jpg',
-  },
-  {
-    id: 9,
-    title: 'Sangam Bridge River Sprints',
-    category: 'Shell Games',
-    edition: '98th Regatta',
-    caption: 'Rowing shells and kayaks gliding beneath the historic Sangam Bridge piers at dusk.',
-    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 10,
@@ -317,17 +309,29 @@ export default function GalleryPage() {
           .order('display_order', { ascending: true });
 
         if (data && data.length > 0) {
-          const mapped: GalleryItem[] = data.map((d: any) => {
-            const normalizedCategory = d.category === 'Shell Races' ? 'Shell Games' : d.category;
-            return {
-              id: d.id,
-              title: d.title,
-              category: normalizedCategory,
-              edition: d.edition || '99th Regatta',
-              caption: d.caption || d.description || '',
-              imageUrl: normalizedCategory === 'Shell Games' ? '/events/shell-games.jpg' : d.image_url,
-            };
-          });
+          const mapped: GalleryItem[] = data
+            .filter((d: any) => d.title !== 'Sangam Bridge River Sprints')
+            .map((d: any) => {
+              const normalizedCategory = d.category === 'Shell Races' ? 'Shell Games' : d.category;
+              let resolvedImage = d.image_url;
+              if (d.title === 'Nocturnal Kayak & Flare Parade') {
+                resolvedImage = '/gallery/kayak-flare-parade.jpg';
+              } else if (d.title === 'Twilight Fleet & Spark Trails') {
+                resolvedImage = '/gallery/arrow-formation-spark.jpg';
+              } else if (d.title === 'Blazing Mashaal Fire Crown') {
+                resolvedImage = '/gallery/mashaal-fire-crown.jpg';
+              } else if (normalizedCategory === 'Shell Games') {
+                resolvedImage = '/events/shell-games.jpg';
+              }
+              return {
+                id: d.id,
+                title: d.title,
+                category: normalizedCategory,
+                edition: d.edition || '99th Regatta',
+                caption: d.caption || d.description || '',
+                imageUrl: resolvedImage,
+              };
+            });
           setGalleryItems(mapped);
         }
       } catch (err) {
