@@ -15,7 +15,6 @@ export const PUBLIC_TABS: PublicTabConfig[] = [
   { path: '/rivercourse', label: 'River Course', description: 'Mula River 500m arena & enclosures', inNavbar: true },
   { path: '/boats', label: 'Boats', description: 'Interactive 3D naval fleet showcase', inNavbar: true },
   { path: '/gallery', label: 'Gallery', description: 'Official Regatta photography archive', inNavbar: true },
-  { path: '/passes', label: 'Passes', description: 'Digital spectator pass & QR engine', inNavbar: true },
   { path: '/team', label: 'Team', description: 'Leadership & Core Committee heads', inNavbar: true },
   { path: '/partners', label: 'Partners', description: 'Sponsors & corporate partnerships', inNavbar: true },
   { path: '/contact', label: 'Contact', description: 'Boat Club contact & inquiry form', inNavbar: true },

@@ -88,9 +88,9 @@ export default function PartnersPage() {
     <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          kicker="Collaborators & Support"
-          title="Partnership & Sponsorship"
-          subtitle="Partner with India's oldest college festival. High visibility across 12,000+ live spectators, national sports media, and global COEP alumni."
+          kicker="Collaborators &amp; Support"
+          title="Partnership &amp; Sponsorship"
+          subtitle="Partner with the 99th COEP Boat Club Regatta on the Mula River, Pune."
         />
 
         {/* Partnership Deck Download Banner */}
@@ -131,19 +131,28 @@ export default function PartnersPage() {
                       whileHover={{ scale: 1.03 }}
                       className="flex flex-col items-center justify-center rounded-2xl border border-molten-gold/20 bg-river-abyss p-6 shadow-md min-w-[240px] max-w-xs transition-all hover:border-molten-gold/40"
                     >
-                      <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white/95 p-3 text-obsidian font-black font-cinzel text-center text-sm shadow-inner overflow-hidden">
+                      <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white/95 p-3 text-[#0B0E14] font-bold font-cinzel text-center text-sm shadow-inner overflow-hidden">
                         {(sp as any).logo ? (
                           <img
                             src={(sp as any).logo}
                             alt={sp.name}
                             className="max-h-full max-w-full object-contain"
                             onError={(e) => {
+                              const parent = e.currentTarget.parentElement;
                               e.currentTarget.style.display = 'none';
+                              if (parent) {
+                                const fallback = parent.querySelector('[data-logo-fallback]') as HTMLElement | null;
+                                if (fallback) fallback.style.display = 'inline';
+                              }
                             }}
                           />
-                        ) : (
-                          <span>{sp.logoText}</span>
-                        )}
+                        ) : null}
+                        <span
+                          data-logo-fallback="true"
+                          style={{ display: (sp as any).logo ? 'none' : 'inline' }}
+                        >
+                          {sp.logoText}
+                        </span>
                       </div>
                       <h4 className="mt-4 font-cinzel text-sm font-bold text-champagne">{sp.name}</h4>
                       <p className="mt-1 text-[11px] text-steel font-light text-center leading-relaxed">{sp.description}</p>

@@ -17,7 +17,6 @@ interface Message {
 const PREDEFINED_PROMPTS = [
   'What is the Mashaal Dance?',
   'Show me the Event Schedule',
-  'How do I get a Spectator Pass?',
   'Where is the Boat Club Boathouse?',
   'Tell me about the Boats fleet',
 ];
@@ -36,7 +35,7 @@ export default function RowanAssistant() {
       timestamp: 'Just now',
       links: [
         { label: 'View Events', url: '/events' },
-        { label: 'Claim Pass', url: '/passes' },
+        { label: 'View Schedule', url: '/schedule' },
       ],
     },
   ]);
@@ -291,9 +290,9 @@ function generateRowanReply(query: string): Message {
   } else if (q.includes('schedule') || q.includes('timing') || q.includes('when') || q.includes('time')) {
     text = `The 99th Regatta schedule runs across Day (09:00 AM - 05:00 PM: Rowing Sculls, Telematches & Punts) and Night (06:30 PM - 09:30 PM: Arrow Formation, Kayak Ballet & Mashaal Dance).`;
     links.push({ label: 'Open Schedule', url: '/schedule' });
-  } else if (q.includes('pass') || q.includes('ticket') || q.includes('entry') || q.includes('register')) {
-    text = `Spectator entry requires a verified Digital Boarding Pass for riverbank crowd management. You can generate your personalised pass with a unique QR code on our Passes portal right now!`;
-    links.push({ label: 'Generate Pass', url: '/passes' });
+  } else if (q.includes('entry') || q.includes('gate') || q.includes('parking')) {
+    text = `Spectator entry is via Boat Club Gate (Wellesley Road / Sangam Bridge) with parking available at COEP Main Ground.`;
+    links.push({ label: 'River Course & Access', url: '/rivercourse' });
   } else if (q.includes('boathouse') || q.includes('venue') || q.includes('map') || q.includes('where') || q.includes('location')) {
     text = `The Regatta takes place at the historic COEP Boat Club, situated on the Mula River, Wellesley Road, Shivajinagar, Pune 411005. Check our interactive River Course Map for spectator stands, judges tower, and parking.`;
     links.push({ label: 'River Course Map', url: '/rivercourse' });
@@ -310,8 +309,8 @@ function generateRowanReply(query: string): Message {
     text = `Try the Coxswain's Compass & Regatta Quiz! Spin our nautical brass helm to test your river knowledge and win digital collector badges.`;
     links.push({ label: 'Play Quiz', url: '/quiz' });
   } else {
-    text = `As the Coxswain of the 99th Regatta, I can help you with race schedules, boat specifications, spectator passes, or historical records from 1928. Where shall we row?`;
-    links.push({ label: 'View Events', url: '/events' }, { label: 'Get Pass', url: '/passes' });
+    text = `As the Coxswain of the 99th Regatta, I can help you with race schedules, boat specifications, or historical records from 1928. Where shall we row?`;
+    links.push({ label: 'View Events', url: '/events' }, { label: 'View Schedule', url: '/schedule' });
   }
 
   return {

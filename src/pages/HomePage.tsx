@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight, Flame, Pause, Play, Calendar, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight, Pause, Play, Calendar, MapPin } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
@@ -132,7 +132,7 @@ export default function HomePage() {
               material: 'Carbon Composite / Teak',
               strokeRate: '28-32 spm',
             },
-            image: d.title?.toLowerCase().includes('shell') ? '/events/shell-games.jpg' : (d.image || '/gallery/1.jpg'),
+            image: d.title?.toLowerCase().includes('shell') ? '/gallery/6.jpg' : (d.image || '/gallery/1.jpg'),
             historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
           }));
           setEvents(mapped);
@@ -225,7 +225,7 @@ export default function HomePage() {
           >
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <Calendar size={13} className="text-mashaal-ember" />
-              Sat 20 Feb 2027
+              {REGATTA_METADATA.eventDateLabel}
             </span>
             <span aria-hidden="true" className="opacity-50">•</span>
             <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -272,14 +272,6 @@ export default function HomePage() {
                 </Button>
               </Link>
             )}
-            {isTabVisible('/passes') && (
-              <Link to="/passes" className="w-full sm:w-auto">
-                <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
-                  <Flame size={16} />
-                  <span>Claim Spectator Pass</span>
-                </Button>
-              </Link>
-            )}
           </div>
         </motion.div>
 
@@ -311,7 +303,7 @@ export default function HomePage() {
       {/* ===== ARCHITECTURAL STATS LEDGER (BORDERLESS) ===== */}
       <section className="relative border-b border-river-mist bg-river-abyss px-4 sm:px-6 py-12 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 divide-y xs:divide-y-0 lg:divide-x divide-river-mist">
+          <div className="grid grid-cols-1 xs:grid-cols-3 divide-y xs:divide-y-0 xs:divide-x divide-river-mist">
             {[
               {
                 num: 1928,
@@ -323,18 +315,12 @@ export default function HomePage() {
                 num: 99,
                 suffix: 'th',
                 label: 'Edition Milestone',
-                desc: 'Continuous student tradition leading toward 2028.',
+                desc: 'Annual COEP Boat Club student regatta.',
               },
               {
-                num: 12000,
-                suffix: '+',
-                label: 'Annual Spectators',
-                desc: 'Students, alumni, and Pune residents along the river.',
-              },
-              {
-                textValue: 'Limca Record',
-                label: 'National Recognition',
-                desc: "Listed in the Limca Book of Records as India's oldest college festival.",
+                textValue: REGATTA_METADATA.eventDateLabel,
+                label: '99th Regatta Date',
+                desc: 'Sangam Basin, Mula River, Pune.',
               },
             ].map((stat, i) => (
               <motion.div
@@ -663,14 +649,6 @@ export default function HomePage() {
                 <Link to="/memories" className="w-full sm:w-auto">
                   <Button variant="secondary" size="lg" className="w-full">
                     Submit Alumni Story
-                  </Button>
-                </Link>
-              )}
-              {isTabVisible('/passes') && (
-                <Link to="/passes" className="w-full sm:w-auto">
-                  <Button variant="ember" size="lg" className="w-full flex items-center justify-center gap-2">
-                    <Flame size={15} />
-                    <span>Get VIP / Spectator Pass</span>
                   </Button>
                 </Link>
               )}

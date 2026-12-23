@@ -40,7 +40,6 @@ const PartnersPage = safeLazy(() => import('./pages/PartnersPage'));
 const GalleryPage = safeLazy(() => import('./pages/GalleryPage'));
 const MemoriesPage = safeLazy(() => import('./pages/MemoriesPage'));
 const JaldootPage = safeLazy(() => import('./pages/JaldootPage'));
-const PassesPage = safeLazy(() => import('./pages/PassesPage'));
 const QuizPage = safeLazy(() => import('./pages/QuizPage'));
 const ContactPage = safeLazy(() => import('./pages/ContactPage'));
 const NotFoundPage = safeLazy(() => import('./pages/NotFoundPage'));
@@ -55,7 +54,6 @@ const AdminGallery = safeLazy(() => import('./pages/admin/AdminGallery'));
 const AdminTeams = safeLazy(() => import('./pages/admin/AdminTeams'));
 const AdminPartners = safeLazy(() => import('./pages/admin/AdminPartners'));
 const AdminMedia = safeLazy(() => import('./pages/admin/AdminMedia'));
-const AdminPasses = safeLazy(() => import('./pages/admin/AdminPasses'));
 const AdminInquiries = safeLazy(() => import('./pages/admin/AdminInquiries'));
 const AdminSettings = safeLazy(() => import('./pages/admin/AdminSettings'));
 const AdminAudit = safeLazy(() => import('./pages/admin/AdminAudit'));
@@ -91,7 +89,7 @@ export default function App() {
               <Route path="gallery" element={<PublicTabGuard path="/gallery" element={<GalleryPage />} />} />
               <Route path="memories" element={<PublicTabGuard path="/memories" element={<MemoriesPage />} />} />
               <Route path="jaldoot" element={<PublicTabGuard path="/jaldoot" element={<JaldootPage />} />} />
-              <Route path="passes" element={<PublicTabGuard path="/passes" element={<PassesPage />} />} />
+              <Route path="passes" element={<Navigate to="/" replace />} />
               <Route path="quiz" element={<PublicTabGuard path="/quiz" element={<QuizPage />} />} />
               <Route path="contact" element={<PublicTabGuard path="/contact" element={<ContactPage />} />} />
               <Route path="*" element={<NotFoundPage />} />
@@ -118,7 +116,7 @@ export default function App() {
             <Route path="teams" element={<AdminTeams />} />
             <Route path="partners" element={<AdminPartners />} />
             <Route path="media" element={<AdminMedia />} />
-            <Route path="passes" element={<AdminPasses />} />
+            <Route path="passes" element={<Navigate to="/admin" replace />} />
             <Route path="inquiries" element={<AdminInquiries />} />
             <Route path="settings" element={<AdminSettings />} />
             <Route path="audit" element={<AdminAudit />} />

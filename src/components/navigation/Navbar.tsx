@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Flame } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useSiteConfig } from '@/context/SiteConfigContext';
 import { useNavigationTransition } from '@/context/NavigationTransitionContext';
@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { label: 'River Course', path: '/rivercourse' },
   { label: 'Boats', path: '/boats' },
   { label: 'Gallery', path: '/gallery' },
-  { label: 'Passes', path: '/passes' },
   { label: 'Team', path: '/team' },
   { label: 'Partners', path: '/partners' },
   { label: 'Contact', path: '/contact' },
@@ -222,17 +221,6 @@ export default function Navbar() {
               transition={{ delay: 0.35 }}
               className="mt-6 border-t border-molten-gold/20 pt-4 flex flex-col items-center gap-3"
             >
-              {isTabVisible('/passes') && (
-                <Link
-                  to="/passes"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full max-w-xs flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-molten-gold to-amber-500 py-2.5 text-xs font-bold uppercase tracking-wider text-obsidian shadow-lg"
-                >
-                  <Flame size={15} />
-                  <span>Claim Spectator Pass</span>
-                </Link>
-              )}
-
               <button
                 onClick={toggleTheme}
                 className="flex items-center gap-2 rounded-full border border-molten-gold/30 bg-river-surface px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-champagne"

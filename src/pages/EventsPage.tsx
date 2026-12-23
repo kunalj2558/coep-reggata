@@ -4,7 +4,7 @@ import { X, Clock, MapPin, Anchor, Flame, Shield, Award, Sparkles } from 'lucide
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
-import { SIGNATURE_EVENTS } from '@/data/regattaData';
+import { SIGNATURE_EVENTS, REGATTA_METADATA } from '@/data/regattaData';
 import { RegattaEvent, EventCategory } from '@/types';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
@@ -37,7 +37,7 @@ export default function EventsPage() {
               material: 'Carbon Composite / Teak',
               strokeRate: '28-32 spm',
             },
-            image: d.title?.toLowerCase().includes('shell') ? '/events/shell-games.jpg' : (d.image || '/gallery/1.jpg'),
+            image: d.title?.toLowerCase().includes('shell') ? '/gallery/6.jpg' : (d.image || '/gallery/1.jpg'),
             rules: d.rules || [],
             historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
           }));
@@ -111,7 +111,7 @@ export default function EventsPage() {
                     <MapPin size={12} className="text-mashaal-ember" />
                     {event.venue}
                   </span>
-                  <span>• Sat 20 Feb 2027</span>
+                  <span>• {REGATTA_METADATA.eventDateLabel}</span>
                 </div>
 
                 {/* Short Description */}

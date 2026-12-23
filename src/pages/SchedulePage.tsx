@@ -3,9 +3,10 @@ import { motion } from 'framer-motion';
 import { Clock, MapPin, Search, Sun, Moon, CheckCircle2, AlertCircle } from 'lucide-react';
 import PageWrapper from '@/components/ui/PageWrapper';
 import SectionHeader from '@/components/ui/SectionHeader';
-import { SCHEDULE_DATA } from '@/data/regattaData';
+import { SCHEDULE_DATA, REGATTA_METADATA } from '@/data/regattaData';
 import { ScheduleItem } from '@/types';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { getScheduleItemStatus } from '@/utils/regattaTime';
 
 export default function SchedulePage() {
   const [activePeriod, setActivePeriod] = useState<'All' | 'Day' | 'Night'>('All');
@@ -109,21 +110,27 @@ export default function SchedulePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search races or venues..."
-              className="w-full rounded-xl border border-molten-gold/20 bg-river-surface pl-9 pr-4 py-2 text-xs text-white placeholder-steel-dim focus:border-molten-gold focus:outline-none"
+              className="w-full rounded-xl border border-molten-gold/20 bg-river-surface pl-9 pr-4 py-2 text-xs text-steel-light placeholder-steel-dim focus:border-molten-gold focus:outline-none"
             />
           </div>
         </div>
 
         {/* Timeline List */}
         <div className="space-y-4">
-          {filteredItems.map((item, i) => (
+          {filteredItems.map((item, i) => {
+            const liveStatus = getScheduleItemStatus(
+              REGATTA_METADATA.eventDateISO,
+              item.time,
+              item.endTime
+            );
+            return (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.35, delay: i * 0.04 }}
               className={`relative overflow-hidden rounded-2xl border p-6 transition-all ${
-                item.status === 'live'
+                liveStatus === 'live'
                   ? 'border-mashaal-ember bg-gradient-to-r from-river-abyss via-red-950/20 to-river-abyss shadow-[0_0_30px_rgba(255,69,0,0.15)]'
                   : 'border-molten-gold/15 bg-river-abyss hover:border-molten-gold/30 hover:bg-river-surface/40'
               }`}
@@ -139,12 +146,12 @@ export default function SchedulePage() {
                       {item.period} Regatta
                     </span>
                   </div>
-                  {item.status === 'live' ? (
+                  {liveStatus === 'live' ? (
                     <span className="flex items-center gap-1 rounded-full bg-mashaal-ember/20 border border-mashaal-ember px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-mashaal-ember animate-pulse">
                       <AlertCircle size={10} />
                       <span>Happening Now</span>
                     </span>
-                  ) : item.status === 'completed' ? (
+                  ) : liveStatus === 'completed' ? (
                     <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400">
                       <CheckCircle2 size={10} />
                       <span>Completed</span>
@@ -168,7 +175,7 @@ export default function SchedulePage() {
                       <span>{item.venue}</span>
                     </div>
                   </div>
-                  <h3 className="font-cinzel text-lg sm:text-xl font-bold text-slate-100 mt-1">
+                  <h3 className="font-cinzel text-lg sm:text-xl font-bold text-steel-light mt-1">
                     {item.title}
                   </h3>
                   <p className="text-xs text-steel mt-1 font-light leading-relaxed">
@@ -177,7 +184,8 @@ export default function SchedulePage() {
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
 
           {filteredItems.length === 0 && (
             <div className="rounded-2xl border border-molten-gold/15 bg-river-abyss p-12 text-center">

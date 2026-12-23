@@ -41,14 +41,6 @@ const GALLERY_DATA: GalleryItem[] = [
     imageUrl: '/gallery/kayak-flare-parade.jpg',
   },
   {
-    id: 4,
-    title: 'Twilight Fleet & Spark Trails',
-    category: 'Arrow Formation',
-    edition: '98th Regatta',
-    caption: 'LED-lit boats slicing across the Mula waters with blazing spark trails and glowing reflections.',
-    imageUrl: '/gallery/arrow-formation-spark.jpg',
-  },
-  {
     id: 5,
     title: 'Blazing Mashaal Fire Crown',
     category: 'Mashaal Dance',
@@ -62,7 +54,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Competitive fours and doubles shells racing down the Mula River 500m course.',
-    imageUrl: '/events/shell-games.jpg',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 7,
@@ -118,7 +110,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Fierce department collegiate rivalry racing towards the Judges Finish Tower.',
-    imageUrl: '/events/shell-games.jpg',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 15,
@@ -166,7 +158,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '97th Regatta',
     caption: 'Rowers digging in for the final 100-meter dash with maximum cadence and power.',
-    imageUrl: '/events/shell-games.jpg',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 21,
@@ -214,7 +206,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Coxswain directing stroke rate through the rudder cables in the heat of competition.',
-    imageUrl: '/events/shell-games.jpg',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 27,
@@ -262,7 +254,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Athlete pulling the catch phase in serene morning reflection of the Sangam trees.',
-    imageUrl: '/events/shell-games.jpg',
+    imageUrl: '/gallery/6.jpg',
   },
   {
     id: 33,
@@ -310,18 +302,20 @@ export default function GalleryPage() {
 
         if (data && data.length > 0) {
           const mapped: GalleryItem[] = data
-            .filter((d: any) => d.title !== 'Sangam Bridge River Sprints')
+            .filter(
+              (d: any) =>
+                d.title !== 'Sangam Bridge River Sprints' &&
+                d.title !== 'Twilight Fleet & Spark Trails'
+            )
             .map((d: any) => {
               const normalizedCategory = d.category === 'Shell Races' ? 'Shell Games' : d.category;
               let resolvedImage = d.image_url;
               if (d.title === 'Nocturnal Kayak & Flare Parade') {
                 resolvedImage = '/gallery/kayak-flare-parade.jpg';
-              } else if (d.title === 'Twilight Fleet & Spark Trails') {
-                resolvedImage = '/gallery/arrow-formation-spark.jpg';
               } else if (d.title === 'Blazing Mashaal Fire Crown') {
                 resolvedImage = '/gallery/mashaal-fire-crown.jpg';
               } else if (normalizedCategory === 'Shell Games') {
-                resolvedImage = '/events/shell-games.jpg';
+                resolvedImage = '/gallery/6.jpg';
               }
               return {
                 id: d.id,

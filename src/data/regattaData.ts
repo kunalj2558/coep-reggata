@@ -3,14 +3,14 @@ import { RegattaEvent, ScheduleItem, CommitteeMember, Sponsor, Landmark, BoatMod
 export const REGATTA_METADATA = {
   edition: '99th',
   editionNumber: 99,
-  theme: 'FORGED IN LEGACY',
-  tagline: '99 Years of Tradition, Passion & Perseverance',
+  theme: 'FORGE IN LEGACY',
+  tagline: 'Ninety-nine years of rowing and river tradition on the Mula.',
   establishedYear: 1928,
-  targetDate: '2027-03-21T17:00:00+05:30',
-  venue: 'COEP Boat Club, Mula River, Shivajinagar, Pune 411005',
-  attendance: '12,000+ Spectators',
-  record: "Recognized in the Limca Book of Records as India's Oldest College Festival",
-  motto: 'Forged in Legacy represents 99 years of tradition, passion, and perseverance that have shaped Regatta into what it is today.',
+  eventDateISO: '2027-03-20',
+  eventDateLabel: 'Sat 20 Mar 2027',
+  targetDate: '2027-03-20T10:00:00+05:30',
+  venue: 'COEP Boat Club, Sangam Basin, Mula River, Pune 411005',
+  motto: 'Ninety-nine editions on the Mula River at COEP Boat Club, Pune.',
 };
 
 export const SIGNATURE_EVENTS: RegattaEvent[] = [
@@ -56,7 +56,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '34 - 42 strokes/min',
       oarLength: '3.75 m Sweep Oars / 2.88 m Sculling Oars',
     },
-    image: '/events/shell-games.jpg',
+    image: '/gallery/6.jpg',
     rules: [
       'FISA standard 500m sprint regulations apply.',
       'Coxswain controls rudder lines and enforces stroke tempo.',
@@ -288,7 +288,7 @@ export const RIVER_LANDMARKS: Landmark[] = [
     x: 62,
     y: 30,
     description: 'Primary tiered seating bank accommodating 6,000+ students and visitors with unobstructed panoramic views.',
-    accessInfo: 'Entry via Gate 1 (Wellesley Road / Sangam Bridge). Valid Digital Pass required.',
+    accessInfo: 'Entry via Gate 1 (Wellesley Road / Sangam Bridge).',
     amenities: ['Bleacher Seating', 'Refreshment Promenades', 'Restrooms', 'Information Kiosk'],
   },
   {
@@ -328,7 +328,7 @@ export const RIVER_LANDMARKS: Landmark[] = [
     x: 10,
     y: 15,
     description: 'Designated parking for two-wheelers and registered four-wheelers.',
-    accessInfo: 'Show spectator pass for priority parking pass validation.',
+    accessInfo: 'Follow Boat Club volunteer signage for spectator parking.',
     amenities: ['Security Personnel', 'Traffic Direction Officers'],
   },
 ];

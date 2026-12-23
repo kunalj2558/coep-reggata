@@ -51,14 +51,14 @@ export default function BoatsPage() {
               {/* Header inside canvas */}
               <div className="flex items-center justify-between border-b border-molten-gold/20 pb-4">
                 <div>
-                  <span className="font-mono text-[9px] font-bold tracking-[0.4em] text-molten-gold uppercase block">
-                    Cadence & Spec Blueprint
+                  <span className="font-mono text-[10px] font-bold tracking-[0.35em] text-[#D4AF37] uppercase block">
+                    Cadence &amp; Spec Blueprint
                   </span>
-                  <h3 className="font-cinzel text-2xl font-bold text-champagne">
+                  <h3 className="font-cinzel text-2xl font-bold !text-[#F5EFE6]">
                     {selectedBoat.name}
                   </h3>
                 </div>
-                <span className="rounded-full bg-molten-gold/15 border border-molten-gold/30 px-3 py-1 text-[10px] font-mono text-champagne">
+                <span className="rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 text-[10px] font-mono !text-[#F5EFE6]">
                   {selectedBoat.category}
                 </span>
               </div>
@@ -144,9 +144,9 @@ export default function BoatsPage() {
             {/* Historical Heritage Context */}
             <div className="mt-6 rounded-2xl border border-molten-gold/15 bg-river-abyss/60 p-6">
               <h4 className="font-cinzel text-xs font-bold uppercase tracking-widest text-molten-gold mb-2">
-                Heritage & Historical Context
+                Heritage &amp; Historical Context
               </h4>
-              <p className="font-playfair text-xs italic text-slate-300 leading-relaxed">
+              <p className="font-playfair text-xs italic text-steel leading-relaxed">
                 &ldquo;{selectedBoat.historicalContext}&rdquo;
               </p>
             </div>

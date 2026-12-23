@@ -25,7 +25,6 @@ const FOOTER_LINKS = [
     links: [
       { label: 'Partners', path: '/partners' },
       { label: 'Contact', path: '/contact' },
-      { label: 'Digital Pass', path: '/passes' },
       { label: 'Quiz', path: '/quiz' },
     ],
   },

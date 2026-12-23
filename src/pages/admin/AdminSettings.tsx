@@ -9,7 +9,7 @@ export default function AdminSettings() {
   const [targetDate, setTargetDate] = useState(REGATTA_METADATA.targetDate);
   const [themeText, setThemeText] = useState(REGATTA_METADATA.theme);
   const [tagline, setTagline] = useState(REGATTA_METADATA.tagline);
-  const [attendance, setAttendance] = useState(REGATTA_METADATA.attendance);
+  const [attendance, setAttendance] = useState((REGATTA_METADATA as { attendance?: string }).attendance ?? '');
   const [motto, setMotto] = useState(REGATTA_METADATA.motto);
   const [saved, setSaved] = useState(false);
   const [loading, setLoading] = useState(false);

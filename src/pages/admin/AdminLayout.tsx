@@ -57,7 +57,6 @@ export default function AdminLayout() {
     { label: 'Teams Management', path: '/admin/teams', icon: <Users size={15} /> },
     { label: 'Partners & Sponsors', path: '/admin/partners', icon: <Building2 size={15} /> },
     { label: 'Media / Assets', path: '/admin/media', icon: <FolderArchive size={15} /> },
-    { label: 'Pass Manager', path: '/admin/passes', icon: <Shield size={15} /> },
     { 
       label: 'Inquiries', 
       path: '/admin/inquiries', 
