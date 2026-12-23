@@ -10,8 +10,6 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 export default function EventsPage() {
   const [events, setEvents] = useState<RegattaEvent[]>(SIGNATURE_EVENTS);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [selectedPeriod, setSelectedPeriod] = useState<'All' | 'Day' | 'Night'>('All');
   const [activeModalEvent, setActiveModalEvent] = useState<RegattaEvent | null>(null);
 
   useEffect(() => {
@@ -54,63 +52,18 @@ export default function EventsPage() {
     loadDynamicEvents();
   }, []);
 
-  const categories = ['All', 'Signature Climax', 'Artistry', 'Olympic Racing', 'Tradition', 'Competitive', 'Display'];
-
-  const filteredEvents = events.filter((ev) => {
-    const matchesCat = selectedCategory === 'All' || ev.category === selectedCategory;
-    const matchesPeriod = selectedPeriod === 'All' || ev.period === selectedPeriod;
-    return matchesCat && matchesPeriod;
-  });
-
   return (
     <PageWrapper className="min-h-screen bg-obsidian px-6 pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           kicker="Nautical Programme"
           title="Events & Performances"
-          subtitle="Explore the 5 signature spectacles and rowing races that have defined the Mula River since 1928."
+          subtitle="Explore the signature spectacles and rowing races that have defined the Mula River since 1928."
         />
-
-        {/* Filter Controls */}
-        <div className="mb-10 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-river-mist/60 pb-6">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`rounded-lg px-3.5 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
-                  selectedCategory === cat
-                    ? 'btn-heritage-primary shadow-sm'
-                    : 'border border-river-mist text-steel hover:border-molten-gold hover:text-steel-light bg-river-surface/60'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Period Selector (Day vs Night) */}
-          <div className="flex rounded-lg border border-river-mist bg-river-surface/70 p-1">
-            {(['All', 'Day', 'Night'] as const).map((period) => (
-              <button
-                key={period}
-                onClick={() => setSelectedPeriod(period)}
-                className={`rounded-md px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider transition-all ${
-                  selectedPeriod === period
-                    ? 'btn-heritage-primary shadow-sm'
-                    : 'text-steel hover:text-steel-light'
-                }`}
-              >
-                {period === 'All' ? 'Full Day' : `${period} Regatta`}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Events Grid with 3D Tilt Card Simulation */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredEvents.map((event, idx) => (
+          {events.map((event, idx) => (
             <motion.div
               key={event.id}
               initial={{ opacity: 0, y: 30 }}
