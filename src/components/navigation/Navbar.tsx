@@ -49,10 +49,12 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
+  const isLegacyPage = location.pathname === '/legacy';
+
   return (
     <header
       className={`fixed top-0 left-0 z-50 w-full transition-colors duration-300 ${
-        scrolled
+        scrolled || isLegacyPage
           ? 'bg-[#07090F]/95 border-b border-[#1E3843]'
           : 'bg-gradient-to-b from-[#07090F]/85 to-transparent'
       }`}

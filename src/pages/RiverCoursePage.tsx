@@ -108,15 +108,15 @@ export default function RiverCoursePage() {
                     type="button"
                     onClick={() => setSelectedLandmark(lm)}
                     style={{ left: `${lm.x}%`, top: `${lm.y}%` }}
-                    aria-label={lm.name}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A2A] ${
+                    aria-label={`${idx + 1}. ${lm.name}`}
+                    title={lm.name}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A2A] ${
                       isSelected
-                        ? 'z-20 border-[#FF8A2A] bg-[#A8261F] text-[#F2EBDD]'
-                        : 'z-10 border-[#1E3843] bg-[#07090F]/90 text-[#F2EBDD] hover:border-[#FF8A2A]'
+                        ? 'z-20 border-[#FF8A2A] bg-[#A8261F] text-[#F2EBDD] scale-110'
+                        : 'z-10 border-[#1E3843] bg-[#07090F]/95 text-[#F2EBDD] hover:border-[#FF8A2A]'
                     }`}
                   >
                     <span>{idx + 1}</span>
-                    <span className="hidden sm:inline truncate max-w-[110px]">{lm.name}</span>
                   </button>
                 );
               })}
