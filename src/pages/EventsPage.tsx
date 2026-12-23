@@ -41,7 +41,7 @@ export default function EventsPage() {
               material: 'Carbon Composite / Teak',
               strokeRate: '28-32 spm',
             },
-            image: d.image || '/gallery/1.jpg',
+            image: d.title?.toLowerCase().includes('shell') ? '/events/shell-games.jpg' : (d.image || '/gallery/1.jpg'),
             rules: d.rules || [],
             historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
           }));
@@ -140,10 +140,6 @@ export default function EventsPage() {
                     <span className="rounded-md bg-[#0B0E14]/82 backdrop-blur-md px-2.5 py-1 text-[9px] font-mono font-bold uppercase tracking-widest !text-[#FAF6EE] border border-[#D4AF37]/45 shadow-sm">
                       {event.category}
                     </span>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#0B0E14]/82 backdrop-blur-md !text-[#FAF6EE] border border-white/20 shadow-sm">
-                      <Clock size={11} className="text-[#D4AF37]" />
-                      <span>{event.timing}</span>
-                    </div>
                   </div>
 
                   <div className="absolute bottom-2.5 right-3 z-10">

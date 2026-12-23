@@ -134,7 +134,7 @@ export default function HomePage() {
               material: 'Carbon Composite / Teak',
               strokeRate: '28-32 spm',
             },
-            image: d.image || '/gallery/1.jpg',
+            image: d.title?.toLowerCase().includes('shell') ? '/events/shell-games.jpg' : (d.image || '/gallery/1.jpg'),
             historyNote: d.history_note || d.historyNote || 'Historic event of the COEP Boat Club Regatta since 1928.',
           }));
           setEvents(mapped);
@@ -474,7 +474,7 @@ export default function HomePage() {
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-river-mist pb-3">
                             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mashaal-ember">
-                              {activeEvent.timing}
+                              {activeEvent.category}
                             </span>
                             <span className="font-mono text-[11px] text-steel-dim">
                               {activeEvent.venue}
@@ -558,9 +558,6 @@ export default function HomePage() {
                         </div>
                         <p className="font-cinzel text-xs sm:text-sm font-semibold text-steel-light truncate">
                           {event.title}
-                        </p>
-                        <p className="font-mono text-[9px] text-steel-dim truncate mt-0.5">
-                          {event.timing}
                         </p>
                       </button>
                     );

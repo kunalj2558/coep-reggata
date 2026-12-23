@@ -62,7 +62,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Competitive fours and doubles shells racing down the Mula River 500m course.',
-    imageUrl: '/gallery/6.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 7,
@@ -86,7 +86,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Rowing shells and kayaks gliding beneath the historic Sangam Bridge piers at dusk.',
-    imageUrl: '/gallery/9.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 10,
@@ -126,7 +126,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Fierce department collegiate rivalry racing towards the Judges Finish Tower.',
-    imageUrl: '/gallery/14.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 15,
@@ -174,7 +174,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '97th Regatta',
     caption: 'Rowers digging in for the final 100-meter dash with maximum cadence and power.',
-    imageUrl: '/gallery/20.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 21,
@@ -222,7 +222,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Coxswain directing stroke rate through the rudder cables in the heat of competition.',
-    imageUrl: '/gallery/26.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 27,
@@ -270,7 +270,7 @@ const GALLERY_DATA: GalleryItem[] = [
     category: 'Shell Games',
     edition: '98th Regatta',
     caption: 'Athlete pulling the catch phase in serene morning reflection of the Sangam trees.',
-    imageUrl: '/gallery/32.jpg',
+    imageUrl: '/events/shell-games.jpg',
   },
   {
     id: 33,
@@ -317,14 +317,17 @@ export default function GalleryPage() {
           .order('display_order', { ascending: true });
 
         if (data && data.length > 0) {
-          const mapped: GalleryItem[] = data.map((d: any) => ({
-            id: d.id,
-            title: d.title,
-            category: d.category === 'Shell Races' ? 'Shell Games' : d.category,
-            edition: d.edition || '99th Regatta',
-            caption: d.caption || d.description || '',
-            imageUrl: d.image_url,
-          }));
+          const mapped: GalleryItem[] = data.map((d: any) => {
+            const normalizedCategory = d.category === 'Shell Races' ? 'Shell Games' : d.category;
+            return {
+              id: d.id,
+              title: d.title,
+              category: normalizedCategory,
+              edition: d.edition || '99th Regatta',
+              caption: d.caption || d.description || '',
+              imageUrl: normalizedCategory === 'Shell Games' ? '/events/shell-games.jpg' : d.image_url,
+            };
+          });
           setGalleryItems(mapped);
         }
       } catch (err) {

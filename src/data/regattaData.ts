@@ -56,7 +56,7 @@ export const SIGNATURE_EVENTS: RegattaEvent[] = [
       strokeRate: '34 - 42 strokes/min',
       oarLength: '3.75 m Sweep Oars / 2.88 m Sculling Oars',
     },
-    image: '/events/shell.jpg',
+    image: '/events/shell-games.jpg',
     rules: [
       'FISA standard 500m sprint regulations apply.',
       'Coxswain controls rudder lines and enforces stroke tempo.',
