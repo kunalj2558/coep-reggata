@@ -5,26 +5,26 @@
    ========================================= */
 
 :root, html.dark {
-  --bg-obsidian: #07090F;
-  --bg-river-abyss: #0A131A;
-  --bg-river-deep: #0D1C24;
-  --bg-river-surface: #10252D;
-  --bg-river-mist: #1E3843;
+  --bg-obsidian: #0B0E14;
+  --bg-river-abyss: #111622;
+  --bg-river-deep: #161D2C;
+  --bg-river-surface: #1A2233;
+  --bg-river-mist: #2A354D;
 
-  --color-molten-gold: #FF8A2A;
-  --color-champagne: #F2EBDD;
-  --color-gold-dim: #C96A1B;
-  --color-mashaal-ember: #FF8A2A;
-  --color-deep-crimson: #A8261F;
-  --color-ember-glow: #FF8A2A;
+  --color-molten-gold: #C9A050;
+  --color-champagne: #F5EFE6;
+  --color-gold-dim: #9A7835;
+  --color-mashaal-ember: #EA580C;
+  --color-deep-crimson: #991B1B;
+  --color-ember-glow: #F97316;
 
-  --text-steel: #C9C3B8;
-  --text-steel-light: #F2EBDD;
-  --text-steel-dim: #9CA3AF;
-  --text-body-color: #F2EBDD;
+  --text-steel: #C2BCB4;
+  --text-steel-light: #F5EFE6;
+  --text-steel-dim: #9E9890;
+  --text-body-color: #E7E5E4;
 
-  --color-water-cyan: #7DD3FC;
-  --color-water-deep: #10252D;
+  --color-water-cyan: #60A5FA;
+  --color-water-deep: #38BDF8;
 }
 
 html.light {
@@ -76,9 +76,9 @@ html.light {
   --color-water-deep: var(--color-water-deep);
 
   /* Typography */
-  --font-cinzel: 'Fraunces', Georgia, serif;
-  --font-crest: 'Fraunces', Georgia, serif;
-  --font-playfair: 'Fraunces', Georgia, serif;
+  --font-cinzel: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-crest: 'Cinzel', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', 'Courier New', monospace;
 }
@@ -91,12 +91,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 6rem;
-  overflow-x: clip;
-}
-
-:focus-visible {
-  outline: 2px solid #FF8A2A;
-  outline-offset: 2px;
 }
 
 section, [id] {
