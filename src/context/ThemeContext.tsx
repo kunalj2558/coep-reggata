@@ -13,11 +13,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('regatta_theme') as Theme | null;
+      const saved = localStorage.getItem('regatta_theme_v2') as Theme | null;
       if (saved === 'dark' || saved === 'light') return saved;
-      return 'light';
+      return 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove('light');
       root.setAttribute('data-theme', 'dark');
     }
-    localStorage.setItem('regatta_theme', theme);
+    localStorage.setItem('regatta_theme_v2', theme);
   }, [theme]);
 
   const toggleTheme = () => {

@@ -1,8 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout';
-import LoadingScreen from './components/ui/LoadingScreen';
-import WaterRippleEffect from './components/ui/WaterRippleEffect';
 import { AdminAuthProvider } from './context/AdminAuthContext';
 import { SiteConfigProvider, useSiteConfig } from './context/SiteConfigContext';
 import { NavigationTransitionProvider } from './context/NavigationTransitionContext';
@@ -71,10 +69,7 @@ export default function App() {
     <AdminAuthProvider>
       <SiteConfigProvider>
         <NavigationTransitionProvider>
-          {/* Global Interactive Water Wave Ripple on any click */}
-          <WaterRippleEffect />
-
-          <Suspense fallback={<div className="min-h-screen bg-obsidian" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#07090F]" />}>
             <Routes>
             {/* Public Website */}
             <Route element={<PublicLayout />}>
@@ -82,16 +77,17 @@ export default function App() {
               <Route path="legacy" element={<PublicTabGuard path="/legacy" element={<LegacyPage />} />} />
               <Route path="events" element={<PublicTabGuard path="/events" element={<EventsPage />} />} />
               <Route path="schedule" element={<SchedulePage />} />
-              <Route path="rivercourse" element={<PublicTabGuard path="/rivercourse" element={<RiverCoursePage />} />} />
-              <Route path="boats" element={<PublicTabGuard path="/boats" element={<BoatsPage />} />} />
+              <Route path="visit" element={<RiverCoursePage />} />
+              <Route path="rivercourse" element={<Navigate to="/visit" replace />} />
+              <Route path="boats" element={<Navigate to="/events" replace />} />
               <Route path="team" element={<PublicTabGuard path="/team" element={<TeamPage />} />} />
               <Route path="partners" element={<PartnersPage />} />
               <Route path="gallery" element={<PublicTabGuard path="/gallery" element={<GalleryPage />} />} />
-              <Route path="memories" element={<PublicTabGuard path="/memories" element={<MemoriesPage />} />} />
-              <Route path="jaldoot" element={<PublicTabGuard path="/jaldoot" element={<JaldootPage />} />} />
+              <Route path="memories" element={<Navigate to="/gallery" replace />} />
+              <Route path="jaldoot" element={<Navigate to="/legacy" replace />} />
               <Route path="passes" element={<Navigate to="/" replace />} />
-              <Route path="quiz" element={<PublicTabGuard path="/quiz" element={<QuizPage />} />} />
-              <Route path="contact" element={<PublicTabGuard path="/contact" element={<ContactPage />} />} />
+              <Route path="quiz" element={<Navigate to="/" replace />} />
+              <Route path="contact" element={<Navigate to="/visit" replace />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
 

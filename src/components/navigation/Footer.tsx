@@ -1,154 +1,114 @@
 import { Link } from 'react-router-dom';
-import { useSiteConfig } from '@/context/SiteConfigContext';
+import { REGATTA_METADATA } from '@/data/regattaData';
 
-const FOOTER_LINKS = [
+const FOOTER_GROUPS = [
   {
-    heading: 'Navigate',
+    heading: 'Festival',
     links: [
       { label: 'Events', path: '/events' },
       { label: 'Schedule', path: '/schedule' },
       { label: 'Gallery', path: '/gallery' },
+    ],
+  },
+  {
+    heading: 'Boat Club',
+    links: [
+      { label: 'Legacy (1928–2027)', path: '/legacy' },
+      { label: 'Visit & Directions', path: '/visit' },
       { label: 'Team', path: '/team' },
-    ],
-  },
-  {
-    heading: 'Experience',
-    links: [
-      { label: 'Legacy', path: '/legacy' },
-      { label: 'Boats', path: '/boats' },
-      { label: 'River Course', path: '/rivercourse' },
-      { label: 'Jaldoot', path: '/jaldoot' },
-    ],
-  },
-  {
-    heading: 'Connect',
-    links: [
       { label: 'Partners', path: '/partners' },
-      { label: 'Contact', path: '/contact' },
-      { label: 'Quiz', path: '/quiz' },
     ],
   },
 ] as const;
 
 const SOCIAL_LINKS = [
-  { label: 'Instagram', url: 'https://www.instagram.com/coepregatta', handle: '@coepregatta' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/coepregatta/', handle: 'coepregatta' },
-  { label: 'X (Twitter)', url: 'https://x.com/CoepRegatta', handle: '@CoepRegatta' },
+  { label: 'Instagram', url: 'https://www.instagram.com/coepregatta' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/coepregatta/' },
+  { label: 'X', url: 'https://x.com/CoepRegatta' },
 ] as const;
 
 export default function Footer() {
-  const { isTabVisible } = useSiteConfig();
-
   return (
-    <footer className="relative overflow-hidden border-t border-molten-gold/20 bg-river-abyss">
-      {/* Subtle oversized editorial watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-cinzel text-[90px] sm:text-[150px] lg:text-[210px] font-black tracking-[0.08em] text-molten-gold/[0.04] leading-none"
-      >
-        REGATTA 99
-      </div>
-
-      {/* Upper section */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-8">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
-          {/* Brand column */}
-          <div className="lg:col-span-5">
+    <footer className="border-t border-[#1E3843] bg-[#07090F] text-[#F2EBDD]">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-5 space-y-4">
             <img
               src="/regatta-99-logo.png"
               alt="99th Regatta - Forge in Legacy"
               width={533}
               height={230}
-              className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain -ml-2"
+              className="regatta-logo-adaptive h-14 sm:h-16 w-auto object-contain"
             />
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-steel">
-              The flow of tradition continues. Witness the 99th edition of
-              India&apos;s most prestigious boating heritage - forged through
-              generations on the banks of the Mula River.
+            <p className="max-w-sm text-sm leading-relaxed text-[#C9C3B8]">
+              {REGATTA_METADATA.motto}
             </p>
-            <div className="mt-8 inline-block rounded-lg border border-molten-gold/20 bg-river-surface/50 px-5 py-3">
-              <p className="font-cinzel text-xs font-bold tracking-[0.3em] text-champagne">
-                99 YEARS STRONG
-              </p>
-              <p className="mt-1 font-playfair text-xs italic text-steel">
-                &ldquo;Every stroke a story, every wave a memory.&rdquo;
-              </p>
-            </div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF8A2A]">
+              {REGATTA_METADATA.eventDateLabel} • {REGATTA_METADATA.venueShort}
+            </p>
           </div>
 
-          {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-4">
-            {FOOTER_LINKS.map((group) => {
-              const visibleLinks = group.links.filter((link) => isTabVisible(link.path));
-              if (visibleLinks.length === 0) return null;
-              return (
-                <div key={group.heading}>
-                  <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
-                    {group.heading}
-                  </h3>
-                  <ul className="mt-4 space-y-3">
-                    {visibleLinks.map((link) => (
-                      <li key={link.path}>
-                        <Link
-                          to={link.path}
-                          className="text-sm text-steel transition-colors hover:text-champagne"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+          {/* Navigation Columns */}
+          <div className="grid grid-cols-2 gap-8 lg:col-span-4">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.heading}>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9CA3AF]">
+                  {group.heading}
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.path}>
+                      <Link
+                        to={link.path}
+                        className="text-sm text-[#F2EBDD]/85 transition-colors hover:text-[#FF8A2A]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {/* Contact & Socials */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
-              Get in Touch
+          {/* Venue & Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9CA3AF]">
+              COEP Boat Club
             </h3>
-            <div className="mt-4 space-y-2 text-sm text-steel">
-              <p>
-                COEP Boat Club,
-                <br />
-                Shivajinagar, Pune 411005
-              </p>
-              <a
-                href="mailto:boatclub@coeptech.ac.in"
-                className="block text-champagne underline-offset-4 transition-colors hover:underline"
-              >
-                boatclub@coeptech.ac.in
-              </a>
-            </div>
-            <h3 className="mt-8 text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
-              Socials
-            </h3>
-            <ul className="mt-3 space-y-2">
+            <p className="text-sm leading-relaxed text-[#C9C3B8]">
+              Wellesley Road, Shivajinagar,
+              <br />
+              Pune 411005, Maharashtra
+            </p>
+            <a
+              href="mailto:boatclub@coeptech.ac.in"
+              className="block text-sm text-[#F2EBDD] underline underline-offset-4 hover:text-[#FF8A2A]"
+            >
+              boatclub@coeptech.ac.in
+            </a>
+            <div className="pt-2 flex items-center gap-5">
               {SOCIAL_LINKS.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-steel transition-colors hover:text-champagne"
-                  >
-                    {s.label}
-                  </a>
-                </li>
+                <a
+                  key={s.label}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium uppercase tracking-wider text-[#C9C3B8] hover:text-[#FF8A2A] transition-colors"
+                >
+                  {s.label}
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-river-mist/30 bg-obsidian/50">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 pb-16 sm:pb-5 text-xs text-steel-dim sm:flex-row lg:px-8">
-          <p>&copy; {new Date().getFullYear()} COEP Boat Club Regatta. All rights reserved.</p>
-          <p className="font-cinzel tracking-[0.2em] text-molten-gold">
-            FORGE IN LEGACY
-          </p>
+      <div className="border-t border-[#1E3843] bg-[#05070B]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-[#9CA3AF] sm:flex-row lg:px-8">
+          <p>&copy; {new Date().getFullYear()} COEP Boat Club Regatta. Established 1928.</p>
+          <p className="font-cinzel tracking-[0.18em] text-[#FF8A2A]">FORGE IN LEGACY</p>
         </div>
       </div>
     </footer>
