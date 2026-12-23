@@ -133,21 +133,25 @@ export default function RowanAssistant() {
         </button>
       </div>
 
-      {/* Floating Trigger Button (Touch-optimized) */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+      {/* Floating Trigger Button (Labeled & Touch-optimized) */}
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="group relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-molten-gold bg-gradient-to-br from-molten-gold via-champagne to-amber-600 text-obsidian shadow-[0_0_25px_rgba(212,175,55,0.35)]"
-          aria-label="Open Rowan AI Assistant"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.96 }}
+          className="group relative flex items-center gap-2 rounded-full border border-molten-gold bg-gradient-to-br from-molten-gold via-champagne to-amber-600 px-3.5 py-2.5 sm:px-4 sm:py-3 text-obsidian shadow-[0_6px_24px_rgba(11,19,43,0.32)]"
+          aria-label={isOpen ? 'Close Regatta Guide' : 'Open Regatta Guide (Rowan)'}
+          title="Ask Rowan — Regatta Guide"
         >
-          {isOpen ? <X size={22} className="sm:size-6" /> : <Compass size={24} className="sm:size-7 transition-transform group-hover:rotate-45" />}
-          {!isOpen && (
-            <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mashaal-ember opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-mashaal-ember"></span>
-            </span>
+          {isOpen ? (
+            <X size={18} />
+          ) : (
+            <>
+              <Compass size={18} className="transition-transform group-hover:rotate-45" />
+              <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider">
+                Guide
+              </span>
+            </>
           )}
         </motion.button>
       </div>

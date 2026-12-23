@@ -14,13 +14,13 @@
   --color-molten-gold: #C9A050;
   --color-champagne: #F5EFE6;
   --color-gold-dim: #9A7835;
-  --color-mashaal-ember: #C2410C;
+  --color-mashaal-ember: #EA580C;
   --color-deep-crimson: #991B1B;
-  --color-ember-glow: #EA580C;
+  --color-ember-glow: #F97316;
 
-  --text-steel: #A8A29E;
+  --text-steel: #C2BCB4;
   --text-steel-light: #F5EFE6;
-  --text-steel-dim: #78716C;
+  --text-steel-dim: #9E9890;
   --text-body-color: #E7E5E4;
 
   --color-water-cyan: #60A5FA;
@@ -41,9 +41,9 @@ html.light {
   --color-deep-crimson: #7A1C24;
   --color-ember-glow: #B8323E;
 
-  --text-steel: #44403C;
+  --text-steel: #3F3B37;
   --text-steel-light: #1C1917;
-  --text-steel-dim: #78716C;
+  --text-steel-dim: #57534E;
   --text-body-color: #1C1917;
 
   --color-water-cyan: #13293D;
@@ -76,7 +76,7 @@ html.light {
   --color-water-deep: var(--color-water-deep);
 
   /* Typography */
-  --font-cinzel: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-cinzel: 'Cinzel', 'Playfair Display', Georgia, serif;
   --font-crest: 'Cinzel', Georgia, serif;
   --font-playfair: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -90,6 +90,20 @@ html.light {
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 6rem;
+}
+
+section, [id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {

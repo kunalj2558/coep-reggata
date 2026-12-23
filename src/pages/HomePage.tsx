@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight, Flame } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ArrowRight, Flame, Pause, Play, Calendar, MapPin } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import MarqueeRibbon from '@/components/ui/MarqueeRibbon';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
@@ -91,8 +91,6 @@ export default function HomePage() {
           supabase
             .from('events')
             .select('*')
-            .or('status.eq.published,status.is.null')
-            .order('display_order', { ascending: true })
             .limit(6),
           supabase
             .from('settings')
@@ -192,77 +190,77 @@ export default function HomePage() {
           style={{ y: heroContentY, opacity: heroOpacity }}
           className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto w-full"
         >
-          {/* Archival Edition Stamp */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="mb-4 sm:mb-5 inline-flex items-center gap-3"
-          >
-            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/45" />
-            <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.28em] uppercase text-mashaal-ember">
+          {/* Archival Edition Stamp (Immediately visible for fast LCP) */}
+          <div className="mb-3 sm:mb-4 inline-flex items-center gap-3">
+            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/55" />
+            <span className="font-mono text-xs font-bold tracking-[0.26em] uppercase text-mashaal-ember">
               99th Edition
             </span>
             <span className="text-molten-gold text-xs">•</span>
-            <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-steel">
-              Est. 1928 • Pune
+            <span className="font-mono text-xs tracking-[0.22em] uppercase text-steel">
+              COEP Boat Club
             </span>
-            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/45" />
-          </motion.div>
+            <span className="h-px w-6 sm:w-10 bg-mashaal-ember/55" />
+          </div>
 
-          {/* Editorial Serif Hero Typography */}
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="font-cinzel text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] font-semibold leading-[0.94] tracking-tight px-2 text-steel-light"
-          >
+          {/* Editorial Serif Hero Typography (Zero opacity-0 delay for instant FCP/LCP) */}
+          <h1 className="font-cinzel text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] font-semibold leading-[0.94] tracking-tight px-2 text-steel-light">
             <span>FORGE IN </span>
             <span className="font-playfair italic font-medium text-mashaal-ember">Legacy</span>
-          </motion.h1>
+          </h1>
 
-          {/* Minimal Authentic Tagline (Positioned cleanly in the sky zone above the waterline) */}
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.42, duration: 0.65 }}
-            className={`mt-2.5 sm:mt-3 max-w-lg font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
-              isLight
-                ? '!text-[#13293D]'
-                : '!text-[#FAF6EE]/95'
+          {/* Balanced Tagline + Event Date & Venue */}
+          <p
+            className={`mt-2.5 sm:mt-3 max-w-2xl font-playfair italic text-base sm:text-xl md:text-[1.35rem] leading-snug tracking-wide ${
+              isLight ? '!text-[#13293D]' : '!text-[#FAF6EE]/95'
             }`}
           >
-            99 years of rowing, grit, and river tradition at COEP.
-          </motion.p>
+            Ninety-nine years of rowing, grit, and river tradition.
+          </p>
+
+          <div
+            className={`mt-2.5 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono uppercase tracking-[0.16em] ${
+              isLight ? '!text-[#1E3A5F]' : '!text-[#D4AF37]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <Calendar size={13} className="text-mashaal-ember" />
+              Sat 20 Feb 2027
+            </span>
+            <span aria-hidden="true" className="opacity-50">•</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <MapPin size={13} className="text-mashaal-ember" />
+              Sangam Basin, Pune
+            </span>
+          </div>
 
           {/* Sculpted Brass & Navy Regatta Chronometer */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.58, duration: 0.65 }}
-            className={`relative mt-14 sm:mt-20 md:mt-24 grid grid-cols-4 divide-x divide-[#C9A050]/25 rounded-xl border px-2 py-3.5 sm:px-7 sm:py-4.5 w-full max-w-sm sm:max-w-lg backdrop-blur-md ring-1 ring-inset ring-[#D4AF37]/15 ${
-              isLight
-                ? 'border-[#C9A050]/45 bg-[#0F2336]/92 text-white shadow-[0_18px_40px_-12px_rgba(15,35,54,0.55)]'
-                : 'border-[#C9A050]/30 bg-[#0B0E14]/88 text-white shadow-[0_18px_42px_rgba(0,0,0,0.68)]'
-            }`}
-          >
-            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.days} label="Days" /></div>
-            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.hours} label="Hours" /></div>
-            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.minutes} label="Minutes" /></div>
-            <div className="px-2 sm:px-4"><CountdownUnit value={countdown.seconds} label="Seconds" /></div>
-          </motion.div>
+          <div className="mt-10 sm:mt-16 md:mt-20 w-full max-w-sm sm:max-w-lg">
+            <div
+              className={`relative rounded-xl border px-3 py-3.5 sm:px-7 sm:py-4 backdrop-blur-md ring-1 ring-inset ring-[#D4AF37]/15 ${
+                isLight
+                  ? 'border-[#C9A050]/45 bg-[#0F2336]/92 text-white shadow-[0_18px_40px_-12px_rgba(15,35,54,0.55)]'
+                  : 'border-[#C9A050]/30 bg-[#0B0E14]/88 text-white shadow-[0_18px_42px_rgba(0,0,0,0.68)]'
+              }`}
+            >
+              <p className="mb-2.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.28em] !text-[#D4AF37]">
+                Until the 99th Regatta
+              </p>
+              <div className="grid grid-cols-4 divide-x divide-[#C9A050]/25">
+                <div className="px-2 sm:px-4"><CountdownUnit value={countdown.days} label="Days" /></div>
+                <div className="px-2 sm:px-4"><CountdownUnit value={countdown.hours} label="Hours" /></div>
+                <div className="px-2 sm:px-4"><CountdownUnit value={countdown.minutes} label="Minutes" /></div>
+                <div className="px-2 sm:px-4"><CountdownUnit value={countdown.seconds} label="Seconds" /></div>
+              </div>
+            </div>
+          </div>
 
-          {/* Call to Actions (Above-the-fold fit on Desktop & Mobile) */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.72, duration: 0.65 }}
-            className="mt-6 sm:mt-7 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0"
-          >
-            {isTabVisible('/legacy') && (
-              <Link to="/legacy" className="w-full sm:w-auto">
+          {/* Call to Actions (Visitor-focused primary + browse secondary) */}
+          <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-3 sm:px-0">
+            {isTabVisible('/schedule') && (
+              <Link to="/schedule" className="w-full sm:w-auto">
                 <Button variant="primary" size="lg" className="w-full flex items-center justify-center gap-2">
-                  <span>Explore the Legacy</span>
+                  <span>View Schedule</span>
                   <ArrowRight size={16} />
                 </Button>
               </Link>
@@ -282,7 +280,7 @@ export default function HomePage() {
                 </Button>
               </Link>
             )}
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Subtle Bottom Edge Fade into Marquee & Content */}
@@ -351,10 +349,14 @@ export default function HomePage() {
                   {stat.textValue ? (
                     stat.textValue
                   ) : (
-                    <AnimatedCounter target={stat.num!} suffix={stat.suffix} />
+                    <AnimatedCounter
+                      target={stat.num!}
+                      suffix={stat.suffix}
+                      formatNumber={stat.num !== 1928}
+                    />
                   )}
                 </span>
-                <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-mashaal-ember">
+                <p className="mt-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-mashaal-ember">
                   {stat.label}
                 </p>
                 <p className="mt-1.5 text-xs text-steel leading-relaxed">{stat.desc}</p>
@@ -377,6 +379,15 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setPerfPaused((p) => !p)}
+                aria-label={perfPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                title={perfPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-river-mist bg-river-surface text-steel-light hover:border-molten-gold transition-colors"
+              >
+                {perfPaused ? <Play size={13} /> : <Pause size={13} />}
+              </button>
               <span className="font-mono text-xs text-steel-dim tabular-nums">
                 {String(activePerfIdx + 1).padStart(2, '0')} / {String(events.length).padStart(2, '0')}
               </span>
@@ -462,7 +473,7 @@ export default function HomePage() {
                     </div>
 
                     {/* Right: Clean, Concise Humanized Information Panel */}
-                    <div className="lg:col-span-5 p-6 sm:p-9 lg:p-11 flex flex-col justify-between bg-river-surface">
+                    <div className="lg:col-span-5 p-6 sm:p-9 lg:p-11 flex flex-col justify-center gap-8 bg-river-surface">
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={`panel-${activeEvent.id}`}
@@ -621,9 +632,9 @@ export default function HomePage() {
                   &ldquo;{t.quote}&rdquo;
                 </p>
                 <div className="mt-6 pt-4 border-t border-river-mist">
-                  <h4 className="font-cinzel text-lg font-semibold text-steel-light">{t.author}</h4>
+                  <h3 className="font-cinzel text-lg font-semibold text-steel-light">{t.author}</h3>
                   <p className="text-xs text-mashaal-ember font-medium mt-0.5">{t.title}</p>
-                  <p className="text-[10px] font-mono text-steel-dim mt-0.5">{t.batch}</p>
+                  <p className="text-xs font-mono text-steel-dim mt-0.5">{t.batch}</p>
                 </div>
               </motion.div>
             ))}
@@ -631,12 +642,12 @@ export default function HomePage() {
 
           {/* Centenary Horizon Callout */}
           <div className="mt-20 rounded-xl border border-river-mist bg-river-surface p-8 sm:p-12 text-center shadow-sm">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-mashaal-ember block mb-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-mashaal-ember block mb-2">
               1928 – 2028 • The Centenary Horizon
             </span>
-            <h3 className="font-cinzel text-2xl sm:text-4xl font-semibold text-steel-light max-w-3xl mx-auto">
-              Ninety-Nine Years on the Mula River
-            </h3>
+            <h2 className="font-cinzel text-2xl sm:text-4xl font-semibold text-steel-light max-w-3xl mx-auto">
+              Road to the 100th Centenary
+            </h2>
             <p className="mt-3 text-xs sm:text-sm text-steel max-w-xl mx-auto leading-relaxed">
               Browse the 1928–2027 archive or add your own Boat Club memory.
             </p>
@@ -644,7 +655,7 @@ export default function HomePage() {
               {isTabVisible('/legacy') && (
                 <Link to="/legacy" className="w-full sm:w-auto">
                   <Button variant="primary" size="lg" className="w-full">
-                    Explore Logbook of Legends
+                    Open 1928 Chronicle
                   </Button>
                 </Link>
               )}

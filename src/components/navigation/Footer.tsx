@@ -57,7 +57,9 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <img
               src="/regatta-99-logo.png"
-              alt="99th Regatta - Legacy in Motion"
+              alt="99th Regatta - Forge in Legacy"
+              width={533}
+              height={230}
               className="regatta-logo-adaptive h-16 sm:h-20 w-auto object-contain -ml-2"
             />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-steel">
@@ -82,9 +84,9 @@ export default function Footer() {
               if (visibleLinks.length === 0) return null;
               return (
                 <div key={group.heading}>
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-steel-dim">
+                  <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
                     {group.heading}
-                  </h4>
+                  </h3>
                   <ul className="mt-4 space-y-3">
                     {visibleLinks.map((link) => (
                       <li key={link.path}>
@@ -104,9 +106,9 @@ export default function Footer() {
 
           {/* Contact & Socials */}
           <div className="lg:col-span-3">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-steel-dim">
+            <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
               Get in Touch
-            </h4>
+            </h3>
             <div className="mt-4 space-y-2 text-sm text-steel">
               <p>
                 COEP Boat Club,
@@ -120,9 +122,9 @@ export default function Footer() {
                 boatclub@coeptech.ac.in
               </a>
             </div>
-            <h4 className="mt-8 text-[10px] font-bold uppercase tracking-[0.4em] text-steel-dim">
+            <h3 className="mt-8 text-xs font-bold uppercase tracking-[0.28em] text-steel-dim">
               Socials
-            </h4>
+            </h3>
             <ul className="mt-3 space-y-2">
               {SOCIAL_LINKS.map((s) => (
                 <li key={s.label}>
@@ -143,16 +145,11 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-river-mist/30 bg-obsidian/50">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-steel-dim sm:flex-row lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 pb-16 sm:pb-5 text-xs text-steel-dim sm:flex-row lg:px-8">
           <p>&copy; {new Date().getFullYear()} COEP Boat Club Regatta. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link to="/admin" className="text-steel-dim hover:text-molten-gold transition-colors font-mono text-[11px]">
-              Coordinator Control
-            </Link>
-            <p className="font-cinzel tracking-[0.2em] text-molten-gold/60">
-              FORGED IN LEGACY
-            </p>
-          </div>
+          <p className="font-cinzel tracking-[0.2em] text-molten-gold">
+            FORGE IN LEGACY
+          </p>
         </div>
       </div>
     </footer>

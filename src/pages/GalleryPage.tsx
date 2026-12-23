@@ -422,9 +422,9 @@ export default function GalleryPage() {
     <PageWrapper className="min-h-screen bg-obsidian px-4 sm:px-6 pt-32 pb-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          kicker="Official Visual Archive (Est. 1928)"
+          kicker="Official Visual Archive"
           title="Media Hub & Gallery"
-          subtitle="All 35 official photographs from the Mula River Boat Club archives - featuring Mashaal Dance, Kayak Ballet, Shell Heats, Punt Pyramids, and Arrow Formations."
+          subtitle={`All ${galleryItems.length} official photographs from the Mula River Boat Club archives — featuring Mashaal Dance, Kayak Ballet, Shell Games, Punt Pyramids, and Arrow Formations.`}
         />
 
         {/* Toolbar: Category Filters & Sorter */}
@@ -460,7 +460,7 @@ export default function GalleryPage() {
               className="rounded-xl border border-molten-gold/25 bg-river-surface px-3 py-1.5 text-xs text-steel-light font-medium focus:border-molten-gold focus:outline-none"
             >
               <option value="default">Sort: Default Order</option>
-              <option value="newest">Sort: Reverse (35 → 1)</option>
+              <option value="newest">Sort: Newest First</option>
               <option value="title">Sort: Title (A – Z)</option>
             </select>
           </div>

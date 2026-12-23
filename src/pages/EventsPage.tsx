@@ -18,9 +18,7 @@ export default function EventsPage() {
       try {
         const { data } = await supabase
           .from('events')
-          .select('*')
-          .or('status.eq.published,status.is.null')
-          .order('display_order', { ascending: true });
+          .select('*');
 
         if (data && data.length > 0) {
           const mapped: RegattaEvent[] = data.map((d: any) => ({
@@ -107,10 +105,13 @@ export default function EventsPage() {
                   {event.title}
                 </h3>
 
-                {/* Venue tag */}
-                <div className="mt-1.5 flex items-center gap-1.5 text-xs text-steel-dim">
-                  <MapPin size={12} className="text-mashaal-ember" />
-                  <span>{event.venue}</span>
+                {/* Venue & Date tag */}
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-steel-dim">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={12} className="text-mashaal-ember" />
+                    {event.venue}
+                  </span>
+                  <span>• Sat 20 Feb 2027</span>
                 </div>
 
                 {/* Short Description */}

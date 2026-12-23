@@ -5,9 +5,15 @@ interface AnimatedCounterProps {
   target: number;
   suffix?: string;
   duration?: number;
+  formatNumber?: boolean;
 }
 
-export default function AnimatedCounter({ target, suffix = '', duration = 1200 }: AnimatedCounterProps) {
+export default function AnimatedCounter({
+  target,
+  suffix = '',
+  duration = 1200,
+  formatNumber = true,
+}: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const [display, setDisplay] = useState(0);
@@ -35,7 +41,7 @@ export default function AnimatedCounter({ target, suffix = '', duration = 1200 }
 
   return (
     <span ref={ref}>
-      {display.toLocaleString('en-IN')}
+      {formatNumber ? display.toLocaleString('en-IN') : display}
       {suffix}
     </span>
   );

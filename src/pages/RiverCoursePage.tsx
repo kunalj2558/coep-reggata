@@ -65,6 +65,27 @@ export default function RiverCoursePage() {
           subtitle="Explore the 500-meter sprint course, judges finish tower, historic boathouse, or run the live 500m Regatta Sprint Simulator."
         />
 
+        {/* Practical Visitor Directions & Gate Access */}
+        <div className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-river-mist bg-river-surface p-4 sm:px-6 shadow-sm">
+          <div className="space-y-1">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-mashaal-ember">
+              COEP Boat Club • Sangam Basin, Shivajinagar, Pune 411005
+            </p>
+            <p className="text-xs sm:text-sm text-steel">
+              Spectator Entry via Boat Club Gate (off Wellesley Road). Two-wheeler &amp; four-wheeler parking at COEP Main Ground.
+            </p>
+          </div>
+          <a
+            href="https://maps.google.com/?q=COEP+Boat+Club+Pune"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg btn-heritage-primary px-4 py-2.5 text-xs font-semibold uppercase tracking-wider shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <Navigation size={14} />
+            <span>Get Directions</span>
+          </a>
+        </div>
+
         {/* Live Race Sprint Simulator Banner */}
         <div className="mb-10 rounded-2xl border border-molten-gold/40 bg-gradient-to-r from-river-abyss via-obsidian to-river-abyss p-5 sm:p-6 shadow-[0_0_40px_rgba(212,175,55,0.12)]">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

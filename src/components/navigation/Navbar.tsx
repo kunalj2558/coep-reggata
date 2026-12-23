@@ -94,7 +94,9 @@ export default function Navbar() {
         >
           <img
             src="/regatta-99-logo.png"
-            alt="99th Regatta - Legacy in Motion"
+            alt="99th Regatta - Forge in Legacy"
+            width={533}
+            height={230}
             className="regatta-logo-adaptive h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </Link>
@@ -139,7 +141,7 @@ export default function Navbar() {
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
-              <Sun size={15} className="text-molten-gold animate-[spin_10s_linear_infinite]" />
+              <Sun size={15} className="text-molten-gold" />
             ) : (
               <Moon size={15} className="text-champagne" />
             )}
@@ -151,7 +153,8 @@ export default function Navbar() {
           <button
             onClick={toggleTheme}
             className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-molten-gold/25 bg-river-surface/80 text-champagne hover:border-molten-gold transition-all"
-            aria-label="Toggle theme"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {theme === 'dark' ? (
               <Sun size={14} className="text-molten-gold" />
